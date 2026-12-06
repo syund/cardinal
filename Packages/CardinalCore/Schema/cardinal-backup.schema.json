@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/syund/cardinal/blob/main/Packages/CardinalCore/Schema/cardinal-backup.schema.json",
+  "title": "Cardinal backup, format version 2",
+  "description": "The one file format for Cardinal's storage and its exported backups. CardinalCore's Archive type owns it. Change Archive, Logbook and this file together; SchemaTests fails when they drift. Beyond this schema, a valid backup also needs: every airport key in the catalog's airports, every museum key in the catalog's museums, settings.home an airport in the catalog, unique pilot ids, and at most 16 pilots. A removed pilot is not in the file. Version 1 files marked one with removed true; readers drop those pilots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "exportedAt", "logbook"],
+  "properties": {
+    "format": { "const": "cardinal-backup" },
+    "version": { "const": 2 },
+    "exportedAt": { "$ref": "#/$defs/instant" },
+    "logbook": { "$ref": "#/$defs/logbook" }
+  },
+  "$defs": {
+    "instant": {
+      "description": "UTC to the second, as Swift's .iso8601 date strategy writes it. Always this shape, so two instants compare as strings.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "day": {
+      "description": "A calendar date with no time zone.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "logbook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pilots", "settings"],
+      "properties": {
+        "pilots": { "type": "array", "items": { "$ref": "#/$defs/pilot" } },
+        "settings": { "$ref": "#/$defs/settings" }
+      }
+    },
+    "pilot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "createdAt", "updatedAt", "name", "airports", "museums", "seminar", "flyIn"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "createdAt": { "$ref": "#/$defs/instant" },
+        "updatedAt": { "$ref": "#/$defs/instant", "description": "When name last changed." },
+        "name": { "type": "string" },
+        "airports": { "type": "object", "additionalProperties": { "$ref": "#/$defs/stamp" } },
+        "museums": { "type": "object", "additionalProperties": { "$ref": "#/$defs/stamp" } },
+        "seminar": { "$ref": "#/$defs/counter" },
+        "flyIn": { "$ref": "#/$defs/counter" }
+      }
+    },
+    "stamp": {
+      "description": "One airport or museum stamp. A removal keeps the record with removed true and no day, so a merge can tell removed on purpose from never had it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["updatedAt", "removed"],
+      "properties": {
+        "day": { "$ref": "#/$defs/day" },
+        "updatedAt": { "$ref": "#/$defs/instant" },
+        "removed": { "type": "boolean" }
+      }
+    },
+    "counter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "updatedAt"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 0 },
+        "updatedAt": { "$ref": "#/$defs/instant" }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["home", "plan", "updatedAt"],
+      "properties": {
+        "home": { "type": "string", "minLength": 1 },
+        "plan": { "$ref": "#/$defs/plan" },
+        "groundVisits": {
+          "description": "The pilot's choice for each field with a ground visit. A missing field keeps the catalog's starting choice. Older files omit this key.",
+          "type": "object",
+          "additionalProperties": { "type": "boolean" }
+        },
+        "updatedAt": { "$ref": "#/$defs/instant" }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "coverage", "target", "museums", "tas", "groundMinutes", "budgetHours", "gph"],
+      "properties": {
+        "mode": { "enum": ["home", "tour"] },
+        "coverage": { "enum": ["all", "any"] },
+        "target": { "enum": ["all", "next"] },
+        "museums": { "type": "boolean" },
+        "tas": { "type": "number" },
+        "groundMinutes": { "type": "number" },
+        "budgetHours": { "type": "number" },
+        "gph": { "type": "number" },
+        "sittingOut": {
+          "description": "IDs of pilots left out of the trip plan.",
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

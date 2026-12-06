@@ -1,0 +1,9270 @@
+{
+ "scenarios": [
+  {
+   "name": "s00",
+   "base": "KSHD",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "140",
+    "gnd": "25",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHWY",
+      "KCJR",
+      "8W2",
+      "W13",
+      "KFCI",
+      "KLYH",
+      "W24",
+      "KROA",
+      "KHLX",
+      "KVJI",
+      "W75",
+      "KFKN",
+      "KORF",
+      "KTGI"
+     ],
+     "museums": [
+      "udvar",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KVBW",
+       "KOMH",
+       "KEZF",
+       "KFYJ",
+       "KJGG",
+       "W96",
+       "KRIC",
+       "KOFP",
+       "7W4",
+       "KLKU",
+       "KGVE",
+       "KCHO"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [
+     "shannon"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s01",
+   "base": "KORF",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "110",
+    "gnd": "45",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KORF",
+      "end": "KPVG",
+      "closing": false,
+      "stops": [
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KPVG",
+      "end": "W31",
+      "closing": false,
+      "stops": [
+       "W31"
+      ]
+     },
+     {
+      "start": "W31",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KROA"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KORF",
+      "closing": true,
+      "stops": [
+       "KHWY"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s02",
+   "base": "KOKV",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KHWY",
+      "KOKV",
+      "KFRR",
+      "KSHD",
+      "W13",
+      "KHSP",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KFVX",
+      "W81",
+      "W31",
+      "KEMV",
+      "KCXE",
+      "W78",
+      "0V4",
+      "W24",
+      "W90",
+      "W91",
+      "KBCB",
+      "KPSK",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "KFYJ",
+      "KSFQ",
+      "KORF",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "smv",
+      "vasc",
+      "army",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KEZF",
+      "KCJR",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KHSP",
+      "KOMH",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KLVL",
+      "KCXE",
+      "0V4",
+      "KLYH",
+      "W90",
+      "KDAN",
+      "KROA",
+      "KBCB",
+      "KPSK",
+      "KJFZ",
+      "KLNP",
+      "0VG",
+      "W75",
+      "KFYJ",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KPVG",
+      "KORF",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KRMN",
+       "KCHO",
+       "KVBW"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KJGG",
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KAVC",
+       "W63"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KHLX"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s03",
+   "base": "KORF",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "110",
+    "gnd": "25",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHWY",
+      "KSHD",
+      "KAVC",
+      "KLVL",
+      "W78",
+      "W90",
+      "KDAN",
+      "KFKN",
+      "KORF",
+      "9VG"
+     ],
+     "museums": [
+      "smv"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KORF",
+      "end": "W96",
+      "closing": false,
+      "stops": [
+       "KPHF",
+       "KJGG",
+       "KFYJ",
+       "W75",
+       "KMFV",
+       "KTGI",
+       "KXSA",
+       "W96"
+      ]
+     },
+     {
+      "start": "W96",
+      "end": "KGVE",
+      "closing": false,
+      "stops": [
+       "KRIC",
+       "KOFP",
+       "KFCI",
+       "KPTB",
+       "W81",
+       "KFVX",
+       "KCHO",
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KGVE",
+      "end": "KIAD",
+      "closing": false,
+      "stops": [
+       "KOMH",
+       "KCJR",
+       "KLKU",
+       "7W4",
+       "KEZF",
+       "KRMN",
+       "KHEF",
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KIAD",
+      "end": "KHSP",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KOKV",
+       "KFRR",
+       "KLUA",
+       "8W2",
+       "KVBW",
+       "W13",
+       "KHSP"
+      ]
+     },
+     {
+      "start": "KHSP",
+      "end": "0VG",
+      "closing": false,
+      "stops": [
+       "KROA",
+       "KBCB",
+       "KPSK",
+       "KMKJ",
+       "KJFZ",
+       "KLNP",
+       "0VG"
+      ]
+     },
+     {
+      "start": "0VG",
+      "end": "W24",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KHLX",
+       "KMTV",
+       "W91",
+       "KLYH",
+       "W24"
+      ]
+     },
+     {
+      "start": "W24",
+      "end": "KAKQ",
+      "closing": false,
+      "stops": [
+       "0V4",
+       "W63",
+       "KCXE",
+       "W31",
+       "KBKT",
+       "KEMV",
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KAKQ",
+      "end": "KORF",
+      "closing": true,
+      "stops": [
+       "KSFQ",
+       "KPVG",
+       "KCPK"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s04",
+   "base": "KLNP",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "25",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHEF",
+      "KOKV",
+      "KSHD",
+      "KGVE",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFVX",
+      "W31",
+      "KCXE",
+      "0V4",
+      "KLYH",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "0VG",
+      "KFYJ",
+      "KPHF",
+      "KFKN",
+      "9VG"
+     ],
+     "museums": [
+      "smv",
+      "airpwr",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "W78",
+       "W63",
+       "KAVC",
+       "W24",
+       "W90",
+       "W91",
+       "KROA",
+       "KBCB",
+       "KPSK"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KDAN",
+       "KLVL",
+       "KEMV",
+       "KAKQ",
+       "KJGG",
+       "KBKT",
+       "W81"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "KVBW",
+       "8W2",
+       "KLUA",
+       "KFRR",
+       "KCJR",
+       "KHWY",
+       "KRMN",
+       "W13"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCHO",
+       "KOMH",
+       "KLKU",
+       "KEZF",
+       "KXSA",
+       "W96",
+       "KFCI",
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KIAD",
+       "W75",
+       "KTGI",
+       "KMFV",
+       "KORF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KSFQ",
+       "KCPK",
+       "KPVG"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s05",
+   "base": "KLNP",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KHLX",
+       "KMKJ",
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KPSK"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KBCB",
+       "KROA"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHSP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W91"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W90"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLYH"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W24"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "0V4"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W78"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W13"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KVBW"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KSHD"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W63"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCHO"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "8W2"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W31"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLUA"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KBKT"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KOMH"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFRR"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "7W4"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCJR"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFCI"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KEMV"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KOKV"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHWY"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHEF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W96"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KJYO"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KXSA"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFYJ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KJGG"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W75"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "9VG"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KMFV"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s06",
+   "base": "KOKV",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "45",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KHWY",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "W63",
+      "W78",
+      "0V4",
+      "W24",
+      "W90",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KHEF",
+       "KRMN",
+       "KVBW",
+       "8W2"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W81",
+       "KCXE",
+       "W91",
+       "KLYH"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KVJI"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s07",
+   "base": "KMFV",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "25",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KEZF",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KPSK",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KMFV",
+      "end": "W96",
+      "closing": false,
+      "stops": [
+       "9VG",
+       "W96"
+      ]
+     },
+     {
+      "start": "W96",
+      "end": "KCXE",
+      "closing": false,
+      "stops": [
+       "KEMV",
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KCXE",
+      "end": "KHLX",
+      "closing": false,
+      "stops": [
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KHLX",
+      "end": "W91",
+      "closing": false,
+      "stops": [
+       "KBCB",
+       "W91"
+      ]
+     },
+     {
+      "start": "W91",
+      "end": "W81",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "W81",
+      "end": "KMFV",
+      "closing": true,
+      "stops": [
+       "KCJR",
+       "KRMN"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s08",
+   "base": "KOKV",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KRIC",
+      "KFCI",
+      "KLYH",
+      "KFYJ",
+      "KTGI"
+     ],
+     "museums": [
+      "usmc",
+      "vasc"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KOKV",
+      "KFRR",
+      "KHSP",
+      "KCHO",
+      "KROA",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "9VG"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KIAD",
+       "KHEF",
+       "KHWY",
+       "KCJR"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KLUA",
+       "KSHD",
+       "KVBW",
+       "8W2"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KOMH",
+       "KGVE",
+       "KLKU",
+       "7W4"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KRMN",
+       "KEZF",
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W13",
+       "W24"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KXSA",
+       "W96"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W75"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KBKT"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W90"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "0V4"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W31"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W91"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KMFV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W78"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KEMV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W63"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KBCB"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KPSK"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KMKJ"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KVJI"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "0VG"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s09",
+   "base": "KOKV",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "15",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KJYO",
+      "KHEF",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KGVE",
+      "KLKU",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KCPK",
+      "KORF",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": true,
+      "stops": [
+       "KIAD",
+       "KHWY",
+       "KOMH",
+       "7W4",
+       "KXSA",
+       "KTGI",
+       "KPVG",
+       "KSFQ",
+       "W81",
+       "KCXE",
+       "W63",
+       "W90",
+       "KMKJ",
+       "0VG"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s10",
+   "base": "KCHO",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "next",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "45",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KHEF",
+      "KFRR",
+      "KLUA",
+      "KHSP",
+      "KGVE",
+      "7W4",
+      "KOFP",
+      "KPTB",
+      "KBKT",
+      "KAVC",
+      "KPSK",
+      "KLNP",
+      "KSFQ",
+      "KMFV"
+     ],
+     "museums": [
+      "shannon",
+      "usmc",
+      "airpwr",
+      "army"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KOMH",
+       "KEZF",
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "8W2",
+       "KOKV"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KCJR",
+       "KHWY",
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KIAD",
+       "KJYO"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KROA"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "42VA"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar",
+     "smv",
+     "vasc",
+     "milav",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s11",
+   "base": "KLYH",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "45",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHEF",
+      "KEZF",
+      "KFRR",
+      "W13",
+      "KGVE",
+      "W96",
+      "W81",
+      "W31",
+      "KJFZ",
+      "0VG",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "W13",
+      "KCHO",
+      "KROA",
+      "KPVG",
+      "KCPK",
+      "KTGI"
+     ],
+     "museums": [
+      "udvar",
+      "smv",
+      "vasc",
+      "army",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "KEMV",
+      "closing": false,
+      "stops": [
+       "W24",
+       "KFVX",
+       "KBKT",
+       "KLVL",
+       "KEMV"
+      ]
+     },
+     {
+      "start": "KEMV",
+      "end": "9VG",
+      "closing": false,
+      "stops": [
+       "KFKN",
+       "KSFQ",
+       "KORF",
+       "KPHF",
+       "9VG"
+      ]
+     },
+     {
+      "start": "9VG",
+      "end": "KPTB",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KFYJ",
+       "KJGG",
+       "KAKQ",
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KPTB",
+      "end": "7W4",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KRIC",
+       "KXSA",
+       "KOFP",
+       "7W4"
+      ]
+     },
+     {
+      "start": "7W4",
+      "end": "KRMN",
+      "closing": false,
+      "stops": [
+       "KLKU",
+       "KOMH",
+       "KCJR",
+       "KHWY",
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KRMN",
+      "end": "8W2",
+      "closing": false,
+      "stops": [
+       "KIAD",
+       "KJYO",
+       "KOKV",
+       "KLUA",
+       "8W2"
+      ]
+     },
+     {
+      "start": "8W2",
+      "end": "KPSK",
+      "closing": false,
+      "stops": [
+       "KVBW",
+       "KSHD",
+       "KHSP",
+       "KBCB",
+       "KPSK"
+      ]
+     },
+     {
+      "start": "KPSK",
+      "end": "KMTV",
+      "closing": false,
+      "stops": [
+       "KLNP",
+       "KVJI",
+       "KMKJ",
+       "KHLX",
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KMTV",
+      "end": "KCXE",
+      "closing": false,
+      "stops": [
+       "KDAN",
+       "W78",
+       "W63",
+       "KAVC",
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KCXE",
+      "end": "KLYH",
+      "closing": true,
+      "stops": [
+       "0V4",
+       "W91",
+       "W90"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s12",
+   "base": "KMFV",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KMFV",
+      "end": "W90",
+      "closing": false,
+      "stops": [
+       "9VG",
+       "KJGG",
+       "KPHF",
+       "KORF",
+       "KCPK",
+       "KPVG",
+       "KSFQ",
+       "KFKN",
+       "KAKQ",
+       "KPTB",
+       "KFCI",
+       "KRIC",
+       "W96",
+       "KOFP",
+       "7W4",
+       "KLKU",
+       "KCJR",
+       "KOMH",
+       "KGVE",
+       "KCHO",
+       "KSHD",
+       "W13",
+       "KFVX",
+       "W81",
+       "KBKT",
+       "W31",
+       "KLVL",
+       "KEMV",
+       "KAVC",
+       "KCXE",
+       "W63",
+       "W78",
+       "KDAN",
+       "KMTV",
+       "KHLX",
+       "KMKJ",
+       "KVJI",
+       "0VG",
+       "KLNP",
+       "KJFZ",
+       "KPSK",
+       "KBCB",
+       "KROA",
+       "W91",
+       "0V4",
+       "W24",
+       "KLYH",
+       "W90"
+      ]
+     },
+     {
+      "start": "W90",
+      "end": "KMFV",
+      "closing": true,
+      "stops": [
+       "KHSP",
+       "KVBW",
+       "8W2",
+       "KLUA",
+       "KFRR",
+       "KOKV",
+       "KJYO",
+       "KIAD",
+       "KHEF",
+       "KHWY",
+       "KRMN",
+       "KEZF",
+       "KXSA",
+       "KFYJ",
+       "W75",
+       "KTGI"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s13",
+   "base": "KSHD",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "110",
+    "gnd": "15",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KCJR",
+      "KOKV",
+      "8W2",
+      "KSHD",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "W96",
+      "KPTB",
+      "KBKT",
+      "KLVL",
+      "KEMV",
+      "W63",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KHLX",
+      "KJFZ",
+      "KXSA",
+      "KFYJ",
+      "KPHF",
+      "KAKQ",
+      "KSFQ",
+      "KCPK",
+      "KTGI"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "W13",
+       "W78",
+       "KCXE",
+       "KAVC",
+       "W31",
+       "W81",
+       "KFCI",
+       "KRIC",
+       "KOFP",
+       "7W4",
+       "KEZF",
+       "KRMN",
+       "KFRR",
+       "KLUA",
+       "KVBW"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s14",
+   "base": "KCHO",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KJYO",
+      "KEZF",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "KHSP",
+      "KCHO",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KPVG",
+      "KORF",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "usmc",
+      "smv",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KLUA",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KPSK",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KORF",
+      "9VG"
+     ],
+     "museums": [
+      "shannon"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": true,
+      "stops": [
+       "KIAD",
+       "KFYJ"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s15",
+   "base": "KOKV",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "45",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "W13",
+      "KCHO",
+      "KGVE",
+      "KFCI",
+      "W96",
+      "W81",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "KLYH",
+      "W24",
+      "W91",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KPHF",
+      "KSFQ",
+      "KCPK",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "W90",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KEZF",
+       "KOMH",
+       "KLKU",
+       "7W4",
+       "KFVX",
+       "0V4",
+       "W90"
+      ]
+     },
+     {
+      "start": "W90",
+      "end": "KOKV",
+      "closing": true,
+      "stops": [
+       "KDAN",
+       "KMTV",
+       "KBCB",
+       "KROA",
+       "KHSP",
+       "KVBW",
+       "8W2"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s16",
+   "base": "KHEF",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "45",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "vasc",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KFRR",
+       "W13",
+       "KCXE",
+       "W63",
+       "KFKN",
+       "W96",
+       "7W4",
+       "KLKU"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s17",
+   "base": "KROA",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KJYO",
+      "KRMN",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "KHSP",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KFCI",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KCXE",
+      "W63",
+      "KLYH",
+      "W24",
+      "W90",
+      "KDAN",
+      "KROA",
+      "KPSK",
+      "KMKJ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "KJGG",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": []
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KHWY",
+      "KRMN",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "W13",
+      "KCHO",
+      "KGVE",
+      "KRIC",
+      "W96",
+      "KPTB",
+      "KBKT",
+      "KAVC",
+      "KLVL",
+      "KCXE",
+      "W78",
+      "W90",
+      "W91",
+      "KBCB",
+      "KPSK",
+      "KJFZ",
+      "W75",
+      "KFYJ",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KROA",
+      "end": "KOFP",
+      "closing": false,
+      "stops": [
+       "KLNP",
+       "KHLX",
+       "KMTV",
+       "KEMV",
+       "42VA",
+       "KPHF",
+       "KRIC",
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KOFP",
+      "end": "KROA",
+      "closing": true,
+      "stops": [
+       "KEZF",
+       "KRMN",
+       "KHEF",
+       "KIAD",
+       "0V4"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar",
+     "shannon",
+     "usmc",
+     "smv",
+     "vasc",
+     "airpwr",
+     "army",
+     "milav",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s18",
+   "base": "KCHO",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KEZF",
+      "KCJR",
+      "KLUA",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KCHO",
+      "KGVE",
+      "7W4",
+      "KOFP",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KVJI",
+      "KLNP",
+      "KXSA",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "airpwr",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KCHO",
+      "end": "KHSP",
+      "closing": false,
+      "stops": [
+       "KLKU",
+       "KRIC",
+       "KFYJ",
+       "W75",
+       "KEMV",
+       "W81",
+       "KROA",
+       "KJFZ",
+       "0VG",
+       "KHSP"
+      ]
+     },
+     {
+      "start": "KHSP",
+      "end": "KCHO",
+      "closing": true,
+      "stops": [
+       "8W2",
+       "KFRR",
+       "KOKV",
+       "KRMN",
+       "KOMH"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s19",
+   "base": "KLNP",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KHLX",
+       "W91",
+       "0V4",
+       "W24",
+       "KLYH",
+       "W90",
+       "KROA",
+       "KBCB",
+       "KPSK",
+       "KMKJ",
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W78",
+       "W63",
+       "KCXE",
+       "W31",
+       "KBKT",
+       "W81",
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KFYJ",
+       "W75",
+       "W96",
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KTGI"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s20",
+   "base": "KRIC",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "15",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KCJR",
+      "KOKV",
+      "KLUA",
+      "8W2",
+      "KVBW",
+      "W13",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "KOFP",
+      "KRIC",
+      "W96",
+      "KFVX",
+      "KBKT",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "KDAN",
+      "KROA",
+      "KBCB",
+      "KVJI",
+      "KLNP",
+      "KXSA",
+      "W75",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHWY",
+      "KRMN",
+      "KEZF",
+      "KOKV",
+      "KFRR",
+      "8W2",
+      "KSHD",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KRIC",
+      "KFCI",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KLVL",
+      "W63",
+      "W78",
+      "KLYH",
+      "W24",
+      "W90",
+      "KMTV",
+      "KBCB",
+      "KHLX",
+      "KMKJ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KCPK",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "vasc",
+      "airpwr",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KCXE",
+       "KJFZ",
+       "KPSK",
+       "W91"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s21",
+   "base": "KCHO",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "45",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KCJR",
+      "KLUA",
+      "KSHD",
+      "W81",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "0V4",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "0VG",
+      "KAKQ",
+      "KPVG",
+      "KCPK",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KGVE",
+       "KOMH",
+       "KFYJ",
+       "W96",
+       "KRIC",
+       "KOFP",
+       "7W4",
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "W13",
+       "KVBW",
+       "8W2",
+       "KFRR",
+       "KOKV",
+       "KEZF",
+       "KXSA"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KFVX",
+       "W31",
+       "KBKT",
+       "KPTB",
+       "KPHF",
+       "KJGG",
+       "KFCI"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "W24",
+       "KLYH",
+       "KHLX",
+       "KMKJ",
+       "KPSK",
+       "KBCB",
+       "KROA"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "W78",
+       "W63",
+       "KAVC",
+       "KFKN",
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KMFV",
+       "KORF",
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KLNP"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s22",
+   "base": "KRIC",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "all",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "45",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KRMN",
+      "KOKV",
+      "KFRR",
+      "KVBW",
+      "KHSP",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KEMV",
+      "KCXE",
+      "KLYH",
+      "KDAN",
+      "KPSK",
+      "KMKJ",
+      "KXSA",
+      "W75",
+      "KFKN",
+      "KSFQ",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W96"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KFCI"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KFYJ"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KJGG"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KOMH"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KCHO"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KCJR"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KHWY"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W63"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "0V4"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W13"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W24"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W78"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KSHD"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KLUA"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "8W2"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W90"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "W91"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KROA"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KBCB"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KVJI"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "0VG"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "shannon",
+     "usmc",
+     "smv",
+     "vasc",
+     "airpwr",
+     "army",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s23",
+   "base": "KHEF",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "45",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "KVBW",
+      "KHSP",
+      "KCHO",
+      "KLKU",
+      "W96",
+      "KFVX",
+      "KLVL",
+      "W63",
+      "KMTV",
+      "KROA",
+      "KHLX",
+      "KJFZ",
+      "W75",
+      "KFYJ",
+      "KPHF",
+      "KFKN",
+      "KSFQ",
+      "KCPK",
+      "KTGI",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "smv",
+      "army"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KDCA",
+      "KJYO",
+      "KRMN",
+      "KFRR",
+      "KLUA",
+      "KVBW",
+      "KHSP",
+      "KFCI",
+      "W31",
+      "KAVC",
+      "KEMV",
+      "KLYH",
+      "KDAN",
+      "KMTV",
+      "KBCB",
+      "KHLX",
+      "KFYJ",
+      "KJGG",
+      "KSFQ",
+      "KCPK",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "usmc",
+      "army",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KHWY",
+       "KCJR",
+       "KOMH",
+       "KGVE",
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "7W4",
+       "KOFP",
+       "KRIC",
+       "W96"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KPTB",
+       "KBKT"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "W81",
+       "W31"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KJGG",
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KMFV",
+       "9VG"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KAKQ",
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KLVL",
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KEMV",
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s24",
+   "base": "KROA",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "W13",
+      "KCHO",
+      "KGVE",
+      "7W4",
+      "KFVX",
+      "W31",
+      "KAVC",
+      "KCXE",
+      "KLYH",
+      "W90",
+      "W91",
+      "KBCB",
+      "KHLX",
+      "KJFZ",
+      "KFYJ",
+      "KAKQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "vasc",
+      "army",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KROA",
+      "end": "KVJI",
+      "closing": false,
+      "stops": [
+       "KPSK",
+       "KMKJ",
+       "KLNP",
+       "0VG",
+       "KVJI"
+      ]
+     },
+     {
+      "start": "KVJI",
+      "end": "KLVL",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KDAN",
+       "W78",
+       "W63",
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KLVL",
+      "end": "W75",
+      "closing": false,
+      "stops": [
+       "KEMV",
+       "KFKN",
+       "KSFQ",
+       "42VA",
+       "KMFV",
+       "W75"
+      ]
+     },
+     {
+      "start": "W75",
+      "end": "KOFP",
+      "closing": false,
+      "stops": [
+       "KPHF",
+       "KJGG",
+       "KXSA",
+       "W96",
+       "KRIC",
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KOFP",
+      "end": "KOMH",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KPTB",
+       "KBKT",
+       "W81",
+       "KLKU",
+       "KOMH"
+      ]
+     },
+     {
+      "start": "KOMH",
+      "end": "KJYO",
+      "closing": false,
+      "stops": [
+       "KEZF",
+       "KRMN",
+       "KHWY",
+       "KHEF",
+       "KIAD",
+       "KJYO"
+      ]
+     },
+     {
+      "start": "KJYO",
+      "end": "W24",
+      "closing": false,
+      "stops": [
+       "KOKV",
+       "8W2",
+       "KVBW",
+       "KHSP",
+       "W24"
+      ]
+     },
+     {
+      "start": "W24",
+      "end": "KROA",
+      "closing": true,
+      "stops": [
+       "0V4"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar",
+     "shannon",
+     "usmc",
+     "smv",
+     "airpwr",
+     "milav"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s25",
+   "base": "KHEF",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "15",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "shannon",
+      "smv",
+      "vasc",
+      "army",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KHWY",
+       "KCJR",
+       "KOMH",
+       "KGVE",
+       "KLKU",
+       "7W4",
+       "KOFP",
+       "KRIC",
+       "KAKQ",
+       "KFKN",
+       "KSFQ",
+       "KJGG",
+       "KPHF",
+       "9VG",
+       "KMFV",
+       "KTGI",
+       "W75",
+       "KFYJ",
+       "W96"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KAVC",
+       "KLVL",
+       "KEMV",
+       "KPVG",
+       "KCPK",
+       "KORF"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s26",
+   "base": "KOKV",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "110",
+    "gnd": "45",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KJYO",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KVBW",
+      "KHSP",
+      "KCHO",
+      "KOFP",
+      "KFCI",
+      "KPTB",
+      "KBKT",
+      "KAVC",
+      "KLVL",
+      "KCXE",
+      "W63",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KROA",
+      "KPSK",
+      "KHLX",
+      "KJFZ",
+      "KLNP",
+      "KFYJ",
+      "KPHF",
+      "KFKN",
+      "KPVG",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "vasc",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KJYO",
+      "KHEF",
+      "KRMN",
+      "KCJR",
+      "KLUA",
+      "KVBW",
+      "KCHO",
+      "KOMH",
+      "KLKU",
+      "KLVL",
+      "W63",
+      "W78",
+      "0V4",
+      "W24",
+      "W90",
+      "W91",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KFYJ",
+      "KJGG",
+      "KSFQ",
+      "KCPK",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "usmc",
+      "smv",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KHWY",
+       "KEZF",
+       "7W4",
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KSHD",
+       "W13",
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KXSA",
+       "W96",
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W81",
+       "W31"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KAKQ",
+       "KEMV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KBCB",
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KMKJ"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s27",
+   "base": "KHEF",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "45",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KHEF",
+      "KEZF",
+      "KFRR",
+      "8W2",
+      "KSHD",
+      "KCHO",
+      "KLKU",
+      "KRIC",
+      "KFCI",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "W31",
+      "KLVL",
+      "KLYH",
+      "KDAN",
+      "KROA",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "KXSA",
+      "KPHF",
+      "KAKQ",
+      "KPVG",
+      "KTGI",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "vasc",
+      "airpwr",
+      "army"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KHEF",
+      "end": "KLUA",
+      "closing": false,
+      "stops": [
+       "KJYO",
+       "KOKV",
+       "KLUA"
+      ]
+     },
+     {
+      "start": "KLUA",
+      "end": "W24",
+      "closing": false,
+      "stops": [
+       "KVBW",
+       "W13",
+       "W24"
+      ]
+     },
+     {
+      "start": "W24",
+      "end": "W91",
+      "closing": false,
+      "stops": [
+       "0V4",
+       "W90",
+       "W91"
+      ]
+     },
+     {
+      "start": "W91",
+      "end": "KPSK",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "KBCB",
+       "KPSK"
+      ]
+     },
+     {
+      "start": "KPSK",
+      "end": "KHLX",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KHLX",
+      "end": "W63",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "W78",
+       "W63"
+      ]
+     },
+     {
+      "start": "W63",
+      "end": "KFKN",
+      "closing": false,
+      "stops": [
+       "KCXE",
+       "KAVC",
+       "KEMV",
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KFKN",
+      "end": "9VG",
+      "closing": false,
+      "stops": [
+       "KSFQ",
+       "KCPK",
+       "KORF",
+       "9VG"
+      ]
+     },
+     {
+      "start": "9VG",
+      "end": "W96",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KFYJ",
+       "KJGG",
+       "W96"
+      ]
+     },
+     {
+      "start": "W96",
+      "end": "7W4",
+      "closing": false,
+      "stops": [
+       "KBKT",
+       "KOFP",
+       "7W4"
+      ]
+     },
+     {
+      "start": "7W4",
+      "end": "KHWY",
+      "closing": false,
+      "stops": [
+       "KGVE",
+       "KOMH",
+       "KCJR",
+       "KHWY"
+      ]
+     },
+     {
+      "start": "KHWY",
+      "end": "KHEF",
+      "closing": true,
+      "stops": [
+       "KRMN"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s28",
+   "base": "KLYH",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "45",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KCJR",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "KVBW",
+      "KGVE",
+      "KLKU",
+      "KOFP",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "W63",
+      "W91",
+      "KMTV",
+      "KBCB",
+      "KJFZ",
+      "KVJI",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "airpwr",
+      "army"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "W24",
+       "7W4",
+       "KOMH",
+       "KCHO",
+       "8W2",
+       "KOKV",
+       "KJYO",
+       "KHEF",
+       "KHWY",
+       "KRMN",
+       "KEZF",
+       "KXSA",
+       "W75",
+       "KFYJ",
+       "W96",
+       "KRIC",
+       "KFCI",
+       "KSFQ",
+       "KFKN",
+       "KPTB",
+       "W81",
+       "KFVX",
+       "KCXE",
+       "W78",
+       "0V4",
+       "W90"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KROA",
+       "KPSK",
+       "KLNP",
+       "0VG",
+       "KMKJ",
+       "KHLX",
+       "KDAN",
+       "KPVG",
+       "KMFV",
+       "W13",
+       "KHSP"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s29",
+   "base": "KOKV",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "180",
+    "gnd": "15",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "army",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [],
+     "museums": [
+      "usmc",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KFRR",
+       "KLUA",
+       "8W2",
+       "KVBW",
+       "KSHD",
+       "W13",
+       "KCHO",
+       "KGVE",
+       "KOMH"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KEZF",
+       "KFYJ",
+       "W96",
+       "KRIC",
+       "KOFP",
+       "7W4",
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KJGG",
+       "KPHF",
+       "9VG",
+       "KMFV",
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KAKQ",
+       "KFKN",
+       "KSFQ",
+       "KPVG",
+       "42VA"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [
+     "shannon",
+     "smv",
+     "vasc",
+     "airpwr",
+     "milav"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s30",
+   "base": "KROA",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "smv"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KBCB",
+       "KPSK",
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W91",
+       "W90",
+       "KLYH"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KHSP"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W24",
+       "0V4"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W78"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W13"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KMKJ"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KSHD"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W63"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W31"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KBKT"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KVJI"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "0VG"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s31",
+   "base": "KLYH",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "25",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KCJR",
+      "KOKV",
+      "KLUA",
+      "W13",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KLVL",
+      "KCXE",
+      "W78",
+      "KLYH",
+      "W90",
+      "KHLX",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KMFV"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "W24",
+       "0V4",
+       "W91",
+       "KMKJ",
+       "KVJI",
+       "KJFZ",
+       "KPSK",
+       "KBCB",
+       "KROA"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KFVX",
+       "W81",
+       "KBKT",
+       "W31",
+       "KAVC",
+       "W63",
+       "KDAN",
+       "KMTV",
+       "KHSP"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KSHD",
+       "KVBW",
+       "8W2",
+       "KFRR",
+       "KJYO",
+       "KIAD",
+       "KHEF",
+       "KHWY",
+       "KRMN",
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KCHO",
+       "KOMH",
+       "KTGI",
+       "W75",
+       "KFYJ",
+       "W96",
+       "KRIC",
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KEMV",
+       "KFKN",
+       "KPHF",
+       "KJGG",
+       "KAKQ",
+       "KPTB",
+       "KFCI"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KXSA",
+       "9VG"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KLNP",
+       "0VG"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s32",
+   "base": "KSHD",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "180",
+    "gnd": "15",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "W81",
+      "W31",
+      "KAVC",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KPHF",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "usmc",
+      "smv",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s33",
+   "base": "KLNP",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "140",
+    "gnd": "45",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHEF",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "W96",
+      "KPTB",
+      "KBKT",
+      "W31",
+      "W78",
+      "KLYH",
+      "W24",
+      "KDAN",
+      "KJFZ",
+      "KXSA",
+      "W75",
+      "KJGG",
+      "KPHF",
+      "KPVG",
+      "KORF",
+      "KTGI"
+     ],
+     "museums": [
+      "udvar",
+      "usmc",
+      "smv",
+      "army",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "W63",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KMKJ",
+       "KHLX",
+       "W63"
+      ]
+     },
+     {
+      "start": "W63",
+      "end": "KFKN",
+      "closing": false,
+      "stops": [
+       "KCXE",
+       "KAVC",
+       "KLVL",
+       "KEMV",
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KFKN",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "KSFQ",
+       "KCPK",
+       "KAKQ",
+       "KFYJ",
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "0V4",
+      "closing": false,
+      "stops": [
+       "KOFP",
+       "KFCI",
+       "W81",
+       "KFVX",
+       "0V4"
+      ]
+     },
+     {
+      "start": "0V4",
+      "end": "KLNP",
+      "closing": true,
+      "stops": [
+       "W90",
+       "W91",
+       "KROA",
+       "KBCB",
+       "KPSK"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s34",
+   "base": "KMFV",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "140",
+    "gnd": "25",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KRMN",
+      "KEZF",
+      "KOKV",
+      "KLUA",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KLVL",
+      "KCXE",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KJGG",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "9VG"
+     ],
+     "museums": [
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KTGI",
+       "KIAD",
+       "KFRR",
+       "8W2",
+       "KSHD",
+       "KJFZ",
+       "KMKJ",
+       "KHLX",
+       "KPSK",
+       "KCHO",
+       "KCJR",
+       "KHWY",
+       "KEZF",
+       "7W4",
+       "KOFP",
+       "KPTB",
+       "W81",
+       "W63",
+       "KAVC",
+       "KEMV",
+       "KFKN",
+       "KAKQ",
+       "KPHF",
+       "KFYJ"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar",
+     "shannon"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s35",
+   "base": "KORF",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KJYO",
+      "KRMN",
+      "KFRR",
+      "KLUA",
+      "KVBW",
+      "KCHO",
+      "KOMH",
+      "7W4",
+      "KOFP",
+      "KFCI",
+      "KFVX",
+      "W81",
+      "W31",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "0V4",
+      "W90",
+      "KMTV",
+      "KROA",
+      "KHLX",
+      "KJFZ",
+      "W75",
+      "KPHF",
+      "KSFQ",
+      "KPVG",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": []
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KDCA",
+      "KHWY",
+      "KCJR",
+      "KFRR",
+      "8W2",
+      "KHSP",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KMTV",
+      "KPSK",
+      "KMKJ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KCPK"
+     ],
+     "museums": [
+      "shannon",
+      "smv",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KPHF",
+       "KROA",
+       "KBCB",
+       "W13",
+       "KSHD",
+       "KOKV",
+       "KIAD",
+       "KHEF",
+       "KRMN",
+       "KEZF",
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KPTB",
+       "KBKT",
+       "W78",
+       "KDAN"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar",
+     "usmc",
+     "vasc",
+     "airpwr",
+     "army",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s36",
+   "base": "KORF",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "next",
+    "mus": "on",
+    "tas": "140",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KCJR",
+      "KOKV",
+      "KVBW",
+      "KHSP",
+      "KCHO",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KEMV",
+      "KCXE",
+      "W78",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "W75",
+      "KFYJ",
+      "KPHF",
+      "KAKQ",
+      "KSFQ",
+      "KCPK",
+      "KTGI"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KORF",
+      "end": "KPTB",
+      "closing": false,
+      "stops": [
+       "KPVG",
+       "KFKN",
+       "KLVL",
+       "W81",
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KPTB",
+      "end": "KORF",
+      "closing": true,
+      "stops": [
+       "KJGG"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s37",
+   "base": "KMFV",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "15",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHWY",
+      "KEZF",
+      "KCJR",
+      "KFRR",
+      "KFVX",
+      "W31",
+      "KHLX",
+      "KVJI",
+      "KMFV"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KMFV",
+      "end": "KFKN",
+      "closing": false,
+      "stops": [
+       "9VG",
+       "KJGG",
+       "KPHF",
+       "KORF",
+       "KCPK",
+       "KPVG",
+       "KSFQ",
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KFKN",
+      "end": "KDAN",
+      "closing": false,
+      "stops": [
+       "KAKQ",
+       "KEMV",
+       "KLVL",
+       "KAVC",
+       "W63",
+       "W78",
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KDAN",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KMKJ",
+       "0VG",
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "W91",
+      "closing": false,
+      "stops": [
+       "KJFZ",
+       "KPSK",
+       "KBCB",
+       "KROA",
+       "KHSP",
+       "W91"
+      ]
+     },
+     {
+      "start": "W91",
+      "end": "KPTB",
+      "closing": false,
+      "stops": [
+       "W90",
+       "KLYH",
+       "W24",
+       "0V4",
+       "KCXE",
+       "W81",
+       "KBKT",
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KPTB",
+      "end": "KCHO",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KRIC",
+       "W96",
+       "KOFP",
+       "7W4",
+       "KLKU",
+       "KOMH",
+       "KGVE",
+       "KCHO"
+      ]
+     },
+     {
+      "start": "KCHO",
+      "end": "KIAD",
+      "closing": false,
+      "stops": [
+       "W13",
+       "KSHD",
+       "KVBW",
+       "8W2",
+       "KLUA",
+       "KOKV",
+       "KJYO",
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KIAD",
+      "end": "KMFV",
+      "closing": true,
+      "stops": [
+       "KHEF",
+       "KRMN",
+       "KXSA",
+       "KFYJ",
+       "W75",
+       "KTGI"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s38",
+   "base": "KSHD",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "25",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHEF",
+      "KHWY",
+      "KCJR",
+      "KOKV",
+      "7W4",
+      "KRIC",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KROA",
+      "KBCB",
+      "KJFZ",
+      "KPHF",
+      "KAKQ",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KLUA",
+      "8W2",
+      "W13",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "KOFP",
+      "KFCI",
+      "W96",
+      "W81",
+      "KBKT",
+      "W31",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W78",
+      "W24",
+      "W90",
+      "KDAN",
+      "KMTV",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "KFYJ",
+      "KAKQ",
+      "KPVG",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KVBW",
+       "KHSP",
+       "KLNP",
+       "W63",
+       "KFKN",
+       "KORF",
+       "KJGG",
+       "W75",
+       "KTGI",
+       "KRMN",
+       "KIAD",
+       "KFRR",
+       "KCHO"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s39",
+   "base": "KRIC",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "45",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KRIC",
+      "end": "KFYJ",
+      "closing": false,
+      "stops": [
+       "W96",
+       "KXSA",
+       "KFYJ"
+      ]
+     },
+     {
+      "start": "KFYJ",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "W75",
+       "KTGI",
+       "KMFV"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "42VA",
+      "closing": false,
+      "stops": [
+       "9VG",
+       "KORF",
+       "42VA"
+      ]
+     },
+     {
+      "start": "42VA",
+      "end": "KPHF",
+      "closing": false,
+      "stops": [
+       "KCPK",
+       "KPVG",
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KPHF",
+      "end": "KSFQ",
+      "closing": false,
+      "stops": [
+       "KJGG",
+       "KAKQ",
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KSFQ",
+      "end": "KLVL",
+      "closing": false,
+      "stops": [
+       "KFKN",
+       "KEMV",
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KLVL",
+      "end": "W63",
+      "closing": false,
+      "stops": [
+       "KAVC",
+       "KCXE",
+       "W63"
+      ]
+     },
+     {
+      "start": "W63",
+      "end": "KMTV",
+      "closing": false,
+      "stops": [
+       "W78",
+       "KDAN",
+       "KMTV"
+      ]
+     },
+     {
+      "start": "KMTV",
+      "end": "KVJI",
+      "closing": false,
+      "stops": [
+       "KHLX",
+       "KVJI"
+      ]
+     },
+     {
+      "start": "KVJI",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KPSK",
+      "closing": false,
+      "stops": [
+       "KJFZ",
+       "KMKJ",
+       "KPSK"
+      ]
+     },
+     {
+      "start": "KPSK",
+      "end": "W91",
+      "closing": false,
+      "stops": [
+       "KBCB",
+       "KROA",
+       "W91"
+      ]
+     },
+     {
+      "start": "W91",
+      "end": "W24",
+      "closing": false,
+      "stops": [
+       "W90",
+       "KLYH",
+       "W24"
+      ]
+     },
+     {
+      "start": "W24",
+      "end": "KVBW",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "KVBW"
+      ]
+     },
+     {
+      "start": "KVBW",
+      "end": "KFRR",
+      "closing": false,
+      "stops": [
+       "8W2",
+       "KLUA",
+       "KFRR"
+      ]
+     },
+     {
+      "start": "KFRR",
+      "end": "KIAD",
+      "closing": false,
+      "stops": [
+       "KOKV",
+       "KJYO",
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KIAD",
+      "end": "KCJR",
+      "closing": false,
+      "stops": [
+       "KHEF",
+       "KHWY",
+       "KCJR"
+      ]
+     },
+     {
+      "start": "KCJR",
+      "end": "7W4",
+      "closing": false,
+      "stops": [
+       "KRMN",
+       "KEZF",
+       "7W4"
+      ]
+     },
+     {
+      "start": "7W4",
+      "end": "KGVE",
+      "closing": false,
+      "stops": [
+       "KLKU",
+       "KOMH",
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KGVE",
+      "end": "W13",
+      "closing": false,
+      "stops": [
+       "KCHO",
+       "KSHD",
+       "W13"
+      ]
+     },
+     {
+      "start": "W13",
+      "end": "W81",
+      "closing": false,
+      "stops": [
+       "0V4",
+       "KFVX",
+       "W81"
+      ]
+     },
+     {
+      "start": "W81",
+      "end": "KPTB",
+      "closing": false,
+      "stops": [
+       "W31",
+       "KBKT",
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KPTB",
+      "end": "KRIC",
+      "closing": true,
+      "stops": [
+       "KFCI",
+       "KOFP"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [
+     "udvar",
+     "shannon",
+     "usmc",
+     "smv",
+     "vasc",
+     "airpwr",
+     "army",
+     "milav",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s40",
+   "base": "KLYH",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "15",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KJYO",
+      "KOKV",
+      "8W2",
+      "KOMH",
+      "KFCI",
+      "W81",
+      "KBKT",
+      "KLVL",
+      "KMKJ",
+      "KVJI",
+      "KLNP",
+      "W75",
+      "KJGG",
+      "KAKQ",
+      "KCPK"
+     ],
+     "museums": [
+      "smv",
+      "airpwr",
+      "army",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "W24",
+       "W31",
+       "KEMV",
+       "KAVC",
+       "KCXE",
+       "W63",
+       "W78",
+       "KDAN",
+       "KMTV",
+       "KHLX",
+       "KPSK",
+       "KBCB",
+       "KROA",
+       "W91",
+       "W90"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "0V4",
+       "KFVX",
+       "KLKU",
+       "7W4",
+       "KOFP",
+       "KRIC",
+       "W96",
+       "KFYJ",
+       "KXSA",
+       "KEZF",
+       "KRMN",
+       "KCJR",
+       "KHWY",
+       "KHEF",
+       "KIAD",
+       "KFRR"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "W13",
+       "KCHO",
+       "KGVE",
+       "KLUA",
+       "KVBW",
+       "KSHD",
+       "KHSP",
+       "KJFZ",
+       "0VG"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KPTB",
+       "KFKN",
+       "KSFQ",
+       "KPVG",
+       "KORF",
+       "KPHF",
+       "9VG",
+       "KMFV",
+       "KTGI"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [
+     "udvar",
+     "shannon",
+     "usmc",
+     "vasc",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s41",
+   "base": "KSHD",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "milav"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KHWY",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KPTB",
+      "KFVX",
+      "W81",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "KCXE",
+      "W63",
+      "W78",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W91",
+      "KMTV",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KCPK",
+      "KORF",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KVBW",
+       "8W2",
+       "KOKV",
+       "KCJR",
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "KROA",
+       "KDAN",
+       "W90"
+      ]
+     },
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KPTB",
+       "W96",
+       "W75"
+      ]
+     },
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KPSK",
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KSHD",
+      "end": "KSHD",
+      "closing": false,
+      "stops": [
+       "KTGI",
+       "KCPK",
+       "KPVG"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s42",
+   "base": "KLYH",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "W13",
+      "closing": false,
+      "stops": [
+       "W24",
+       "KHSP",
+       "W13"
+      ]
+     },
+     {
+      "start": "W13",
+      "end": "KLUA",
+      "closing": false,
+      "stops": [
+       "KSHD",
+       "KVBW",
+       "8W2",
+       "KLUA"
+      ]
+     },
+     {
+      "start": "KLUA",
+      "end": "KJYO",
+      "closing": false,
+      "stops": [
+       "KFRR",
+       "KOKV",
+       "KJYO"
+      ]
+     },
+     {
+      "start": "KJYO",
+      "end": "KEZF",
+      "closing": false,
+      "stops": [
+       "KIAD",
+       "KHEF",
+       "KRMN",
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KEZF",
+      "end": "KGVE",
+      "closing": false,
+      "stops": [
+       "KHWY",
+       "KCJR",
+       "KOMH",
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KGVE",
+      "end": "7W4",
+      "closing": false,
+      "stops": [
+       "KCHO",
+       "KLKU",
+       "7W4"
+      ]
+     },
+     {
+      "start": "7W4",
+      "end": "KPTB",
+      "closing": false,
+      "stops": [
+       "KOFP",
+       "KFCI",
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KPTB",
+      "end": "W96",
+      "closing": false,
+      "stops": [
+       "KAKQ",
+       "KRIC",
+       "W96"
+      ]
+     },
+     {
+      "start": "W96",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KXSA",
+       "KTGI",
+       "KMFV"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KFYJ",
+      "closing": false,
+      "stops": [
+       "9VG",
+       "W75",
+       "KFYJ"
+      ]
+     },
+     {
+      "start": "KFYJ",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KJGG",
+       "KPHF",
+       "KORF"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KFKN",
+      "closing": false,
+      "stops": [
+       "KCPK",
+       "KPVG",
+       "KSFQ",
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KFKN",
+      "end": "KAVC",
+      "closing": false,
+      "stops": [
+       "KEMV",
+       "KLVL",
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KAVC",
+      "end": "KFVX",
+      "closing": false,
+      "stops": [
+       "KBKT",
+       "W81",
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KFVX",
+      "end": "KCXE",
+      "closing": false,
+      "stops": [
+       "0V4",
+       "W31",
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KCXE",
+      "end": "KDAN",
+      "closing": false,
+      "stops": [
+       "W63",
+       "W78",
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KDAN",
+      "end": "KVJI",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KHLX",
+       "KVJI"
+      ]
+     },
+     {
+      "start": "KVJI",
+      "end": "KJFZ",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KLNP",
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KJFZ",
+      "end": "KBCB",
+      "closing": false,
+      "stops": [
+       "KMKJ",
+       "KPSK",
+       "KBCB"
+      ]
+     },
+     {
+      "start": "KBCB",
+      "end": "KLYH",
+      "closing": true,
+      "stops": [
+       "KROA",
+       "W91",
+       "W90"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s43",
+   "base": "KLNP",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "15",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KRMN",
+      "KEZF",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "KOMH",
+      "KGVE",
+      "KOFP",
+      "W96",
+      "KAVC",
+      "KEMV",
+      "KLYH",
+      "W90",
+      "KMTV",
+      "KMKJ",
+      "KLNP",
+      "KFYJ",
+      "KPVG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": true,
+      "stops": [
+       "KVJI",
+       "KHLX",
+       "KROA",
+       "KBCB",
+       "KPSK",
+       "KJFZ"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s44",
+   "base": "KLYH",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "15",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KJYO",
+      "KHEF",
+      "KCJR",
+      "8W2",
+      "KSHD",
+      "KGVE",
+      "7W4",
+      "KOFP",
+      "W96",
+      "KPTB",
+      "W24",
+      "KDAN",
+      "KROA",
+      "KHLX",
+      "KPHF",
+      "KORF"
+     ],
+     "museums": [
+      "shannon",
+      "smv",
+      "vmt"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KOKV",
+      "KVBW",
+      "KCHO",
+      "7W4",
+      "KFCI",
+      "W96",
+      "W63",
+      "KDAN",
+      "KPSK",
+      "KHLX",
+      "KJGG",
+      "KSFQ",
+      "KMFV"
+     ],
+     "museums": [
+      "usmc",
+      "airpwr"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W90",
+       "W91",
+       "KMTV",
+       "KMKJ",
+       "KVJI",
+       "0VG",
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KIAD",
+      "closing": false,
+      "stops": [
+       "KJFZ",
+       "KBCB",
+       "KHSP",
+       "W13",
+       "KLUA",
+       "KFRR",
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KIAD",
+      "end": "W75",
+      "closing": false,
+      "stops": [
+       "KHWY",
+       "KRMN",
+       "KEZF",
+       "KOMH",
+       "KLKU",
+       "KRIC",
+       "KXSA",
+       "KFYJ",
+       "W75"
+      ]
+     },
+     {
+      "start": "W75",
+      "end": "KAVC",
+      "closing": false,
+      "stops": [
+       "KTGI",
+       "9VG",
+       "KCPK",
+       "KPVG",
+       "KFKN",
+       "KAKQ",
+       "KEMV",
+       "KLVL",
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KAVC",
+      "end": "KLYH",
+      "closing": true,
+      "stops": [
+       "KBKT",
+       "W81",
+       "KFVX",
+       "W31",
+       "KCXE",
+       "W78",
+       "0V4"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s45",
+   "base": "KMFV",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "all",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHWY",
+      "KFRR",
+      "KLUA",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "W81",
+      "KBKT",
+      "W63",
+      "W24",
+      "KDAN",
+      "KROA",
+      "KBCB",
+      "KJFZ",
+      "KVJI",
+      "KLNP",
+      "KSFQ",
+      "KCPK"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KMFV",
+      "end": "KRIC",
+      "closing": false,
+      "stops": [
+       "9VG",
+       "KJGG",
+       "KPHF",
+       "KORF",
+       "42VA",
+       "KPVG",
+       "KFKN",
+       "KAKQ",
+       "W96",
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KRIC",
+      "end": "KHLX",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KPTB",
+       "KEMV",
+       "KLVL",
+       "KAVC",
+       "KCXE",
+       "W78",
+       "KMTV",
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KHLX",
+      "end": "W90",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KMKJ",
+       "KPSK",
+       "W91",
+       "W90"
+      ]
+     },
+     {
+      "start": "W90",
+      "end": "KOKV",
+      "closing": false,
+      "stops": [
+       "KLYH",
+       "0V4",
+       "W31",
+       "KFVX",
+       "KSHD",
+       "8W2",
+       "KCJR",
+       "KOKV"
+      ]
+     },
+     {
+      "start": "KOKV",
+      "end": "KMFV",
+      "closing": true,
+      "stops": [
+       "KJYO",
+       "KIAD",
+       "KHEF",
+       "KRMN",
+       "KEZF",
+       "KXSA",
+       "KFYJ",
+       "W75",
+       "KTGI"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [
+     "milav"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s46",
+   "base": "KCHO",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "15",
+    "budget": "24",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KJYO",
+      "KEZF",
+      "KLUA",
+      "W96",
+      "KFVX",
+      "W81",
+      "KLVL",
+      "KCXE",
+      "W90",
+      "KMTV",
+      "KHLX",
+      "W75",
+      "KFYJ",
+      "KPHF",
+      "KCPK",
+      "9VG"
+     ],
+     "museums": [
+      "vasc",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KCHO",
+      "end": "KCHO",
+      "closing": true,
+      "stops": [
+       "KGVE",
+       "KOMH",
+       "KLKU",
+       "7W4",
+       "KOFP",
+       "KRIC",
+       "KPTB",
+       "KFCI"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s47",
+   "base": "KROA",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "all",
+    "mus": "off",
+    "tas": "90",
+    "gnd": "15",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KHWY",
+      "KCJR",
+      "KFRR",
+      "KLUA",
+      "KSHD",
+      "W13",
+      "KOFP",
+      "KRIC",
+      "W81",
+      "KBKT",
+      "KCXE",
+      "0V4",
+      "KLYH",
+      "KPSK",
+      "KLNP",
+      "0VG",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": []
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KHWY",
+      "KRMN",
+      "KCJR",
+      "KOKV",
+      "W13",
+      "KAVC",
+      "KEMV",
+      "W24",
+      "W90",
+      "KROA",
+      "KHLX",
+      "KXSA",
+      "KJGG",
+      "KFKN",
+      "KPVG",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KBCB",
+       "KPSK",
+       "KJFZ",
+       "KMKJ",
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W91",
+       "W78",
+       "0V4",
+       "W24",
+       "KLYH",
+       "W90"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "KVBW",
+       "8W2",
+       "KSHD"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KDAN",
+       "W63",
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KFVX",
+       "W81",
+       "KBKT",
+       "W31"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KCHO",
+       "KOMH",
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KAVC",
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KLKU",
+       "7W4"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KLNP"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KLUA",
+       "KFRR"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KFCI",
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KEMV"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W96"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KOKV"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KHEF"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KXSA"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KFYJ"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KJYO"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KJGG"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "0VG"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "W75"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KROA",
+      "end": "KROA",
+      "closing": false,
+      "stops": [
+       "KMFV"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s48",
+   "base": "KLNP",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "next",
+    "mus": "off",
+    "tas": "110",
+    "gnd": "45",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KHEF",
+      "KRMN",
+      "KEZF",
+      "KOKV",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KOMH",
+      "KGVE",
+      "KRIC",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KEMV",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KMTV",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KXSA",
+      "KFYJ",
+      "KJGG",
+      "KPHF",
+      "KSFQ",
+      "KPVG",
+      "KCPK",
+      "KTGI"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "vasc",
+      "army"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "W78",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KVJI",
+       "W78"
+      ]
+     },
+     {
+      "start": "W78",
+      "end": "KFKN",
+      "closing": false,
+      "stops": [
+       "W63",
+       "KCXE",
+       "KLVL",
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KFKN",
+      "end": "KAKQ",
+      "closing": false,
+      "stops": [
+       "KORF",
+       "9VG",
+       "KMFV",
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KAKQ",
+      "end": "KLNP",
+      "closing": true,
+      "stops": [
+       "W81",
+       "0V4",
+       "KHSP",
+       "KROA"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s49",
+   "base": "KROA",
+   "controls": {
+    "mode": "tour",
+    "cov": "all",
+    "target": "all",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KHWY",
+      "KEZF",
+      "KOKV",
+      "KFRR",
+      "KLUA",
+      "8W2",
+      "W13",
+      "KHSP",
+      "KOMH",
+      "KLKU",
+      "KOFP",
+      "KRIC",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KCXE",
+      "W63",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "KMTV",
+      "KROA",
+      "KBCB",
+      "KHLX",
+      "KMKJ",
+      "KJFZ",
+      "KVJI",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KPHF",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "airpwr",
+      "army",
+      "milav"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KROA",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KVBW",
+       "KSHD",
+       "KCHO",
+       "KGVE",
+       "KCJR",
+       "KHEF"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "W81",
+      "closing": false,
+      "stops": [
+       "KRMN",
+       "KTGI",
+       "7W4",
+       "W81"
+      ]
+     },
+     {
+      "start": "W81",
+      "end": "KSFQ",
+      "closing": false,
+      "stops": [
+       "KPTB",
+       "KFCI",
+       "W96",
+       "KJGG",
+       "KAKQ",
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KSFQ",
+      "end": "KDAN",
+      "closing": false,
+      "stops": [
+       "KFKN",
+       "KEMV",
+       "KLVL",
+       "KAVC",
+       "W78",
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KDAN",
+      "end": "KROA",
+      "closing": true,
+      "stops": [
+       "W91",
+       "KPSK",
+       "KLNP"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s50",
+   "base": "KLNP",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "all",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "45",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": []
+    },
+    {
+     "name": "Dana",
+     "airports": [],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KMKJ",
+       "KJFZ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "0VG",
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPSK",
+       "KBCB"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KMTV",
+       "KDAN"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KROA",
+       "W91"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHSP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W90"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLYH"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W24"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "0V4"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W78"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W13"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KVBW"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KSHD"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W63"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCHO"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "8W2"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W31"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLUA"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KBKT"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KGVE"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KOMH"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KLVL"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFRR"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "7W4"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCJR"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFCI"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPTB"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KEMV"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KOKV"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KOFP"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHWY"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KHEF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W96"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KJYO"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFKN"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KXSA"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KFYJ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KJGG"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KSFQ"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "W75"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KORF"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "9VG"
+      ]
+     },
+     {
+      "start": "KLNP",
+      "end": "KLNP",
+      "closing": false,
+      "stops": [
+       "KMFV"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s51",
+   "base": "KMFV",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "45",
+    "budget": "2",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KRMN",
+      "KEZF",
+      "KCJR",
+      "KOKV",
+      "KLUA",
+      "8W2",
+      "KSHD",
+      "KVBW",
+      "W13",
+      "KHSP",
+      "KCHO",
+      "KOMH",
+      "KGVE",
+      "KLKU",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "W96",
+      "KPTB",
+      "KFVX",
+      "KBKT",
+      "W31",
+      "KAVC",
+      "KLVL",
+      "KEMV",
+      "W63",
+      "0V4",
+      "KLYH",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KBCB",
+      "KPSK",
+      "KHLX",
+      "KMKJ",
+      "KVJI",
+      "KLNP",
+      "0VG",
+      "KXSA",
+      "W75",
+      "KFYJ",
+      "KAKQ",
+      "KFKN",
+      "KSFQ",
+      "KPVG",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KJGG"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "42VA"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KRIC"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KEZF"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KRMN"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KHEF"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KHWY"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KIAD"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "W81"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KFRR"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KCXE"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "W78"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KROA"
+      ]
+     },
+     {
+      "start": "KMFV",
+      "end": "KMFV",
+      "closing": false,
+      "stops": [
+       "KJFZ"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [
+     "udvar",
+     "shannon",
+     "usmc",
+     "smv",
+     "vasc",
+     "airpwr",
+     "army",
+     "milav",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s52",
+   "base": "KORF",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "25",
+    "budget": "3.5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KHWY",
+      "KRMN",
+      "KLKU",
+      "KFCI",
+      "W63",
+      "W24",
+      "KFYJ",
+      "KAKQ",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KCPK",
+       "KSFQ",
+       "KFKN",
+       "KEMV",
+       "KPVG"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KLVL",
+       "KAVC",
+       "W31"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KBKT",
+       "W81",
+       "KFVX"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "0V4"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KLYH"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "W90"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "W91"
+      ]
+     },
+     {
+      "start": "KORF",
+      "end": "KORF",
+      "closing": false,
+      "stops": [
+       "KROA"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s53",
+   "base": "KLNP",
+   "controls": {
+    "mode": "tour",
+    "cov": "any",
+    "target": "next",
+    "mus": "on",
+    "tas": "90",
+    "gnd": "25",
+    "budget": "8",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KDCA",
+      "KRMN",
+      "KCJR",
+      "KVBW",
+      "KHSP",
+      "KLKU",
+      "KFVX",
+      "W31",
+      "KCXE",
+      "W91",
+      "KROA",
+      "KXSA",
+      "KFYJ",
+      "KPHF",
+      "KAKQ",
+      "KORF",
+      "KMFV"
+     ],
+     "museums": [
+      "smv",
+      "vasc",
+      "airpwr",
+      "army"
+     ]
+    },
+    {
+     "name": "Dana",
+     "airports": [
+      "KIAD",
+      "KHWY",
+      "KRMN",
+      "KOKV",
+      "KLUA",
+      "KSHD",
+      "W13",
+      "KCHO",
+      "KGVE",
+      "KLKU",
+      "KFCI",
+      "W81",
+      "W31",
+      "W78",
+      "KJFZ",
+      "0VG",
+      "KXSA",
+      "KFYJ",
+      "KJGG",
+      "KPVG",
+      "KCPK",
+      "KORF",
+      "KTGI",
+      "9VG"
+     ],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLNP",
+      "end": "KPHF",
+      "closing": false,
+      "stops": [
+       "KVJI",
+       "KHLX",
+       "W91",
+       "KRIC",
+       "42VA",
+       "KPHF"
+      ]
+     },
+     {
+      "start": "KPHF",
+      "end": "KLNP",
+      "closing": true,
+      "stops": [
+       "KEZF",
+       "KRMN",
+       "KIAD",
+       "KROA",
+       "KBCB",
+       "KPSK",
+       "KMKJ",
+       "KJFZ"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [
+     "udvar",
+     "shannon",
+     "usmc",
+     "smv",
+     "vasc",
+     "airpwr",
+     "army",
+     "milav",
+     "vmt"
+    ],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s54",
+   "base": "KLYH",
+   "controls": {
+    "mode": "home",
+    "cov": "any",
+    "target": "all",
+    "mus": "on",
+    "tas": "110",
+    "gnd": "25",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [
+      "KIAD",
+      "KDCA",
+      "KJYO",
+      "KRMN",
+      "KCJR",
+      "KFRR",
+      "KLUA",
+      "KVBW",
+      "W13",
+      "KCHO",
+      "7W4",
+      "KOFP",
+      "KRIC",
+      "KFCI",
+      "KPTB",
+      "W81",
+      "KEMV",
+      "KCXE",
+      "W78",
+      "0V4",
+      "W24",
+      "W90",
+      "W91",
+      "KDAN",
+      "KMTV",
+      "KMKJ",
+      "KVJI",
+      "0VG",
+      "W75",
+      "KJGG",
+      "KPHF",
+      "KSFQ",
+      "KPVG",
+      "KORF",
+      "KTGI",
+      "KMFV",
+      "9VG"
+     ],
+     "museums": [
+      "udvar",
+      "shannon",
+      "usmc",
+      "smv",
+      "vasc",
+      "airpwr",
+      "army",
+      "milav",
+      "vmt"
+     ]
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KFVX",
+       "W31",
+       "KBKT",
+       "KLVL",
+       "KAVC",
+       "W63"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KROA",
+       "KBCB",
+       "KPSK",
+       "KJFZ",
+       "KHLX"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KHSP",
+       "KSHD",
+       "8W2",
+       "KOKV",
+       "KHEF"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KGVE",
+       "KOMH",
+       "KHWY",
+       "KEZF",
+       "KLKU"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KXSA",
+       "KFYJ",
+       "W96",
+       "KAKQ"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KFKN",
+       "KCPK"
+      ]
+     },
+     {
+      "start": "KLYH",
+      "end": "KLYH",
+      "closing": false,
+      "stops": [
+       "KLNP"
+      ]
+     }
+    ],
+    "driveAirports": [],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  },
+  {
+   "name": "s55",
+   "base": "KHEF",
+   "controls": {
+    "mode": "home",
+    "cov": "all",
+    "target": "next",
+    "mus": "off",
+    "tas": "180",
+    "gnd": "15",
+    "budget": "5",
+    "gph": "9.5"
+   },
+   "pilots": [
+    {
+     "name": "Riley",
+     "airports": [],
+     "museums": []
+    }
+   ],
+   "expected": {
+    "days": [
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KHWY",
+       "KCJR",
+       "KOMH",
+       "KGVE",
+       "KLKU",
+       "7W4",
+       "KOFP",
+       "KRIC",
+       "W96",
+       "KFYJ",
+       "W75",
+       "KMFV",
+       "KTGI"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "KJGG",
+       "KPHF",
+       "KORF",
+       "KCPK",
+       "KPVG",
+       "KSFQ",
+       "KFKN",
+       "KAKQ",
+       "KEMV",
+       "KLVL",
+       "KAVC"
+      ]
+     },
+     {
+      "start": "KHEF",
+      "end": "KHEF",
+      "closing": false,
+      "stops": [
+       "9VG"
+      ]
+     }
+    ],
+    "driveAirports": [
+     "KDCA"
+    ],
+    "flyMuseums": [],
+    "driveMuseums": []
+   }
+  }
+ ]
+}

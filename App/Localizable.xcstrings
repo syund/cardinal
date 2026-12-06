@@ -1,0 +1,1000 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "%@ +%lld → %lld/%lld" : {
+
+    },
+    "%@ +%lld → %lld/%lld · +%lld museums → %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ +%2$lld → %3$lld/%4$lld · +%#@museums@ → %6$lld/%7$lld"
+          },
+          "substitutions" : {
+            "museums" : {
+              "argNum" : 5,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg museum"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg museums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ airborne · ~%lld gal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ airborne · ~%2$lld gal"
+          }
+        }
+      }
+    },
+    "%@ kt · %@ gph · %@ min per stop · %@ h a day" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ kt · %2$@ gph · %3$@ min per stop · %4$@ h a day"
+          }
+        }
+      }
+    },
+    "%@ — %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "%@ → %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "%@, you" : {
+
+    },
+    "%@.cardinal" : {
+
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@ from %@" : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld airports" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld airport"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld airports"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld airports · %lld museums" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@airports@ · %#@museums@"
+          },
+          "substitutions" : {
+            "airports" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg airport"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg airports"
+                    }
+                  }
+                }
+              }
+            },
+            "museums" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg museum"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg museums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld flying days · %lld stops · %lld nm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@days@ · %#@stops@ · %3$lld nm"
+          },
+          "substitutions" : {
+            "days" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg flying day"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg flying days"
+                    }
+                  }
+                }
+              }
+            },
+            "stops" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg stop"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg stops"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld museums" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld museum"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld museums"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld nm" : {
+
+    },
+    "%lld nm · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld nm · %2$@"
+          }
+        }
+      }
+    },
+    "%lld nm · %@ airborne · %@ elapsed · ~%@ gal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld nm · %2$@ airborne · %3$@ elapsed · ~%4$@ gal"
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld museums" : {
+
+    },
+    "%lld of %lld needed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld needed"
+          }
+        }
+      }
+    },
+    "%lld of %lld pilots" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld pilots"
+          }
+        }
+      }
+    },
+    "%lld sm by ground" : {
+
+    },
+    "%lld/%lld airports · %lld/%lld museums" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld airports · %3$lld/%4$lld museums"
+          }
+        }
+      }
+    },
+    "%lld/%lld airports · %lld/%lld museums · %@" : {
+
+    },
+    "%lld×" : {
+
+    },
+    "About" : {
+
+    },
+    "About Cardinal" : {
+
+    },
+    "Add" : {
+
+    },
+    "Add as new pilot" : {
+
+    },
+    "Add pilot" : {
+
+    },
+    "After merge · %@ · %@" : {
+
+    },
+    "After overwrite · %@" : {
+
+    },
+    "AirDrop, Messages, or Mail" : {
+
+    },
+    "Airport or identifier" : {
+
+    },
+    "Airports" : {
+
+    },
+    "Airspeed" : {
+
+    },
+    "Already stamped" : {
+
+    },
+    "Also needed" : {
+
+    },
+    "App icon" : {
+
+    },
+    "Appearance" : {
+
+    },
+    "A–Z" : {
+
+    },
+    "Backup" : {
+
+    },
+    "Backups contain all pilots, stamps, and settings." : {
+
+    },
+    "Before you fly, check everything against the chart supplement and other approved sources." : {
+
+    },
+    "Bronze" : {
+
+    },
+    "By car: %@" : {
+
+    },
+    "By crew car from the field" : {
+
+    },
+    "By region" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cardinal can't open backup format %lld." : {
+
+    },
+    "Cardinal is a stamp log for pilots working through the Virginia Aviation Ambassadors Program." : {
+
+    },
+    "Cardinal is free. A tip is optional and helps cover the yearly cost of keeping it on the App Store. Tips unlock nothing." : {
+
+    },
+    "Cardinal is not a flight planning tool. Routes, distances, and times are rough guides for choosing stamps. They assume still air, with no taxi time or reserves." : {
+
+    },
+    "Cardinal is not an official source of navigational data. Airport positions and details are approximate and can be out of date." : {
+
+    },
+    "Cardinal is not endorsed by or associated with the Virginia Aviation Ambassadors Program or the Virginia Department of Aviation. Your printed passport is the program's record, not this app." : {
+
+    },
+    "Cardinal set the file aside as %@ and started a new logbook." : {
+
+    },
+    "Cardinal's source code is available under the Mozilla Public License 2.0 with the Commons Clause." : {
+
+    },
+    "Changes you make now won't be saved. Quit and reopen Cardinal to try again." : {
+
+    },
+    "Choose at least one pilot to import." : {
+
+    },
+    "Choose at least one pilot." : {
+
+    },
+    "Clear %@'s name and stamps?" : {
+
+    },
+    "Clear name and stamps" : {
+
+    },
+    "Clear name and stamps…" : {
+
+    },
+    "Copied" : {
+
+    },
+    "Copy" : {
+
+    },
+    "Couldn't import" : {
+
+    },
+    "Couldn't merge a change from iCloud. Update Cardinal on your other devices." : {
+
+    },
+    "Couldn't open your logbook" : {
+
+    },
+    "Couldn't reach iCloud. Try again later." : {
+
+    },
+    "Couldn't read that file." : {
+
+    },
+    "Couldn't read your logbook" : {
+
+    },
+    "Couldn't save" : {
+
+    },
+    "Couldn't save sync state: %@" : {
+
+    },
+    "Counts for %@" : {
+
+    },
+    "Counts for no one" : {
+
+    },
+    "Crew" : {
+
+    },
+    "Date stamped" : {
+
+    },
+    "Day %lld · %lld stops · finishes at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day %1$lld · %#@stops@ · finishes at %3$@"
+          },
+          "substitutions" : {
+            "stops" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg stop"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg stops"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Day %lld · %lld stops · night stop %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day %1$lld · %#@stops@ · night stop %3$@"
+          },
+          "substitutions" : {
+            "stops" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg stop"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg stops"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Day theme" : {
+
+    },
+    "Don't import" : {
+
+    },
+    "Done" : {
+
+    },
+    "Drive %lld sm from %@" : {
+
+    },
+    "Every field left" : {
+
+    },
+    "Everyone's next level" : {
+
+    },
+    "Export stamps as CSV" : {
+
+    },
+    "Fields any of us need" : {
+
+    },
+    "Fields none of us have" : {
+
+    },
+    "Fields to visit" : {
+
+    },
+    "Fly to %@ · %@" : {
+
+    },
+    "Fly-in" : {
+
+    },
+    "Flying" : {
+
+    },
+    "Follow system" : {
+
+    },
+    "For Numbers or Excel" : {
+
+    },
+    "ForeFlight" : {
+
+    },
+    "Fuel burn" : {
+
+    },
+    "Give every pilot a name." : {
+
+    },
+    "Go by car, not plane" : {
+
+    },
+    "Goes to" : {
+
+    },
+    "Gold" : {
+
+    },
+    "Help and feedback" : {
+
+    },
+    "Home" : {
+
+    },
+    "Home each night" : {
+
+    },
+    "Home field" : {
+
+    },
+    "Home field and trip settings" : {
+
+    },
+    "I understand" : {
+
+    },
+    "Import %lld pilots" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Import %lld pilot"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Import %lld pilots"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Import backup" : {
+
+    },
+    "Import from a backup file" : {
+
+    },
+    "In the backup from %@" : {
+
+    },
+    "Inside the DC Flight Restricted Zone" : {
+
+    },
+    "Keep %@" : {
+
+    },
+    "Keep current" : {
+
+    },
+    "Last synced %@" : {
+
+    },
+    "Length of a flying day" : {
+
+    },
+    "Map" : {
+
+    },
+    "Mark %@ as you" : {
+
+    },
+    "Match theme" : {
+
+    },
+    "Me" : {
+
+    },
+    "Merge with %@" : {
+
+    },
+    "Mode" : {
+
+    },
+    "More for %@" : {
+
+    },
+    "Museum stops" : {
+
+    },
+    "Museum, town, or field" : {
+
+    },
+    "Museums" : {
+
+    },
+    "Museums map" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name already used" : {
+
+    },
+    "Needs a name" : {
+
+    },
+    "New pilot" : {
+
+    },
+    "New · %@" : {
+
+    },
+    "Next level" : {
+
+    },
+    "Night theme" : {
+
+    },
+    "No airport matches “%@”" : {
+
+    },
+    "No museum matches “%@”" : {
+
+    },
+    "No pilots" : {
+
+    },
+    "Not flying" : {
+
+    },
+    "Not for flight planning" : {
+
+    },
+    "Nothing left to fly" : {
+
+    },
+    "OK" : {
+
+    },
+    "On this %@ after import" : {
+
+    },
+    "One theme" : {
+
+    },
+    "Open a backup file" : {
+
+    },
+    "Opens the date and Remove stamp" : {
+
+    },
+    "Overnight tour" : {
+
+    },
+    "Overwrite %@" : {
+
+    },
+    "Passport" : {
+
+    },
+    "Pick who's flying" : {
+
+    },
+    "Pilot" : {
+
+    },
+    "Pilots" : {
+
+    },
+    "Pilots to include" : {
+
+    },
+    "Plan" : {
+
+    },
+    "Plan every field left" : {
+
+    },
+    "Plan for" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Privacy policy" : {
+
+    },
+    "Reach %@" : {
+
+    },
+    "Remove %@?" : {
+
+    },
+    "Remove pilot and stamps" : {
+
+    },
+    "Remove stamp" : {
+
+    },
+    "Remove…" : {
+
+    },
+    "Rename" : {
+
+    },
+    "Safety seminar" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save backup to Files" : {
+
+    },
+    "Save to Files" : {
+
+    },
+    "Send" : {
+
+    },
+    "Send backup" : {
+
+    },
+    "Send or save pilots" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share your pilots and stamps with your other devices." : {
+
+    },
+    "Sign in to iCloud in the Settings app to use this." : {
+
+    },
+    "Silver" : {
+
+    },
+    "Sort" : {
+
+    },
+    "Source code" : {
+
+    },
+    "Speed, fuel, and timing" : {
+
+    },
+    "Stamp #%lld" : {
+
+    },
+    "Stamps it today" : {
+
+    },
+    "Sync pilots and stamps" : {
+
+    },
+    "Sync pilots and stamps is off. Your pilots and stamps stay on this device. To sync them with the iCloud account signed in now, turn it on in Settings." : {
+
+    },
+    "Syncing…" : {
+
+    },
+    "Tap the circle by your name." : {
+
+    },
+    "Thank you." : {
+
+    },
+    "That isn't a Cardinal backup." : {
+
+    },
+    "That's %lld pilots. Cardinal holds %lld." : {
+
+    },
+    "The backup looks damaged (%@). Nothing was changed." : {
+
+    },
+    "The catalog has %lld airports, and the program publishes 65. It follows the FAA's public-use list for Virginia, so it adds Dulles, National, and Manassas and leaves out Grundy (KGDY), which is closed." : {
+
+    },
+    "The tip didn't go through. You weren't charged." : {
+
+    },
+    "Theme" : {
+
+    },
+    "This backup came from a newer version of Cardinal (format %lld). Update Cardinal to open it." : {
+
+    },
+    "This build isn't signed for iCloud." : {
+
+    },
+    "This device stopped syncing pilots and stamps. To upload them again, turn on Sync pilots and stamps in Settings." : {
+
+    },
+    "Time on the ground per stop" : {
+
+    },
+    "Tip %@" : {
+
+    },
+    "Tip jar" : {
+
+    },
+    "Trip" : {
+
+    },
+    "Trip style" : {
+
+    },
+    "Trips" : {
+
+    },
+    "Two pilots are named %@. Rename one, or pick Merge with %@." : {
+
+    },
+    "Unchanged · %@" : {
+
+    },
+    "Use %@" : {
+
+    },
+    "Use backup's" : {
+
+    },
+    "Version" : {
+
+    },
+    "Waiting for approval." : {
+
+    },
+    "Who's flying" : {
+
+    },
+    "Your iCloud storage is full." : {
+
+    },
+    "Your logbook lives on this device and in your own device backups. Cardinal has no server and no analytics. Nothing leaves the device unless you export a file or turn on iCloud sync, which keeps your data in your own iCloud account." : {
+
+    },
+    "by car" : {
+
+    },
+    "gph" : {
+
+    },
+    "hours" : {
+
+    },
+    "iCloud" : {
+
+    },
+    "iCloud account changed" : {
+
+    },
+    "iCloud data deleted" : {
+
+    },
+    "iCloud is restricted on this device." : {
+
+    },
+    "iCloud isn't available right now. Try again later." : {
+
+    },
+    "iCloud isn't available." : {
+
+    },
+    "kt" : {
+
+    },
+    "min" : {
+
+    },
+    "not stamped" : {
+
+    },
+    "of %lld airports" : {
+
+    },
+    "on the field" : {
+
+    },
+    "pilot" : {
+
+    },
+    "stamped" : {
+
+    }
+  },
+  "version" : "1.0"
+}

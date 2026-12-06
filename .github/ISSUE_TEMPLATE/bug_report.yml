@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in Cardinal doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what Cardinal did instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to show it
+      placeholder: |
+        1. Open Trips
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Cardinal version
+      description: Settings, About Cardinal, Version.
+      placeholder: 1.0.0 (10)
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 16, iOS 26.1
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Please leave out pilot names and other personal details. Attach a backup file only if it has none.

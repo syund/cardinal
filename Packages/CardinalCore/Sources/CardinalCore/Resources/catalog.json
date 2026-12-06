@@ -1,0 +1,647 @@
+{
+ "museumNearSm": 20,
+ "regions": [
+  {
+   "id": "N",
+   "name": "Northern Virginia"
+  },
+  {
+   "id": "V",
+   "name": "Shenandoah Valley & Alleghenies"
+  },
+  {
+   "id": "P",
+   "name": "Piedmont & Richmond"
+  },
+  {
+   "id": "S",
+   "name": "Southside & Lynchburg"
+  },
+  {
+   "id": "W",
+   "name": "Southwest Virginia"
+  },
+  {
+   "id": "T",
+   "name": "Tidewater & Middle Peninsula"
+  },
+  {
+   "id": "E",
+   "name": "Eastern Shore"
+  }
+ ],
+ "airports": [
+  {
+   "id": "KIAD",
+   "name": "Washington Dulles Intl",
+   "region": "N",
+   "lat": 38.9445,
+   "lon": -77.4558,
+   "groundVisit": false
+  },
+  {
+   "id": "KDCA",
+   "name": "Reagan Washington National",
+   "region": "N",
+   "lat": 38.8521,
+   "lon": -77.0377,
+   "groundVisit": true
+  },
+  {
+   "id": "KJYO",
+   "name": "Leesburg Executive",
+   "region": "N",
+   "lat": 39.0779,
+   "lon": -77.5575,
+   "groundVisit": false
+  },
+  {
+   "id": "KHEF",
+   "name": "Manassas Regional",
+   "region": "N",
+   "lat": 38.7214,
+   "lon": -77.5152,
+   "groundVisit": false
+  },
+  {
+   "id": "KHWY",
+   "name": "Warrenton-Fauquier",
+   "region": "N",
+   "lat": 38.5864,
+   "lon": -77.7106,
+   "groundVisit": false
+  },
+  {
+   "id": "KRMN",
+   "name": "Stafford Regional",
+   "region": "N",
+   "lat": 38.3983,
+   "lon": -77.4553,
+   "groundVisit": false
+  },
+  {
+   "id": "KEZF",
+   "name": "Shannon, Fredericksburg",
+   "region": "N",
+   "lat": 38.2678,
+   "lon": -77.4492,
+   "groundVisit": false
+  },
+  {
+   "id": "KCJR",
+   "name": "Culpeper Regional",
+   "region": "N",
+   "lat": 38.5267,
+   "lon": -77.8592,
+   "groundVisit": false
+  },
+  {
+   "id": "KOKV",
+   "name": "Winchester Regional",
+   "region": "V",
+   "lat": 39.1435,
+   "lon": -78.1444,
+   "groundVisit": false
+  },
+  {
+   "id": "KFRR",
+   "name": "Front Royal-Warren County",
+   "region": "V",
+   "lat": 38.9175,
+   "lon": -78.2536,
+   "groundVisit": false
+  },
+  {
+   "id": "KLUA",
+   "name": "Luray Caverns",
+   "region": "V",
+   "lat": 38.6672,
+   "lon": -78.5006,
+   "groundVisit": false
+  },
+  {
+   "id": "8W2",
+   "name": "New Market",
+   "region": "V",
+   "lat": 38.6572,
+   "lon": -78.7025,
+   "groundVisit": false
+  },
+  {
+   "id": "KSHD",
+   "name": "Shenandoah Valley Regional",
+   "region": "V",
+   "lat": 38.2638,
+   "lon": -78.8964,
+   "groundVisit": false
+  },
+  {
+   "id": "KVBW",
+   "name": "Bridgewater Air Park",
+   "region": "V",
+   "lat": 38.3669,
+   "lon": -78.96,
+   "groundVisit": false
+  },
+  {
+   "id": "W13",
+   "name": "Eagle's Nest, Waynesboro",
+   "region": "V",
+   "lat": 38.0769,
+   "lon": -78.9444,
+   "groundVisit": false
+  },
+  {
+   "id": "KHSP",
+   "name": "Ingalls Field, Hot Springs",
+   "region": "V",
+   "lat": 37.9514,
+   "lon": -79.8339,
+   "groundVisit": false
+  },
+  {
+   "id": "KCHO",
+   "name": "Charlottesville-Albemarle",
+   "region": "P",
+   "lat": 38.1386,
+   "lon": -78.4529,
+   "groundVisit": false
+  },
+  {
+   "id": "KOMH",
+   "name": "Orange County",
+   "region": "P",
+   "lat": 38.2472,
+   "lon": -78.0456,
+   "groundVisit": false
+  },
+  {
+   "id": "KGVE",
+   "name": "Gordonsville Municipal",
+   "region": "P",
+   "lat": 38.1558,
+   "lon": -78.1631,
+   "groundVisit": false
+  },
+  {
+   "id": "KLKU",
+   "name": "Louisa County / Freeman",
+   "region": "P",
+   "lat": 38.0097,
+   "lon": -77.97,
+   "groundVisit": false
+  },
+  {
+   "id": "7W4",
+   "name": "Lake Anna",
+   "region": "P",
+   "lat": 37.9658,
+   "lon": -77.7459,
+   "groundVisit": false
+  },
+  {
+   "id": "KOFP",
+   "name": "Hanover County",
+   "region": "P",
+   "lat": 37.7089,
+   "lon": -77.4356,
+   "groundVisit": false
+  },
+  {
+   "id": "KRIC",
+   "name": "Richmond Intl",
+   "region": "P",
+   "lat": 37.5052,
+   "lon": -77.3197,
+   "groundVisit": false
+  },
+  {
+   "id": "KFCI",
+   "name": "Richmond Exec / Chesterfield",
+   "region": "P",
+   "lat": 37.4064,
+   "lon": -77.5253,
+   "groundVisit": false
+  },
+  {
+   "id": "W96",
+   "name": "New Kent County",
+   "region": "P",
+   "lat": 37.5033,
+   "lon": -77.1264,
+   "groundVisit": false
+  },
+  {
+   "id": "KPTB",
+   "name": "Dinwiddie County",
+   "region": "P",
+   "lat": 37.1836,
+   "lon": -77.5072,
+   "groundVisit": false
+  },
+  {
+   "id": "KFVX",
+   "name": "Farmville Regional",
+   "region": "P",
+   "lat": 37.3575,
+   "lon": -78.4381,
+   "groundVisit": false
+  },
+  {
+   "id": "W81",
+   "name": "Crewe Municipal",
+   "region": "P",
+   "lat": 37.1817,
+   "lon": -78.1017,
+   "groundVisit": false
+  },
+  {
+   "id": "KBKT",
+   "name": "Perkinson / Blackstone AAF",
+   "region": "P",
+   "lat": 37.0742,
+   "lon": -77.9575,
+   "groundVisit": false
+  },
+  {
+   "id": "W31",
+   "name": "Lunenburg County, Kenbridge",
+   "region": "S",
+   "lat": 36.9604,
+   "lon": -78.1851,
+   "groundVisit": false
+  },
+  {
+   "id": "KAVC",
+   "name": "Mecklenburg-Brunswick",
+   "region": "S",
+   "lat": 36.6883,
+   "lon": -78.0553,
+   "groundVisit": false
+  },
+  {
+   "id": "KLVL",
+   "name": "Brunswick County",
+   "region": "S",
+   "lat": 36.7728,
+   "lon": -77.7944,
+   "groundVisit": false
+  },
+  {
+   "id": "KEMV",
+   "name": "Emporia-Greensville",
+   "region": "S",
+   "lat": 36.6869,
+   "lon": -77.4828,
+   "groundVisit": false
+  },
+  {
+   "id": "KCXE",
+   "name": "Chase City Municipal",
+   "region": "S",
+   "lat": 36.7883,
+   "lon": -78.5028,
+   "groundVisit": false
+  },
+  {
+   "id": "W63",
+   "name": "Lake Country, Clarksville",
+   "region": "S",
+   "lat": 36.5964,
+   "lon": -78.5597,
+   "groundVisit": false
+  },
+  {
+   "id": "W78",
+   "name": "William M Tuck, South Boston",
+   "region": "S",
+   "lat": 36.7094,
+   "lon": -78.8483,
+   "groundVisit": false
+  },
+  {
+   "id": "0V4",
+   "name": "Brookneal / Campbell County",
+   "region": "S",
+   "lat": 37.1417,
+   "lon": -79.0164,
+   "groundVisit": false
+  },
+  {
+   "id": "KLYH",
+   "name": "Lynchburg Regional",
+   "region": "S",
+   "lat": 37.3267,
+   "lon": -79.2004,
+   "groundVisit": false
+  },
+  {
+   "id": "W24",
+   "name": "Falwell, Lynchburg",
+   "region": "S",
+   "lat": 37.3781,
+   "lon": -79.1264,
+   "groundVisit": false
+  },
+  {
+   "id": "W90",
+   "name": "New London, Forest",
+   "region": "S",
+   "lat": 37.2717,
+   "lon": -79.3359,
+   "groundVisit": false
+  },
+  {
+   "id": "W91",
+   "name": "Smith Mountain Lake",
+   "region": "S",
+   "lat": 37.1077,
+   "lon": -79.5925,
+   "groundVisit": false
+  },
+  {
+   "id": "KDAN",
+   "name": "Danville Regional",
+   "region": "S",
+   "lat": 36.5728,
+   "lon": -79.3361,
+   "groundVisit": false
+  },
+  {
+   "id": "KMTV",
+   "name": "Blue Ridge, Martinsville",
+   "region": "S",
+   "lat": 36.6306,
+   "lon": -80.0183,
+   "groundVisit": false
+  },
+  {
+   "id": "KROA",
+   "name": "Roanoke-Blacksburg",
+   "region": "W",
+   "lat": 37.3255,
+   "lon": -79.9754,
+   "groundVisit": false
+  },
+  {
+   "id": "KBCB",
+   "name": "Virginia Tech / Montgomery",
+   "region": "W",
+   "lat": 37.2076,
+   "lon": -80.4079,
+   "groundVisit": false
+  },
+  {
+   "id": "KPSK",
+   "name": "New River Valley, Dublin",
+   "region": "W",
+   "lat": 37.1372,
+   "lon": -80.6785,
+   "groundVisit": false
+  },
+  {
+   "id": "KHLX",
+   "name": "Twin County, Hillsville",
+   "region": "W",
+   "lat": 36.7661,
+   "lon": -80.8235,
+   "groundVisit": false
+  },
+  {
+   "id": "KMKJ",
+   "name": "Mountain Empire, Marion",
+   "region": "W",
+   "lat": 36.8954,
+   "lon": -81.3503,
+   "groundVisit": false
+  },
+  {
+   "id": "KJFZ",
+   "name": "Tazewell County",
+   "region": "W",
+   "lat": 37.06,
+   "lon": -81.798,
+   "groundVisit": false
+  },
+  {
+   "id": "KVJI",
+   "name": "Virginia Highlands, Abingdon",
+   "region": "W",
+   "lat": 36.6871,
+   "lon": -82.0333,
+   "groundVisit": false
+  },
+  {
+   "id": "KLNP",
+   "name": "Lonesome Pine, Wise",
+   "region": "W",
+   "lat": 36.9876,
+   "lon": -82.5299,
+   "groundVisit": false
+  },
+  {
+   "id": "0VG",
+   "name": "Lee County, Jonesville",
+   "region": "W",
+   "lat": 36.654,
+   "lon": -83.2181,
+   "groundVisit": false
+  },
+  {
+   "id": "KXSA",
+   "name": "Tappahannock-Essex",
+   "region": "T",
+   "lat": 37.8597,
+   "lon": -76.8947,
+   "groundVisit": false
+  },
+  {
+   "id": "W75",
+   "name": "Hummel Field, Saluda",
+   "region": "T",
+   "lat": 37.6036,
+   "lon": -76.4465,
+   "groundVisit": false
+  },
+  {
+   "id": "KFYJ",
+   "name": "Middle Peninsula, West Point",
+   "region": "T",
+   "lat": 37.525,
+   "lon": -76.7622,
+   "groundVisit": false
+  },
+  {
+   "id": "KJGG",
+   "name": "Williamsburg-Jamestown",
+   "region": "T",
+   "lat": 37.2394,
+   "lon": -76.7161,
+   "groundVisit": false
+  },
+  {
+   "id": "KPHF",
+   "name": "Newport News / Williamsburg",
+   "region": "T",
+   "lat": 37.1319,
+   "lon": -76.493,
+   "groundVisit": false
+  },
+  {
+   "id": "KAKQ",
+   "name": "Wakefield Municipal",
+   "region": "T",
+   "lat": 36.9836,
+   "lon": -77.0011,
+   "groundVisit": false
+  },
+  {
+   "id": "KFKN",
+   "name": "Franklin Regional",
+   "region": "T",
+   "lat": 36.6981,
+   "lon": -76.9036,
+   "groundVisit": false
+  },
+  {
+   "id": "KSFQ",
+   "name": "Suffolk Executive",
+   "region": "T",
+   "lat": 36.6822,
+   "lon": -76.6019,
+   "groundVisit": false
+  },
+  {
+   "id": "KPVG",
+   "name": "Hampton Roads Executive",
+   "region": "T",
+   "lat": 36.78,
+   "lon": -76.4489,
+   "groundVisit": false
+  },
+  {
+   "id": "KCPK",
+   "name": "Chesapeake Regional",
+   "region": "T",
+   "lat": 36.6658,
+   "lon": -76.3212,
+   "groundVisit": false
+  },
+  {
+   "id": "KORF",
+   "name": "Norfolk Intl",
+   "region": "T",
+   "lat": 36.8946,
+   "lon": -76.2012,
+   "groundVisit": false
+  },
+  {
+   "id": "KTGI",
+   "name": "Tangier Island",
+   "region": "E",
+   "lat": 37.8253,
+   "lon": -75.9939,
+   "groundVisit": false
+  },
+  {
+   "id": "KMFV",
+   "name": "Accomack County, Melfa",
+   "region": "E",
+   "lat": 37.6469,
+   "lon": -75.7611,
+   "groundVisit": false
+  },
+  {
+   "id": "9VG",
+   "name": "Campbell Field, Weirwood",
+   "region": "E",
+   "lat": 37.4585,
+   "lon": -75.8788,
+   "groundVisit": false
+  }
+ ],
+ "museums": [
+  {
+   "id": "udvar",
+   "code": "UDVAR",
+   "name": "Steven F. Udvar-Hazy Center",
+   "city": "Chantilly",
+   "lat": 38.9113,
+   "lon": -77.4442
+  },
+  {
+   "id": "shannon",
+   "code": "SHANNON",
+   "name": "Shannon Air Museum",
+   "city": "Fredericksburg",
+   "lat": 38.2678,
+   "lon": -77.4492
+  },
+  {
+   "id": "usmc",
+   "code": "USMC",
+   "name": "National Museum of the Marine Corps",
+   "city": "Triangle",
+   "lat": 38.5497,
+   "lon": -77.3225
+  },
+  {
+   "id": "smv",
+   "code": "SMV",
+   "name": "Science Museum of Virginia",
+   "city": "Richmond",
+   "lat": 37.5563,
+   "lon": -77.4694
+  },
+  {
+   "id": "vasc",
+   "code": "VASC",
+   "name": "Virginia Air & Space Science Center",
+   "city": "Hampton",
+   "lat": 37.0246,
+   "lon": -76.3434
+  },
+  {
+   "id": "airpwr",
+   "code": "AIR PWR",
+   "name": "Air Power Park",
+   "city": "Hampton",
+   "lat": 37.0243,
+   "lon": -76.381
+  },
+  {
+   "id": "army",
+   "code": "ARMY",
+   "name": "U.S. Army Transportation Museum",
+   "city": "Fort Eustis",
+   "lat": 37.14,
+   "lon": -76.596,
+   "note": "On post. Bring photo ID and stop at the Visitor Control Center for a pass."
+  },
+  {
+   "id": "milav",
+   "code": "MAM",
+   "name": "Military Aviation Museum",
+   "city": "Virginia Beach",
+   "lat": 36.6883,
+   "lon": -76.03,
+   "note": "42VA isn't a passport field. Landing there earns the museum, not an airport stamp.",
+   "field": {
+    "id": "42VA",
+    "name": "Virginia Beach Airport",
+    "lat": 36.6789,
+    "lon": -76.0328,
+    "stamps": false,
+    "note": "Private field, prior permission required, so call the museum before you go."
+   }
+  },
+  {
+   "id": "vmt",
+   "code": "VMT",
+   "name": "Virginia Museum of Transportation",
+   "city": "Roanoke",
+   "lat": 37.274,
+   "lon": -79.942
+  }
+ ]
+}

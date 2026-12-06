@@ -1,0 +1,242 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.95294,0.85882,0.85098,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.23137,0.21961,0.40000,1.00000",
+          "srgb:0.90588,0.61176,0.38824,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 0.62
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Front ridges",
+      "layers": [
+        {
+          "name": "Ridge 4",
+          "image-name": "ridge4.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.17255,0.33725,0.25490,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.11765,0.15686,0.29020,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.10196,0.10196,0.10196,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ridge 3",
+          "image-name": "ridge3.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.27451,0.45490,0.35294,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.19608,0.23137,0.40000,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.14902,0.14902,0.14902,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "Cardinal",
+      "layers": [
+        {
+          "name": "Mask",
+          "image-name": "mask.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.07843,0.07843,0.07843,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.07059,0.07059,0.07059,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.09412,0.09412,0.09412,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cardinal",
+          "image-name": "bird.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.94902,0.12549,0.15294,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.82353,0.09804,0.11765,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Its ridge",
+          "image-name": "ridge2.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.43137,0.58824,0.48235,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.27843,0.30588,0.50196,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.19608,0.19608,0.19608,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "Back ridge",
+      "layers": [
+        {
+          "name": "Ridge 1",
+          "image-name": "ridge1.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.57647,0.70196,0.60392,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.36471,0.39216,0.58824,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.24314,0.24314,0.24314,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "Sky",
+      "layers": [
+        {
+          "name": "Sun",
+          "image-name": "sun.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.98431,0.94902,0.90588,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:1.00000,0.86667,0.65882,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.36863,0.36863,0.36863,1.00000"
+              }
+            }
+          ],
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.0
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}

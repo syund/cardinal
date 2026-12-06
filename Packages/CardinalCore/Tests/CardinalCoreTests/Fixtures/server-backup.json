@@ -1,0 +1,85 @@
+{
+  "exportedAt": "2026-11-28T18:35:07Z",
+  "format": "cardinal-backup",
+  "logbook": {
+    "pilots": [
+      {
+        "airports": {
+          "KHEF": {
+            "day": "2026-11-10",
+            "removed": false,
+            "updatedAt": "2026-11-10T15:00:00Z"
+          },
+          "KJYO": {
+            "day": "2026-11-20",
+            "removed": false,
+            "updatedAt": "2026-11-20T17:00:00Z"
+          }
+        },
+        "createdAt": "2026-11-01T00:00:00Z",
+        "flyIn": {
+          "updatedAt": "1970-01-01T00:00:00Z",
+          "value": 0
+        },
+        "id": "pa1b2c3d4",
+        "museums": {},
+        "name": "Riley",
+        "removed": false,
+        "seminar": {
+          "updatedAt": "1970-01-01T00:00:00Z",
+          "value": 0
+        },
+        "updatedAt": "2026-11-01T00:00:00Z"
+      },
+      {
+        "airports": {
+          "KORF": {
+            "day": "2026-11-14",
+            "removed": false,
+            "updatedAt": "2026-11-14T16:00:00Z"
+          },
+          "KRIC": {
+            "day": "2026-11-12",
+            "removed": false,
+            "updatedAt": "2026-11-12T14:00:00Z"
+          }
+        },
+        "createdAt": "2026-11-03T00:00:00Z",
+        "flyIn": {
+          "updatedAt": "1970-01-01T00:00:00Z",
+          "value": 0
+        },
+        "id": "pg7e8f9a0",
+        "museums": {
+          "udvar": {
+            "day": "2026-11-15",
+            "removed": false,
+            "updatedAt": "2026-11-15T18:00:00Z"
+          }
+        },
+        "name": "Jordan",
+        "removed": false,
+        "seminar": {
+          "updatedAt": "1970-01-01T00:00:00Z",
+          "value": 0
+        },
+        "updatedAt": "2026-11-03T00:00:00Z"
+      }
+    ],
+    "settings": {
+      "home": "KRIC",
+      "plan": {
+        "budgetHours": 5,
+        "coverage": "all",
+        "gph": 9.5,
+        "groundMinutes": 25,
+        "mode": "tour",
+        "museums": false,
+        "target": "all",
+        "tas": 110
+      },
+      "updatedAt": "2026-11-02T00:00:00Z"
+    }
+  },
+  "version": 1
+}

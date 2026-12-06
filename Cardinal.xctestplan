@@ -1,0 +1,45 @@
+{
+  "configurations" : [
+    {
+      "id" : "8F1C2A6E-5B3D-4E7A-9C0B-1D2E3F405162",
+      "name" : "Default",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:Cardinal.xcodeproj",
+          "identifier" : "EE9446BBE0C590BF29F60246",
+          "name" : "Cardinal"
+        }
+      ]
+    },
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Cardinal.xcodeproj",
+      "identifier" : "EE9446BBE0C590BF29F60246",
+      "name" : "Cardinal"
+    },
+    "testExecutionOrdering" : "random"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Cardinal.xcodeproj",
+        "identifier" : "E3A625D36C2E35BE30A18153",
+        "name" : "CardinalTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Cardinal.xcodeproj",
+        "identifier" : "0A63C8B6EFC9998A6EB82B5B",
+        "name" : "CardinalUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

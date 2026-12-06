@@ -1,0 +1,72 @@
+{
+  "identifier": "A1B2C3D4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6000000001",
+      "localizations": [
+        {
+          "description": "Optional tip. Unlocks nothing.",
+          "displayName": "Tip 1",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "io.yund.cardinal.tip.1",
+      "referenceName": "Small tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6000000002",
+      "localizations": [
+        {
+          "description": "Optional tip. Unlocks nothing.",
+          "displayName": "Tip 2",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "io.yund.cardinal.tip.3",
+      "referenceName": "Tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6000000003",
+      "localizations": [
+        {
+          "description": "Optional tip. Unlocks nothing.",
+          "displayName": "Tip 3",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "io.yund.cardinal.tip.5",
+      "referenceName": "Generous tip",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "6000000004",
+      "localizations": [
+        {
+          "description": "Optional tip. Unlocks nothing.",
+          "displayName": "Tip 4",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "io.yund.cardinal.tip.10",
+      "referenceName": "Big tip",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

@@ -1,0 +1,116 @@
+name: CI
+
+# Run the tests on your Mac before pushing; CI minutes are limited. Each test job builds the app
+# for testing once and runs every test from that build: the unit tests on each pull request and
+# push, and the UI tests on pushes to main. Pushes to main also build the release app. A change to
+# documentation alone runs nothing.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', '.agents/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', '.agents/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # One job per iOS version Apple still updates, each on the runner that has its simulator. A
+  # private repository pays for macOS minutes, so there only iOS 27 runs; once the repository is
+  # public, iOS 26 and 18 run too. Each job builds with its runner's Xcode.
+  test:
+    name: test (iOS ${{ matrix.ios }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(github.event.repository.private && '[{"ios":"27.2","runner":"xcode-27","xcode":"Xcode_27.2"}]' || '[{"ios":"27.2","runner":"xcode-27","xcode":"Xcode_27.2"},{"ios":"26.5","runner":"macos-26","xcode":"Xcode_26.6"},{"ios":"18.6","runner":"macos-15","xcode":"Xcode_26.3"}]') }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      DEVELOPER_DIR: /Applications/${{ matrix.xcode }}.app/Contents/Developer
+      XCODEBUILD: >-
+        xcodebuild -project Cardinal.xcodeproj -scheme Cardinal CODE_SIGNING_ALLOWED=NO
+        -derivedDataPath build/DerivedData -test-timeouts-enabled YES
+        -maximum-test-execution-time-allowance 120
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Format
+        if: matrix.ios == '27.2'
+        run: swift format lint --strict --recursive App Tests UITests Packages/CardinalCore
+      - name: Package tests
+        if: matrix.ios == '27.2'
+        working-directory: Packages/CardinalCore
+        run: swift test
+      - name: Theme contrast
+        if: matrix.ios == '27.2'
+        run: python3 -I Tools/check_contrast.py
+      - name: Install XcodeGen
+        run: Tools/ci.sh xcodegen
+      # A simulator's first boot on a fresh runner takes minutes and slows everything beside it, so
+      # it boots after the checks, while the app builds.
+      - name: Boot the simulator
+        run: |
+          destination="$(Tools/ci.sh simulator ${{ matrix.ios }})"
+          echo "DESTINATION=$destination" >> "$GITHUB_ENV"
+          xcrun simctl boot "${destination#*id=}"
+      - name: Build for testing
+        run: |
+          xcodegen generate
+          $XCODEBUILD -destination "$DESTINATION" build-for-testing
+      # A StoreKit test session can't save its setup on a fresh simulator or for a freshly installed
+      # app (SKInternalErrorDomain 3), and the purchase never returns. CI and the local checks skip
+      # the tip tests; run them in Xcode on a simulator that has run the app.
+      - name: App tests
+        run: |
+          $XCODEBUILD -destination "$DESTINATION" -resultBundlePath build/AppTests.xcresult \
+            -only-testing:CardinalTests -skip-testing:CardinalTests/TipStoreTests test-without-building
+      - name: UI tests
+        if: github.event_name != 'pull_request'
+        run: |
+          $XCODEBUILD -destination "$DESTINATION" -resultBundlePath build/UITests.xcresult \
+            -parallel-testing-enabled NO -only-testing:CardinalUITests test-without-building
+      # A result bundle has the screen's elements at each failure.
+      - name: Upload the test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-ios-${{ matrix.ios }}
+          path: build/*.xcresult
+          retention-days: 14
+
+  # The release app, unsigned, built so that anyone with the same Xcode and macOS gets the same
+  # bytes. Pushes to main are releases. See Tools/reproduce.sh.
+  release:
+    if: github.event_name != 'pull_request'
+    runs-on: xcode-27
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Install XcodeGen
+        run: Tools/ci.sh xcodegen
+      - name: Build
+        run: Tools/reproduce.sh build/release
+      - name: Manifest
+        run: |
+          {
+            echo '### Release build'
+            echo '```'
+            cat build/release/source.txt
+            echo '```'
+            echo "SHA-256 of manifest.txt: \`$(shasum -a 256 build/release/manifest.txt | cut -d' ' -f1)\`"
+            echo '```'
+            cat build/release/manifest.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Cardinal-${{ github.sha }}
+          path: build/release
+          retention-days: 90

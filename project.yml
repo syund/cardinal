@@ -1,0 +1,107 @@
+name: Cardinal
+options:
+  bundleIdPrefix: io.yund
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "14"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+configFiles:
+  Debug: Config/Cardinal.xcconfig
+  Release: Config/Cardinal.xcconfig
+packages:
+  CardinalCore:
+    path: Packages/CardinalCore
+targets:
+  Cardinal:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: CardinalCore
+    entitlements:
+      path: App/Cardinal.entitlements
+      properties:
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.icloud-container-identifiers: [iCloud.io.yund.cardinal]
+        aps-environment: development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.yund.cardinal
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Automatic
+        # An unsigned build, such as the test build in CI, has no iCloud entitlement, and CloudKit
+        # traps without one. Such a build is compiled with UNSIGNED. See ICloudAccount.
+        CARDINAL_UNSIGNED_NO: UNSIGNED
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) $(CARDINAL_UNSIGNED_$(CODE_SIGNING_ALLOWED))
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon-Chesapeake AppIcon-BlueRidge AppIcon-Dogwood-Chesapeake AppIcon-Sectional-BlueRidge AppIcon-Sectional-Chesapeake
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Cardinal
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        # The default themes' page colors: Cardinal & Dogwood by day, Blue Ridge Dusk at night.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIBackgroundModes: [remote-notification]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        LSApplicationQueriesSchemes: [foreflightmobile]
+        LSSupportsOpeningDocumentsInPlace: false
+        # Backups have a type of their own, so Cardinal is offered for its backups and not for
+        # every JSON file. It is still JSON inside. Keep in step with UTType.cardinalBackup.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: io.yund.cardinal.backup
+            UTTypeDescription: Cardinal Backup
+            UTTypeConformsTo: [public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [cardinal]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Cardinal Backup
+            LSHandlerRank: Owner
+            LSItemContentTypes: [io.yund.cardinal.backup]
+  CardinalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Cardinal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.yund.cardinal.uitests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+  CardinalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - path: StoreKit/Tips.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Cardinal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.yund.cardinal.tests
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Cardinal:
+    build:
+      targets:
+        Cardinal: all
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/Tips.storekit
+    test:
+      testPlans:
+        - path: Cardinal.xctestplan
+          defaultPlan: true
