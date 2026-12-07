@@ -52,16 +52,26 @@ jobs:
       - name: Install XcodeGen
         run: Tools/ci.sh xcodegen
       # A simulator's first boot on a fresh runner takes minutes and slows everything beside it, so
-      # it boots after the checks, while the app builds.
+      # it boots after the checks, while the app builds. A first boot also starts the simulated
+      # iPhone's own background jobs, which hold the 3-core runner's load in the hundreds for the
+      # rest of the job, so it boots with them disabled and removes any still loaded once booted
+      # (Tools/ci.sh boot and quiet).
       - name: Boot the simulator
         run: |
           destination="$(Tools/ci.sh simulator ${{ matrix.ios }})"
           echo "DESTINATION=$destination" >> "$GITHUB_ENV"
-          xcrun simctl boot "${destination#*id=}"
+          id="${destination#*id=}"
+          Tools/ci.sh boot "$id"
+          nohup sh -c "Tools/ci.sh quiet '$id'; touch '$RUNNER_TEMP/quiet.done'" > "$RUNNER_TEMP/quiet.log" 2>&1 &
       - name: Build for testing
         run: |
           xcodegen generate
           $XCODEBUILD -destination "$DESTINATION" build-for-testing
+      - name: Wait for the simulator's background jobs to stop
+        run: |
+          start=$(date +%s)
+          while [ ! -f "$RUNNER_TEMP/quiet.done" ] && [ $(($(date +%s) - start)) -lt 900 ]; do sleep 5; done
+          cat "$RUNNER_TEMP/quiet.log"
       # A StoreKit test session can't save its setup on a fresh simulator or for a freshly installed
       # app (SKInternalErrorDomain 3), and the purchase never returns. CI and the local checks skip
       # the tip tests; run them in Xcode on a simulator that has run the app.
