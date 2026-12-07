@@ -4,6 +4,12 @@ An iPhone and iPad app for pilots flying the Virginia Aviation Ambassadors Progr
 your passport stamps, shows how close you are to Bronze, Silver and Gold, and suggests trips
 to the fields you still need, for you alone or for a group flying together.
 
+<p align="center">
+  <img src="docs/images/passport.png" width="250" alt="Passport: 33 of 66 airports stamped, Bronze reached, and the airports of Northern Virginia with their stamp dates">
+  <img src="docs/images/trips.png" width="250" alt="Trips, in the Blue Ridge Dusk theme: an overnight tour from Brookneal of 5 flying days, 32 stops and 1,076 nm">
+  <img src="docs/images/settings.png" width="250" alt="Settings: the theme, and an app icon for each of the four themes">
+</p>
+
 Cardinal is not affiliated with or endorsed by the Virginia Department of Aviation. Your
 printed passport is the program's record, and Cardinal is not a flight planning tool.
 
