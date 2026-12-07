@@ -5,7 +5,7 @@ All notable changes to Cardinal are listed here, newest first. The format follow
 [Semantic Versioning](https://semver.org/). Each section becomes the notes of the release page
 for that version, so write it for the people who install the app.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-06
 
 ### Added
 
