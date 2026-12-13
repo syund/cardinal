@@ -84,16 +84,30 @@ struct AlertHost: View {
 
     var body: some View {
         Color.clear
-            .alert(model.notice?.title ?? "", item: $model.notice) { _ in
+            .alert(
+                model.notice?.title ?? "", isPresented: Binding(whileSet: $model.notice), presenting: model.notice
+            ) { _ in
             } message: {
                 Text($0.message)
             }
             .background {
-                Color.clear.alert("Couldn't import", item: $model.importFailure) { _ in
+                Color.clear.alert(
+                    "Couldn't import", isPresented: Binding(whileSet: $model.importFailure),
+                    presenting: model.importFailure
+                ) { _ in
                 } message: {
                     Text($0)
                 }
             }
             .tint(tint)
+    }
+}
+
+extension Binding where Value == Bool {
+    /// True while `item` holds a value; setting it to false clears `item`. For the
+    /// `isPresented:presenting:` alerts and dialogs: the `item:` forms need the iOS 27 SDK, and
+    /// CI builds for iOS 26 and 18 with older Xcodes.
+    init<Item>(whileSet item: Binding<Item?>) {
+        self.init(get: { item.wrappedValue != nil }, set: { if !$0 { item.wrappedValue = nil } })
     }
 }

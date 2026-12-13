@@ -73,12 +73,15 @@ struct CrewView: View {
                 Button("Cancel", role: .cancel) {}
             }
             .confirmationDialog(
-                "Remove \(removing?.name ?? "")?", item: $removing, titleVisibility: .visible
+                "Remove \(removing?.name ?? "")?", isPresented: Binding(whileSet: $removing), titleVisibility: .visible,
+                presenting: removing
             ) { pilot in
                 Button("Remove pilot and stamps", role: .destructive) { model.removePilot(pilot.id) }
             }
             .confirmationDialog(
-                "Clear \(resetting?.name ?? "")'s name and stamps?", item: $resetting, titleVisibility: .visible
+                "Clear \(resetting?.name ?? "")'s name and stamps?", isPresented: Binding(whileSet: $resetting),
+                titleVisibility: .visible,
+                presenting: resetting
             ) { pilot in
                 Button("Clear name and stamps", role: .destructive) { model.resetPilot(pilot.id) }
             }
