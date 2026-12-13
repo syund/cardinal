@@ -4,83 +4,93 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/cardinal.
 
-import XCTest
+import Foundation
+import Testing
 
 @testable import CardinalCore
 
-final class CatalogTests: XCTestCase {
+struct CatalogTests {
     let catalog = Catalog.standard
 
-    func testSizes() {
-        XCTAssertEqual(catalog.airports.count, 66)
-        XCTAssertEqual(catalog.museums.count, 9)
-        XCTAssertEqual(catalog.regions.count, 7)
-        XCTAssertEqual(Set(catalog.airports.map(\.id)).count, 66)
+    @Test func sizes() {
+        #expect(catalog.airports.count == 66)
+        #expect(catalog.museums.count == 9)
+        #expect(catalog.regions.count == 7)
+        #expect(Set(catalog.airports.map(\.id)).count == 66)
     }
 
-    func testEveryAirportHasARegion() {
-        for a in catalog.airports { XCTAssertNotNil(catalog.region(a.region), a.id) }
+    @Test func airportsAToZHasEveryAirportInIdentifierOrder() {
+        #expect(catalog.airportsAToZ.map(\.id) == catalog.airports.map(\.id).sorted())
     }
 
-    func testOnlyDCAIsAGroundVisit() {
-        XCTAssertEqual(catalog.airports.filter(\.groundVisit).map(\.id), ["KDCA"])
+    @Test(arguments: Catalog.standard.airports)
+    func everyAirportHasARegion(_ airport: Airport) {
+        #expect(catalog.region(airport.region) != nil)
     }
 
-    func testMuseumAnchors() throws {
+    @Test func onlyDCAIsAGroundVisit() {
+        #expect(catalog.airports.filter(\.groundVisit).map(\.id) == ["KDCA"])
+    }
+
+    @Test func museumAnchors() throws {
         let anchors = MuseumAnchors.compute(catalog)
-        XCTAssertEqual(anchors.count, 9)
-        let milav = try XCTUnwrap(anchors["milav"])
-        XCTAssertEqual(milav.field.id, "42VA")
-        XCTAssertFalse(milav.field.stamps)
-        XCTAssertFalse(milav.isDrive)
-        XCTAssertEqual(try XCTUnwrap(anchors["udvar"]).field.id, "KIAD")
-        XCTAssertFalse(try XCTUnwrap(anchors["udvar"]).isOnField)
+        #expect(anchors.count == 9)
+        let milav = try #require(anchors["milav"])
+        #expect(milav.field.id == "42VA")
+        #expect(milav.field.stamps == false)
+        #expect(milav.isDrive == false)
+        #expect(try #require(anchors["udvar"]).field.id == "KIAD")
+        #expect(try #require(anchors["udvar"]).isOnField == false)
         // No museum anchors to the FRZ field.
-        XCTAssertFalse(anchors.values.contains { $0.field.id == "KDCA" })
+        #expect(anchors.values.contains { $0.field.id == "KDCA" } == false)
     }
 
-    func testGroundVisitsStartWithNationalAndCanBeChangedIndependently() {
-        XCTAssertEqual(catalog.groundVisits(), ["KDCA"])
-        XCTAssertEqual(catalog.groundVisits(overrides: ["KIAD": true]), ["KDCA", "KIAD"])
-        XCTAssertEqual(catalog.groundVisits(overrides: ["KDCA": false]), [])
-        XCTAssertEqual(catalog.groundVisits(overrides: ["KIAD": true, "KDCA": false]), ["KIAD"])
+    @Test func groundVisitsStartWithNationalAndCanBeChangedIndependently() {
+        #expect(catalog.groundVisits() == ["KDCA"])
+        #expect(catalog.groundVisits(overrides: ["KIAD": true]) == ["KDCA", "KIAD"])
+        #expect(catalog.groundVisits(overrides: ["KDCA": false]) == [])
+        #expect(catalog.groundVisits(overrides: ["KIAD": true, "KDCA": false]) == ["KIAD"])
         // Only the two choices can change; any other override is ignored.
-        XCTAssertEqual(catalog.groundVisits(overrides: ["KHEF": true]), ["KDCA"])
+        #expect(catalog.groundVisits(overrides: ["KHEF": true]) == ["KDCA"])
     }
 
-    func testDullesAsAGroundVisitMovesTheUdvarAnchor() throws {
+    @Test func dullesAsAGroundVisitMovesTheUdvarAnchor() throws {
         let anchors = MuseumAnchors.compute(catalog, groundVisits: ["KIAD", "KDCA"])
-        XCTAssertNotEqual(try XCTUnwrap(anchors["udvar"]).field.id, "KIAD")
+        #expect(try #require(anchors["udvar"]).field.id != "KIAD")
     }
 
-    func testNationalCanBeFlownWhenNotAGroundVisit() throws {
+    @Test func nationalCanBeFlownWhenNotAGroundVisit() throws {
         let p = Pilot(name: "T", at: t0)
-        let planner = try XCTUnwrap(
+        let planner = try #require(
             Planner(
                 catalog: catalog, crew: [p], home: "KHEF",
                 options: PlanOptions(), groundVisits: []))
-        XCTAssertTrue(planner.driveAirports.isEmpty)
-        XCTAssertTrue(planner.plan().flatMap(\.stops).contains { $0.id == "KDCA" })
+        #expect(planner.driveAirports.isEmpty)
+        #expect(planner.plan().flatMap(\.stops).contains { $0.id == "KDCA" })
     }
 
-    func testDullesAsAGroundVisitLeavesTheLegsAndJoinsTheDrives() throws {
+    @Test func dullesAsAGroundVisitLeavesTheLegsAndJoinsTheDrives() throws {
         let p = Pilot(name: "T", at: t0)
-        let planner = try XCTUnwrap(
+        let planner = try #require(
             Planner(
                 catalog: catalog, crew: [p], home: "KHEF",
                 options: PlanOptions(), groundVisits: ["KIAD", "KDCA"]))
-        XCTAssertEqual(Set(planner.driveAirports.map(\.id)), ["KIAD", "KDCA"])
-        XCTAssertFalse(planner.plan().flatMap(\.stops).contains { ["KIAD", "KDCA"].contains($0.id) })
+        #expect(Set(planner.driveAirports.map(\.id)) == ["KIAD", "KDCA"])
+        #expect(planner.plan().flatMap(\.stops).contains { ["KIAD", "KDCA"].contains($0.id) } == false)
     }
 
-    func testSettingsFromBeforeGroundVisitsStillLoad() throws {
+    @Test func settingsFromBeforeGroundVisitsStillLoad() throws {
         let old =
             #"{"home":"KRIC","updatedAt":"2026-11-02T00:00:00Z","plan":{"mode":"tour","coverage":"all","target":"all","museums":false,"tas":110,"groundMinutes":25,"budgetHours":5,"gph":9.5}}"#
         let d = JSONDecoder()
         d.dateDecodingStrategy = .iso8601
         let s = try d.decode(Settings.self, from: Data(old.utf8))
-        XCTAssertEqual(s.groundVisits, [:])
-        XCTAssertEqual(s.home, "KRIC")
-        XCTAssertEqual(Settings().home, "0V4")
+        #expect(s.groundVisits == [:])
+        #expect(s.home == "KRIC")
+        #expect(Settings().home == "0V4")
     }
+}
+
+extension Airport: CustomTestStringConvertible {
+    public var testDescription: String { id }
 }

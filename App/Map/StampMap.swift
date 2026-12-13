@@ -60,7 +60,7 @@ struct StampMap: View {
                     MapPolyline(coordinates: [link.field, to])
                         .stroke(palette.ink.opacity(0.7), style: StrokeStyle(lineWidth: 2, dash: [5, 4]))
                     Annotation(link.fieldID, coordinate: link.field) {
-                        Circle().fill(palette.card).overlay(Circle().stroke(palette.ink, lineWidth: 2))
+                        Circle().fill(palette.card).stroke(palette.ink, lineWidth: 2)
                             .frame(width: 12, height: 12)
                             .allowsHitTesting(false)
                     }

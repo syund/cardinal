@@ -30,7 +30,7 @@ struct CrewView: View {
                     HStack {
                         Text("Pilots")
                         Spacer()
-                        Text("\(model.pilots.count) of \(Logbook.maxPilots)")
+                        Text("\(model.pilots.count)")
                     }
                 } footer: {
                     if model.pilots.count > 1 {
@@ -44,7 +44,6 @@ struct CrewView: View {
                     } label: {
                         RowLabel(title: "Add pilot", icon: "person.badge.plus")
                     }
-                    .disabled(!model.logbook.canAddPilot)
                     .accessibilityIdentifier("add-pilot")
                     Button {
                         exporting = true
@@ -74,20 +73,14 @@ struct CrewView: View {
                 Button("Cancel", role: .cancel) {}
             }
             .confirmationDialog(
-                "Remove \(removing?.name ?? "")?",
-                isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
-                titleVisibility: .visible
-            ) {
-                Button("Remove pilot and stamps", role: .destructive) {
-                    if let r = removing { model.removePilot(r.id) }
-                }
+                "Remove \(removing?.name ?? "")?", item: $removing, titleVisibility: .visible
+            ) { pilot in
+                Button("Remove pilot and stamps", role: .destructive) { model.removePilot(pilot.id) }
             }
             .confirmationDialog(
-                "Clear \(resetting?.name ?? "")'s name and stamps?",
-                isPresented: Binding(get: { resetting != nil }, set: { if !$0 { resetting = nil } }),
-                titleVisibility: .visible
-            ) {
-                Button("Clear name and stamps", role: .destructive) { if let r = resetting { model.resetPilot(r.id) } }
+                "Clear \(resetting?.name ?? "")'s name and stamps?", item: $resetting, titleVisibility: .visible
+            ) { pilot in
+                Button("Clear name and stamps", role: .destructive) { model.resetPilot(pilot.id) }
             }
         }
     }
@@ -106,15 +99,13 @@ private struct CrewRow: View {
     var body: some View {
         let isMe = pilot.id == model.meID
         // At accessibility text sizes the text gets the full width and the buttons go under it.
-        Group {
+        VStack(alignment: .leading, spacing: 8) {
             if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 8) {
-                    details(isMe: isMe)
-                    HStack {
-                        meButton(isMe: isMe)
-                        Spacer()
-                        menu
-                    }
+                details(isMe: isMe)
+                HStack {
+                    meButton(isMe: isMe)
+                    Spacer()
+                    menu
                 }
             } else {
                 HStack(alignment: .center, spacing: 12) {
@@ -135,6 +126,8 @@ private struct CrewRow: View {
             model.setMe(pilot.id)
         } label: {
             Image(systemName: isMe ? "largecircle.fill.circle" : "circle").font(.title3).foregroundStyle(palette.accent)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(.rect)
         }
         .buttonStyle(.borderless)
         .accessibilityLabel(isMe ? "\(pilot.name), you" : "Mark \(pilot.name) as you")
@@ -151,7 +144,7 @@ private struct CrewRow: View {
             .focused($editing)
             .onChange(of: name) {
                 guard $1.contains("\n") else { return }
-                name = $1.replacingOccurrences(of: "\n", with: "")
+                name = $1.replacing("\n", with: "")
                 editing = false
             }
             .accessibilityIdentifier("name-\(pilot.id)")

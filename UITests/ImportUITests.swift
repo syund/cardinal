@@ -37,8 +37,9 @@ final class ImportUITests: XCTestCase {
         XCTAssertTrue(confirm.isEnabled)
         confirm.tap()
 
+        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5), "the import sheet closes")
         let khef = app.buttons["airport-KHEF"]
-        XCTAssertTrue(khef.waitForExistence(timeout: 5))
+        app.scroll(to: khef)
         XCTAssertEqual(khef.value as? String, "not stamped", "the app opens on Jordan, who has no KHEF stamp")
         app.openTab("Crew")
         XCTAssertEqual(app.buttons["me-\(Self.jordan)"].label, "Jordan, you")

@@ -20,36 +20,26 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
     let places: [Place]
     /// The IDs of the places the list shows, in order.
     let order: [String]
-    @ViewBuilder let rows: () -> Rows
+    @ViewBuilder let rows: Rows
     /// The picked place's row, shown under the map in the phone sheet.
     @ViewBuilder let callout: (Place) -> Callout
 
-    /// The place last tapped on the map, or in the list beside it. Its row is tinted and its pin
-    /// ringed, and it's where the list lands after the map closes or the Duo folds.
-    @State private var picked: String?
-    @State private var open: Place?
+    @State private var list = StampList<Place>()
     @State private var showMap = false
     @State private var region = StampMap.virginia
-    @State private var arrangement = MapArrangement.single
-    @State private var onScreen = OnScreenRows<String>()
 
     var body: some View {
+        @Bindable var list = list
         NavigationStack {
             MappedList(
-                arrangement: $arrangement, picked: $picked, showMap: $showMap, title: mapTitle,
-                order: order, onScreen: onScreen, reveal: { search = "" }
+                arrangement: $list.arrangement, picked: $list.picked, showMap: $showMap, title: mapTitle,
+                order: order, onScreen: list.onScreen, reveal: clearSearch
             ) {
-                rows().environment(
-                    \.stampRowActions,
-                    StampRowActions(
-                        picked: picked,
-                        pick: { picked = arrangement == .single ? nil : $0 },
-                        open: { open = place($0) },
-                        onScreen: onScreen))
+                rows.environment(list)
             } map: {
                 StampMap(
-                    pins: pins, picked: $picked, region: $region, faded: faded,
-                    link: picked.flatMap(place)?.fieldLink(anchors: model.anchors))
+                    pins: pins, picked: $list.picked, region: $region, faded: faded,
+                    link: list.picked.flatMap(place)?.fieldLink(anchors: model.anchors))
             } callout: { id in
                 if let p = place(id) { StampCallout(place: p, row: callout) }
             }
@@ -57,11 +47,14 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: searchPrompt)
             .toolbar {
                 // On a wide screen the map is always showing.
-                if arrangement == .single { Button("Map", systemImage: "map") { showMap = true } }
+                if list.arrangement == .single { Button("Map", systemImage: "map", action: openMap) }
             }
-            .sheet(item: $open) { StampSheet(place: $0) }
+            .sheet(item: $list.opened) { StampSheet(place: $0) }
         }
     }
+
+    private func clearSearch() { search = "" }
+    private func openMap() { showMap = true }
 
     private func place(_ id: String) -> Place? { places.first { $0.id == id } }
 
@@ -82,11 +75,12 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
 private struct StampCallout<Place: StampPlace, Row: View>: View {
     let place: Place
     let row: (Place) -> Row
-    @State private var open: Place?
+    @State private var list = StampList<Place>()
 
     var body: some View {
+        @Bindable var list = list
         row(place)
-            .environment(\.stampRowActions, StampRowActions(open: { _ in open = place }))
-            .sheet(item: $open) { StampSheet(place: $0) }
+            .environment(list)
+            .sheet(item: $list.opened) { StampSheet(place: $0) }
     }
 }

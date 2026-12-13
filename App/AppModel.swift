@@ -111,7 +111,32 @@ final class AppModel {
     var pilots: [Pilot] { logbook.pilots }
     var selected: Pilot { pilots.first { $0.id == selectedID } ?? pilots[0] }
     var home: Airport { catalog.airport(logbook.settings.home) ?? catalog.airports[0] }
-    var planOptions: PlanOptions { logbook.settings.plan }
+    /// The trip settings. Setting them stamps the settings and saves; a negative number, which can
+    /// only be pasted in, is taken as 0.
+    var planOptions: PlanOptions {
+        get { logbook.settings.plan }
+        set { updatePlan { $0 = newValue.withoutNegatives } }
+    }
+
+    var homeID: String {
+        get { home.id }
+        set {
+            logbook.settings.home = newValue
+            logbook.settings.updatedAt = clock()
+            persist()
+        }
+    }
+
+    /// Whether the field is reached by car instead of flown to.
+    subscript(groundVisit id: String) -> Bool {
+        get { groundVisits.contains(id) }
+        set {
+            logbook.settings.groundVisits[id] = newValue
+            logbook.settings.updatedAt = clock()
+            persist()
+        }
+    }
+
     var groundVisits: Set<String> { catalog.groundVisits(overrides: logbook.settings.groundVisits) }
     var anchors: [String: MuseumAnchor] { MuseumAnchors.compute(catalog, groundVisits: groundVisits) }
     var status: LevelStatus { selected.status(in: catalog) }
@@ -127,6 +152,23 @@ final class AppModel {
             catalog: catalog, crew: flying, home: logbook.settings.home,
             options: logbook.settings.plan, groundVisits: groundVisits)
     }
+
+    /// The trip plan, made again only when the crew or the settings change. Planning searches
+    /// routes, so it must not run each time a screen redraws.
+    var planReport: PlanReport? {
+        let key = PlanInputs(crew: flying, settings: logbook.settings)
+        if let cached = planCache, cached.inputs == key { return cached.report }
+        let report = planner?.report()
+        planCache = (key, report)
+        return report
+    }
+
+    private struct PlanInputs: Equatable {
+        let crew: [Pilot]
+        let settings: Settings
+    }
+
+    @ObservationIgnored private var planCache: (inputs: PlanInputs, report: PlanReport?)?
 
     func setFlying(_ id: String, _ on: Bool) {
         let ids = pilots.map(\.id)  // read before updatePlan takes write access to the logbook
@@ -250,7 +292,6 @@ final class AppModel {
 
     /// A name another pilot already has gets a number: "Riley 2".
     func addPilot(named name: String) {
-        guard logbook.canAddPilot else { return }
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         let p = Pilot(name: logbook.unusedName(trimmed.isEmpty ? "Pilot" : trimmed), at: clock())
         logbook.pilots.append(p)
@@ -293,18 +334,6 @@ final class AppModel {
         if !pilots.contains(where: { $0.id == selectedID }) { selectedID = meID }
     }
 
-    func setHome(_ id: String) {
-        logbook.settings.home = id
-        logbook.settings.updatedAt = clock()
-        persist()
-    }
-
-    func setGroundVisit(_ id: String, _ on: Bool) {
-        logbook.settings.groundVisits[id] = on
-        logbook.settings.updatedAt = clock()
-        persist()
-    }
-
     func updatePlan(_ edit: (inout PlanOptions) -> Void) {
         edit(&logbook.settings.plan)
         logbook.settings.updatedAt = clock()
@@ -322,15 +351,59 @@ final class AppModel {
     }
 }
 
+extension PlanOptions {
+    fileprivate var withoutNegatives: PlanOptions {
+        var o = self
+        o.tas = max(0, tas)
+        o.gph = max(0, gph)
+        o.groundMinutes = max(0, groundMinutes)
+        o.budgetHours = max(0, budgetHours)
+        return o
+    }
+}
+
 #if DEBUG
     extension AppModel {
-        /// Stand-in stamps for App Store screenshots. Debug builds only, switched on by -demoData YES.
+        /// A crew of three whose stamps are spread over the season, for the App Store screenshots
+        /// and the README pictures. Debug builds only, switched on by `-demoData YES`.
+        /// `-demoScene reach` plans one pilot's trip to the next level, the others staying home;
+        /// any other scene plans one trip for all three.
         func loadDemoData() {
-            for (i, a) in catalog.airports.enumerated() where i % 2 == 0 && !groundVisits.contains(a.id) {
-                toggleStamp(.airport, a.id)
+            let crew: [(name: String, stamped: (Int) -> Bool, museums: Int, extras: Bool)] = [
+                ("Riley", { $0 % 3 != 2 }, 4, true),
+                ("Alex", { $0 % 2 == 1 }, 2, true),
+                ("Jordan", { $0 % 5 < 2 }, 1, false),
+            ]
+            for (n, pilot) in crew.enumerated() {
+                if n == 0 { rename(selectedID, to: pilot.name) } else { addPilot(named: pilot.name) }
+                for (i, airport) in catalog.airports.enumerated() where pilot.stamped(i) {
+                    setStampDay(.airport, airport.id, demoDay(i, salt: n))
+                }
+                for (i, museum) in catalog.museums.prefix(pilot.museums).enumerated() {
+                    setStampDay(.museum, museum.id, demoDay(i * 5, salt: n + 3))
+                }
+                if pilot.extras {
+                    setSeminar(1)
+                    setFlyIn(1)
+                }
             }
-            for m in catalog.museums.prefix(3) { toggleStamp(.museum, m.id) }
-            setSeminar(1)
+            setMe(pilots[0].id)
+            if LaunchArguments.string("demoScene") == "reach" {
+                for pilot in pilots.dropFirst() { setFlying(pilot.id, false) }
+                updatePlan { $0.target = .next }
+            } else {
+                updatePlan {
+                    $0.coverage = .any
+                    $0.target = .next
+                }
+            }
+        }
+
+        /// A day between April and November of 2026, the same for the same inputs.
+        private func demoDay(_ i: Int, salt: Int) -> CalendarDay {
+            let month = 4 + (i * 7 + salt * 3) % 8
+            let day = 1 + (i * 11 + salt * 5) % 27
+            return CalendarDay(rawValue: String(format: "2026-%02d-%02d", month, day))!
         }
     }
 #endif

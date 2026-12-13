@@ -228,8 +228,6 @@ public struct Settings: Codable, Equatable, Sendable {
 }
 
 public struct Logbook: Codable, Equatable, Sendable {
-    public static let maxPilots = 16
-
     public var pilots: [Pilot]
     public var settings: Settings
 
@@ -237,8 +235,6 @@ public struct Logbook: Codable, Equatable, Sendable {
         self.pilots = pilots
         self.settings = settings
     }
-
-    public var canAddPilot: Bool { pilots.count < Logbook.maxPilots }
 
     /// A copy with only these pilots and the same settings. Importing the copy elsewhere never
     /// removes anyone.

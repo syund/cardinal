@@ -12,12 +12,12 @@ struct StampSheet<Place: StampPlace>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let place: Place
-    @State private var date = Date()
+    @State private var date = Date.now
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                DatePicker("Date stamped", selection: $date, in: ...Date(), displayedComponents: .date)
+                DatePicker("Date stamped", selection: $date, in: ...Date.now, displayedComponents: .date)
                     .datePickerStyle(.graphical)
                 Button(role: .destructive) {
                     model.removeStamp(Place.kind, place.id)

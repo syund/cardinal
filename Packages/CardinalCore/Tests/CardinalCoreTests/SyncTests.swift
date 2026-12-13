@@ -4,11 +4,12 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/cardinal.
 
-import XCTest
+import Foundation
+import Testing
 
 @testable import CardinalCore
 
-final class SyncTests: XCTestCase {
+struct SyncTests {
     func riley() -> Pilot {
         var p = Pilot(id: "p1", name: "Riley", at: t0)
         p.setStamp(.airport, "KHEF", stamped: true, day: CalendarDay(rawValue: "2026-11-01"), at: at(10))
@@ -19,273 +20,268 @@ final class SyncTests: XCTestCase {
 
     func book(_ pilots: Pilot...) -> Logbook { Logbook(pilots: pilots) }
 
-    func payload(_ b: Logbook, _ r: SyncRecord) throws -> Data { try XCTUnwrap(b.syncPayloads()[r]) }
+    func payload(_ b: Logbook, _ r: SyncRecord) throws -> Data { try #require(b.syncPayloads()[r]) }
 
     // MARK: records and payloads
 
-    func testRecordNamesRoundTrip() {
-        XCTAssertEqual(SyncRecord.pilot("p1").name, "pilot.p1")
-        XCTAssertEqual(SyncRecord.settings.name, "settings")
-        XCTAssertEqual(SyncRecord(name: "pilot.p1"), .pilot("p1"))
-        XCTAssertEqual(SyncRecord(name: "settings"), .settings)
-        XCTAssertNil(SyncRecord(name: "pilot."))
-        XCTAssertNil(SyncRecord(name: "other"))
+    @Test func recordNamesRoundTrip() {
+        #expect(SyncRecord.pilot("p1").name == "pilot.p1")
+        #expect(SyncRecord.settings.name == "settings")
+        #expect(SyncRecord(name: "pilot.p1") == .pilot("p1"))
+        #expect(SyncRecord(name: "settings") == .settings)
+        #expect(SyncRecord(name: "pilot.") == nil)
+        #expect(SyncRecord(name: "other") == nil)
     }
 
-    func testPayloadsAreOnePerPilotPlusSettings() {
+    @Test func payloadsAreOnePerPilotPlusSettings() {
         let b = book(riley(), dana())
-        XCTAssertEqual(Set(b.syncPayloads().keys), [.pilot("p1"), .pilot("p2"), .settings])
+        #expect(Set(b.syncPayloads().keys) == [.pilot("p1"), .pilot("p2"), .settings])
     }
 
-    func testEqualDataGivesEqualBytes() {
-        XCTAssertEqual(book(riley(), dana()).syncPayloads(), book(riley(), dana()).syncPayloads())
+    @Test func equalDataGivesEqualBytes() {
+        #expect(book(riley(), dana()).syncPayloads() == book(riley(), dana()).syncPayloads())
     }
 
-    func testAnEditChangesOnlyThatPilotsPayload() {
+    @Test func anEditChangesOnlyThatPilotsPayload() {
         let a = book(riley(), dana())
         var b = a
         b.pilots[0].setStamp(.airport, "KRIC", stamped: true, at: at(20))
         let (pa, pb) = (a.syncPayloads(), b.syncPayloads())
-        XCTAssertNotEqual(pa[.pilot("p1")], pb[.pilot("p1")])
-        XCTAssertEqual(pa[.pilot("p2")], pb[.pilot("p2")])
-        XCTAssertEqual(pa[.settings], pb[.settings])
+        #expect(pa[.pilot("p1")] != pb[.pilot("p1")])
+        #expect(pa[.pilot("p2")] == pb[.pilot("p2")])
+        #expect(pa[.settings] == pb[.settings])
     }
 
     // MARK: applying records
 
-    func testRemotePilotIsInsertedInCreatedAtOrder() throws {
+    @Test func remotePilotIsInsertedInCreatedAtOrder() throws {
         var local = book(riley(), Pilot(id: "p9", name: "Zed", at: at(100)))
         try local.applyRemote(.pilot("p2"), payload: payload(book(dana()), .pilot("p2")))
-        XCTAssertEqual(local.pilots.map(\.id), ["p1", "p2", "p9"])
+        #expect(local.pilots.map(\.id) == ["p1", "p2", "p9"])
     }
 
-    func testRemotePilotMergesIntoTheLocalOne() throws {
+    @Test func remotePilotMergesIntoTheLocalOne() throws {
         var local = book(riley())
         local.pilots[0].setStamp(.airport, "KRIC", stamped: true, at: at(20))
         var remote = book(riley())
         remote.pilots[0].setStamp(.airport, "KORF", stamped: true, at: at(25))
         try local.applyRemote(.pilot("p1"), payload: payload(remote, .pilot("p1")))
-        XCTAssertTrue(local.pilots[0].has(.airport, "KRIC"))
-        XCTAssertTrue(local.pilots[0].has(.airport, "KORF"))
-        XCTAssertTrue(local.pilots[0].has(.airport, "KHEF"))
+        #expect(local.pilots[0].has(.airport, "KRIC"))
+        #expect(local.pilots[0].has(.airport, "KORF"))
+        #expect(local.pilots[0].has(.airport, "KHEF"))
     }
 
-    func testRemoteSettingsMergeByTimestamp() throws {
+    @Test func remoteSettingsMergeByTimestamp() throws {
         var local = book(riley())
         local.settings = Settings(home: "KHEF", updatedAt: at(10))
         var remote = book(riley())
         remote.settings = Settings(home: "KORF", updatedAt: at(20))
         try local.applyRemote(.settings, payload: payload(remote, .settings))
-        XCTAssertEqual(local.settings.home, "KORF")
+        #expect(local.settings.home == "KORF")
         remote.settings = Settings(home: "KRIC", updatedAt: at(5))
         try local.applyRemote(.settings, payload: payload(remote, .settings))
-        XCTAssertEqual(local.settings.home, "KORF")
+        #expect(local.settings.home == "KORF")
     }
 
-    func testUndecodablePayloadThrowsAndChangesNothing() {
+    @Test func undecodablePayloadThrowsAndChangesNothing() {
         var local = book(riley())
         let before = local
-        XCTAssertThrowsError(try local.applyRemote(.pilot("p2"), payload: Data("nope".utf8)))
-        XCTAssertThrowsError(try local.applyRemote(.settings, payload: Data("{}".utf8)))
-        XCTAssertEqual(local, before)
+        expectInvalidPayload { try local.applyRemote(.pilot("p2"), payload: Data("nope".utf8)) }
+        expectInvalidPayload { try local.applyRemote(.settings, payload: Data("{}".utf8)) }
+        #expect(local == before)
     }
 
-    func testPayloadForAnotherPilotIsRejected() throws {
+    @Test func payloadForAnotherPilotIsRejected() throws {
         var local = book(riley())
-        XCTAssertThrowsError(try local.applyRemote(.pilot("p7"), payload: payload(book(dana()), .pilot("p2"))))
-        XCTAssertEqual(local.pilots.count, 1)
+        expectInvalidPayload { try local.applyRemote(.pilot("p7"), payload: payload(book(dana()), .pilot("p2"))) }
+        #expect(local.pilots.count == 1)
     }
 
-    func testPayloadWithAnUnknownAirportIsRejected() throws {
+    @Test func payloadWithAnUnknownAirportIsRejected() throws {
         var remote = book(dana())
         remote.pilots[0].setStamp(.airport, "NOWHERE", stamped: true, at: at(9))
         var local = book(riley())
-        XCTAssertThrowsError(try local.applyRemote(.pilot("p2"), payload: payload(remote, .pilot("p2"))))
-        XCTAssertEqual(local.pilots.count, 1)
+        expectInvalidPayload { try local.applyRemote(.pilot("p2"), payload: payload(remote, .pilot("p2"))) }
+        #expect(local.pilots.count == 1)
     }
 
-    func testAFullRosterRejectsAnotherPilot() throws {
-        var local = Logbook(
-            pilots: (0..<Logbook.maxPilots).map { Pilot(id: "q\($0)", name: "P\($0)", at: at(Double($0))) })
-        XCTAssertThrowsError(try local.applyRemote(.pilot("p2"), payload: payload(book(dana()), .pilot("p2")))) {
-            XCTAssertEqual($0 as? SyncError, .rosterFull)
-        }
-        XCTAssertEqual(local.pilots.count, Logbook.maxPilots)
+    @Test func aRemotePilotJoinsALargeRoster() throws {
+        var local = Logbook(pilots: (0..<40).map { Pilot(id: "q\($0)", name: "P\($0)", at: at(Double($0))) })
+        try local.applyRemote(.pilot("p2"), payload: payload(book(dana()), .pilot("p2")))
+        #expect(local.pilots.count == 41)
     }
 
-    func testRemoteDeletionRemovesThePilotWhateverWasEditedHere() {
+    @Test func remoteDeletionRemovesThePilotWhateverWasEditedHere() {
         var local = book(riley(), dana())
         local.pilots[1].setStamp(.airport, "KRIC", stamped: true, at: at(500))
         local.applyRemoteDeletion(.pilot("p2"))
-        XCTAssertEqual(local.pilots.map(\.id), ["p1"])
+        #expect(local.pilots.map(\.id) == ["p1"])
     }
 
-    func testRemoteDeletionOfSettingsKeepsThem() {
+    @Test func remoteDeletionOfSettingsKeepsThem() {
         var local = book(riley())
         local.settings = Settings(home: "KORF", updatedAt: at(10))
         local.applyRemoteDeletion(.settings)
-        XCTAssertEqual(local.settings.home, "KORF")
+        #expect(local.settings.home == "KORF")
     }
 
     // MARK: plan
 
-    func testNothingToSendWhenShadowMatches() {
+    @Test func nothingToSendWhenShadowMatches() {
         let b = book(riley(), dana())
-        XCTAssertTrue(syncPlan(payloads: b.syncPayloads(), shadow: b.syncPayloads()).isEmpty)
+        #expect(syncPlan(payloads: b.syncPayloads(), shadow: b.syncPayloads()).isEmpty)
     }
 
-    func testEverythingIsSavedOnFirstSync() {
+    @Test func everythingIsSavedOnFirstSync() {
         let b = book(riley(), dana())
-        XCTAssertEqual(
-            syncPlan(payloads: b.syncPayloads(), shadow: [:]),
-            SyncPlan(saves: [.pilot("p1"), .pilot("p2"), .settings]))
+        #expect(
+            syncPlan(payloads: b.syncPayloads(), shadow: [:])
+                == SyncPlan(saves: [.pilot("p1"), .pilot("p2"), .settings]))
     }
 
-    func testOnlyChangedRecordsAreSaved() {
+    @Test func onlyChangedRecordsAreSaved() {
         let shadow = book(riley(), dana()).syncPayloads()
         var b = book(riley(), dana())
         b.pilots[0].rename("Riley J", at: at(30))
-        XCTAssertEqual(syncPlan(payloads: b.syncPayloads(), shadow: shadow), SyncPlan(saves: [.pilot("p1")]))
+        #expect(syncPlan(payloads: b.syncPayloads(), shadow: shadow) == SyncPlan(saves: [.pilot("p1")]))
     }
 
-    func testAPilotMissingLocallyIsDeleted() {
+    @Test func aPilotMissingLocallyIsDeleted() {
         let shadow = book(riley(), dana()).syncPayloads()
-        XCTAssertEqual(
-            syncPlan(payloads: book(riley()).syncPayloads(), shadow: shadow),
-            SyncPlan(deletes: [.pilot("p2")]))
+        #expect(syncPlan(payloads: book(riley()).syncPayloads(), shadow: shadow) == SyncPlan(deletes: [.pilot("p2")]))
     }
 
     // MARK: the rules the glue follows
 
     func synced(_ b: Logbook) -> SyncReplica { SyncReplica(logbook: b, shadow: b.syncPayloads()) }
 
-    func testLocalChangeMakesThePlan() {
+    @Test func localChangeMakesThePlan() {
         var r = synced(book(riley(), dana()))
-        XCTAssertTrue(r.plan.isEmpty)
+        #expect(r.plan.isEmpty)
         r.logbook.pilots[0].setSeminar(1, at: at(40))
         r.logbook.pilots.remove(at: 1)
-        XCTAssertEqual(r.plan, SyncPlan(saves: [.pilot("p1")], deletes: [.pilot("p2")]))
+        #expect(r.plan == SyncPlan(saves: [.pilot("p1")], deletes: [.pilot("p2")]))
         r.logbook.pilots[0].setSeminar(0, at: at(41))
-        XCTAssertEqual(r.plan.saves, [.pilot("p1")], "a newer stamp is still a change")
+        #expect(r.plan.saves == [.pilot("p1")], "a newer stamp is still a change")
     }
 
-    func testFetchedModificationIsAppliedAndShadowed() throws {
+    @Test func fetchedModificationIsAppliedAndShadowed() throws {
         var r = synced(book(riley()))
         var remote = book(riley(), dana())
         remote.pilots[0].setSeminar(2, at: at(50))
         for rec in [SyncRecord.pilot("p1"), .pilot("p2")] { try r.fetched(rec, payload: payload(remote, rec)) }
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1", "p2"])
-        XCTAssertEqual(r.logbook.pilots[0].seminar.value, 2)
-        XCTAssertTrue(r.plan.isEmpty, "what came from the server is not sent back")
+        #expect(r.logbook.pilots.map(\.id) == ["p1", "p2"])
+        #expect(r.logbook.pilots[0].seminar.value == 2)
+        #expect(r.plan.isEmpty, "what came from the server is not sent back")
     }
 
-    func testFetchedModificationOfAPendingDeleteIsIgnored() throws {
+    @Test func fetchedModificationOfAPendingDeleteIsIgnored() throws {
         var r = synced(book(riley(), dana()))
         r.logbook.pilots.remove(at: 1)
         var remote = book(riley(), dana())
         remote.pilots[1].setSeminar(3, at: at(60))
         let shadowBefore = r.shadow
         try r.fetched(.pilot("p2"), payload: payload(remote, .pilot("p2")))
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1"])
-        XCTAssertEqual(r.shadow, shadowBefore)
-        XCTAssertEqual(r.plan, SyncPlan(deletes: [.pilot("p2")]))
+        #expect(r.logbook.pilots.map(\.id) == ["p1"])
+        #expect(r.shadow == shadowBefore)
+        #expect(r.plan == SyncPlan(deletes: [.pilot("p2")]))
     }
 
-    func testFetchedBadPayloadIsIgnoredAndNotShadowed() {
+    @Test func fetchedBadPayloadIsIgnoredAndNotShadowed() {
         var r = synced(book(riley()))
         let before = r
-        XCTAssertThrowsError(try r.fetched(.pilot("p2"), payload: Data("x".utf8)))
-        XCTAssertEqual(r, before)
+        expectInvalidPayload { try r.fetched(.pilot("p2"), payload: Data("x".utf8)) }
+        #expect(r == before)
     }
 
-    func testFetchedDeletionRemovesThePilotAndItsShadow() {
+    @Test func fetchedDeletionRemovesThePilotAndItsShadow() {
         var r = synced(book(riley(), dana()))
         r.logbook.pilots[1].setSeminar(1, at: at(70))
         r.fetchedDeletion(.pilot("p2"))
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1"])
-        XCTAssertNil(r.shadow[.pilot("p2")])
-        XCTAssertTrue(r.plan.isEmpty, "the edit made here is not sent")
+        #expect(r.logbook.pilots.map(\.id) == ["p1"])
+        #expect(r.shadow[.pilot("p2")] == nil)
+        #expect(r.plan.isEmpty, "the edit made here is not sent")
     }
 
-    func testConflictTakesTheServerVersionAndResendsWhatDiffers() throws {
+    @Test func conflictTakesTheServerVersionAndResendsWhatDiffers() throws {
         var r = synced(book(riley()))
         r.logbook.pilots[0].setStamp(.airport, "KRIC", stamped: true, at: at(20))
         var server = book(riley())
         server.pilots[0].setStamp(.airport, "KORF", stamped: true, at: at(25))
         let serverPayload = try payload(server, .pilot("p1"))
         try r.saveConflict(.pilot("p1"), serverPayload: serverPayload)
-        XCTAssertEqual(r.shadow[.pilot("p1")], serverPayload)
-        XCTAssertTrue(r.logbook.pilots[0].has(.airport, "KRIC"))
-        XCTAssertTrue(r.logbook.pilots[0].has(.airport, "KORF"))
-        XCTAssertEqual(r.plan.saves, [.pilot("p1")], "the merged pilot differs from the server's")
+        #expect(r.shadow[.pilot("p1")] == serverPayload)
+        #expect(r.logbook.pilots[0].has(.airport, "KRIC"))
+        #expect(r.logbook.pilots[0].has(.airport, "KORF"))
+        #expect(r.plan.saves == [.pilot("p1")], "the merged pilot differs from the server's")
     }
 
-    func testConflictWhereTheServerHasEverythingSendsNothing() throws {
+    @Test func conflictWhereTheServerHasEverythingSendsNothing() throws {
         var r = synced(book(riley()))
         var server = book(riley())
         server.pilots[0].setSeminar(4, at: at(80))
         r.logbook.pilots[0].setSeminar(1, at: at(20))
         try r.saveConflict(.pilot("p1"), serverPayload: payload(server, .pilot("p1")))
-        XCTAssertEqual(r.logbook.pilots[0].seminar.value, 4)
-        XCTAssertTrue(r.plan.isEmpty)
+        #expect(r.logbook.pilots[0].seminar.value == 4)
+        #expect(r.plan.isEmpty)
     }
 
-    func testConflictOnAPilotDeletedHereKeepsItDeleted() throws {
+    @Test func conflictOnAPilotDeletedHereKeepsItDeleted() throws {
         var r = synced(book(riley(), dana()))
         r.logbook.pilots.remove(at: 1)
         var server = book(riley(), dana())
         server.pilots[1].setSeminar(1, at: at(90))
         try r.saveConflict(.pilot("p2"), serverPayload: payload(server, .pilot("p2")))
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1"])
-        XCTAssertEqual(r.plan, SyncPlan(deletes: [.pilot("p2")]))
+        #expect(r.logbook.pilots.map(\.id) == ["p1"])
+        #expect(r.plan == SyncPlan(deletes: [.pilot("p2")]))
     }
 
-    func testALostZoneKeepsEverythingAndSendsItAgain() {
+    @Test func aLostZoneKeepsEverythingAndSendsItAgain() {
         var r = synced(book(riley(), dana()))
         r.logbook.pilots[1].setSeminar(1, at: at(40))
         let before = r.logbook
         r.zoneWasLost()
-        XCTAssertEqual(r.logbook, before, "nothing is removed")
-        XCTAssertEqual(r.plan, SyncPlan(saves: [.pilot("p1"), .pilot("p2"), .settings]))
+        #expect(r.logbook == before, "nothing is removed")
+        #expect(r.plan == SyncPlan(saves: [.pilot("p1"), .pilot("p2"), .settings]))
     }
 
-    func testAnotherAccountsPilotsJoinTheLogbookOnThisDevice() throws {
+    @Test func anotherAccountsPilotsJoinTheLogbookOnThisDevice() throws {
         // Turning sync on starts with no sync state and the device's logbook kept.
         var r = SyncReplica(logbook: book(riley()))
         let theirs = book(dana())
         try r.fetched(.pilot("p2"), payload: payload(theirs, .pilot("p2")))
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1", "p2"], "this device's pilot stays")
-        XCTAssertEqual(r.plan, SyncPlan(saves: [.pilot("p1"), .settings]), "and is offered to the account")
+        #expect(r.logbook.pilots.map(\.id) == ["p1", "p2"], "this device's pilot stays")
+        #expect(r.plan == SyncPlan(saves: [.pilot("p1"), .settings]), "and is offered to the account")
     }
 
-    func testUnknownItemMeansDeletedOnTheServerAndDeletionWins() {
+    @Test func unknownItemMeansDeletedOnTheServerAndDeletionWins() {
         var r = synced(book(riley(), dana()))
         r.logbook.pilots[1].setSeminar(1, at: at(40))
         r.saveFoundDeleted(.pilot("p2"))
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1"])
-        XCTAssertTrue(r.plan.isEmpty)
+        #expect(r.logbook.pilots.map(\.id) == ["p1"])
+        #expect(r.plan.isEmpty)
     }
 
-    func testDeletedSettingsOnTheServerAreSentAgain() {
+    @Test func deletedSettingsOnTheServerAreSentAgain() {
         var r = synced(book(riley()))
         r.fetchedDeletion(.settings)
-        XCTAssertEqual(r.plan.saves, [.settings])
+        #expect(r.plan.saves == [.settings])
     }
 
-    func testSavedShadowsTheSentPayloadAndKeepsLaterEdits() throws {
+    @Test func savedShadowsTheSentPayloadAndKeepsLaterEdits() throws {
         var r = SyncReplica(logbook: book(riley()))
         let sent = try payload(r.logbook, .pilot("p1"))
         r.logbook.pilots[0].setSeminar(1, at: at(40))
         r.saved(.pilot("p1"), payload: sent)
-        XCTAssertEqual(r.shadow[.pilot("p1")], sent)
-        XCTAssertEqual(r.plan.saves, [.pilot("p1"), .settings])
+        #expect(r.shadow[.pilot("p1")] == sent)
+        #expect(r.plan.saves == [.pilot("p1"), .settings])
     }
 
-    func testDeletedDropsTheShadow() {
+    @Test func deletedDropsTheShadow() {
         var r = synced(book(riley(), dana()))
         r.logbook.pilots.remove(at: 1)
         r.deleted(.pilot("p2"))
-        XCTAssertTrue(r.plan.isEmpty)
+        #expect(r.plan.isEmpty)
     }
 
     // MARK: the starting pilot
@@ -293,45 +289,45 @@ final class SyncTests: XCTestCase {
     /// A fresh install starts with one untouched "Me".
     func fresh() -> Logbook { .firstRun(at: at(50)) }
 
-    func testAnUntouchedStartingPilotIsNotSent() {
+    @Test func anUntouchedStartingPilotIsNotSent() {
         let r = SyncReplica(logbook: fresh())
-        XCTAssertEqual(r.plan.saves, [.settings])
+        #expect(r.plan.saves == [.settings])
     }
 
-    func testTheStartingPilotIsSentOnceEdited() {
+    @Test func theStartingPilotIsSentOnceEdited() {
         var r = SyncReplica(logbook: fresh())
         r.logbook.pilots[0].setStamp(.airport, "KRIC", stamped: true, at: at(60))
-        XCTAssertEqual(r.plan.saves, [.pilot(r.logbook.pilots[0].id), .settings])
+        #expect(r.plan.saves == [.pilot(r.logbook.pilots[0].id), .settings])
     }
 
-    func testAResetPilotIsNotUntouched() {
+    @Test func aResetPilotIsNotUntouched() {
         var p = riley()
         p.reset(at: at(60))
-        XCTAssertFalse(p.isUntouched)
-        XCTAssertTrue(Logbook.firstRun(at: t0).pilots[0].isUntouched)
+        #expect(p.isUntouched == false)
+        #expect(Logbook.firstRun(at: t0).pilots[0].isUntouched)
     }
 
-    func testPilotsFromICloudReplaceTheUntouchedStartingPilot() throws {
+    @Test func pilotsFromICloudReplaceTheUntouchedStartingPilot() throws {
         var r = SyncReplica(logbook: fresh())
         try r.fetched(.pilot("p1"), payload: payload(book(riley()), .pilot("p1")))
-        XCTAssertEqual(r.logbook.pilots.map(\.id), ["p1"])
-        XCTAssertTrue(r.plan.deletes.isEmpty)
+        #expect(r.logbook.pilots.map(\.id) == ["p1"])
+        #expect(r.plan.deletes.isEmpty)
     }
 
-    func testAnEditedStartingPilotStaysWhenPilotsArrive() throws {
+    @Test func anEditedStartingPilotStaysWhenPilotsArrive() throws {
         var r = SyncReplica(logbook: fresh())
         r.logbook.pilots[0].rename("Sam", at: at(60))
         try r.fetched(.pilot("p1"), payload: payload(book(riley()), .pilot("p1")))
-        XCTAssertEqual(Set(r.logbook.pilots.map(\.name)), ["Sam", "Riley"])
+        #expect(Set(r.logbook.pilots.map(\.name)) == ["Sam", "Riley"])
     }
 
     /// An untouched pilot that iCloud already has syncs like any other, so it is never deleted.
-    func testAnUntouchedPilotAlreadyInICloudIsKept() throws {
+    @Test func anUntouchedPilotAlreadyInICloudIsKept() throws {
         let b = fresh()
         var r = synced(b)
         try r.fetched(.pilot("p1"), payload: payload(book(riley()), .pilot("p1")))
-        XCTAssertEqual(r.logbook.pilots.count, 2)
-        XCTAssertTrue(r.plan.isEmpty)
+        #expect(r.logbook.pilots.count == 2)
+        #expect(r.plan.isEmpty)
     }
 
     // MARK: two devices
@@ -408,7 +404,7 @@ final class SyncTests: XCTestCase {
         let b = Device(Logbook(pilots: []))
         try a.sync(s)
         try b.sync(s)
-        XCTAssertEqual(a.replica.logbook, b.replica.logbook, "both start from the same logbook")
+        #expect(a.replica.logbook == b.replica.logbook, "both start from the same logbook")
 
         // Offline. A edits Riley and deletes Dana. B edits Dana and renames Riley.
         a.replica.logbook.pilots[0].setStamp(.airport, "KRIC", stamped: true, at: at(100))
@@ -421,23 +417,32 @@ final class SyncTests: XCTestCase {
         return (a, b)
     }
 
-    func testTwoDevicesConvergeWithDeletionWinning() throws {
-        for aFirst in [true, false] {
-            let (a, b) = try runTwoDevices(aFirst: aFirst)
-            XCTAssertEqual(a.replica.logbook, b.replica.logbook, "aFirst \(aFirst)")
-            let pilots = a.replica.logbook.pilots
-            XCTAssertEqual(pilots.map(\.id), ["p1"], "the deleted pilot is gone, aFirst \(aFirst)")
-            XCTAssertEqual(pilots[0].name, "Riley J")
-            XCTAssertTrue(pilots[0].has(.airport, "KRIC"))
-            XCTAssertTrue(pilots[0].has(.airport, "KHEF"))
-            XCTAssertTrue(a.replica.plan.isEmpty && b.replica.plan.isEmpty, "nothing left to send")
-            XCTAssertEqual(a.replica.shadow, b.replica.shadow)
-        }
+    @Test(arguments: [true, false])
+    func twoDevicesConvergeWithDeletionWinning(aFirst: Bool) throws {
+        let (a, b) = try runTwoDevices(aFirst: aFirst)
+        #expect(a.replica.logbook == b.replica.logbook)
+        let pilots = a.replica.logbook.pilots
+        #expect(pilots.map(\.id) == ["p1"], "the deleted pilot is gone")
+        let riley = try #require(pilots.first)
+        #expect(riley.name == "Riley J")
+        #expect(riley.has(.airport, "KRIC"))
+        #expect(riley.has(.airport, "KHEF"))
+        #expect(a.replica.plan.isEmpty && b.replica.plan.isEmpty, "nothing left to send")
+        #expect(a.replica.shadow == b.replica.shadow)
     }
 
-    func testBothOrdersGiveTheSameLogbook() throws {
+    @Test func bothOrdersGiveTheSameLogbook() throws {
         let (a1, _) = try runTwoDevices(aFirst: true)
         let (a2, _) = try runTwoDevices(aFirst: false)
-        XCTAssertEqual(a1.replica.logbook, a2.replica.logbook)
+        #expect(a1.replica.logbook == a2.replica.logbook)
+    }
+}
+
+/// Expects `body` to throw `SyncError.invalidPayload`, whatever its detail says.
+private func expectInvalidPayload(sourceLocation: SourceLocation = #_sourceLocation, _ body: () throws -> Void) {
+    let error = #expect(throws: SyncError.self, sourceLocation: sourceLocation, performing: body)
+    guard case .invalidPayload? = error else {
+        Issue.record("expected an invalid payload, got \(String(describing: error))", sourceLocation: sourceLocation)
+        return
     }
 }

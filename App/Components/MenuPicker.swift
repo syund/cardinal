@@ -54,11 +54,9 @@ struct HomeFieldPicker: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        MenuPicker(
-            "Home field", selection: Binding(get: { model.home.id }, set: { model.setHome($0) }),
-            value: Text(Self.label(model.home))
-        ) {
-            ForEach(model.catalog.airports.sorted { $0.id < $1.id }) { Text(Self.label($0)).tag($0.id) }
+        @Bindable var model = model
+        MenuPicker("Home field", selection: $model.homeID, value: Text(Self.label(model.home))) {
+            ForEach(model.catalog.airportsAToZ) { Text(Self.label($0)).tag($0.id) }
         }
     }
 

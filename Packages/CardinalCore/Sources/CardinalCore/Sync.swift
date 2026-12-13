@@ -34,8 +34,6 @@ public enum SyncRecord: Hashable, Codable, Sendable {
 public enum SyncError: Error, Equatable, Sendable {
     /// The payload is not a record of this kind, or is not a valid logbook once applied.
     case invalidPayload(String)
-    /// Applying the record would put more than `Logbook.maxPilots` pilots in the logbook.
-    case rosterFull
 }
 
 extension Logbook {
@@ -75,7 +73,6 @@ extension Logbook {
                 if let i = next.pilots.firstIndex(where: { $0.id == id }) {
                     next.pilots[i] = next.pilots[i].merged(with: remote)
                 } else {
-                    guard next.canAddPilot else { throw SyncError.rosterFull }
                     let at =
                         next.pilots.firstIndex { ($0.createdAt, $0.id) > (remote.createdAt, remote.id) }
                         ?? next.pilots.count

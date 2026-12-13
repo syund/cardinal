@@ -76,8 +76,8 @@ struct IconText: View {
 struct MeBadge: View {
     @Environment(\.palette) private var palette
     var body: some View {
-        Text("Me").font(.caption2.weight(.semibold)).foregroundStyle(palette.accent)
+        Text("Me").font(.caption.weight(.semibold)).foregroundStyle(palette.accent)
             .padding(.horizontal, 6).padding(.vertical, 1)
-            .overlay(Capsule().stroke(palette.accent))
+            .overlay { Capsule().stroke(palette.accent) }
     }
 }

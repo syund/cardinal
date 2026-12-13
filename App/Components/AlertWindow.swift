@@ -84,24 +84,14 @@ struct AlertHost: View {
 
     var body: some View {
         Color.clear
-            .alert(
-                model.notice?.title ?? "",
-                isPresented: Binding(get: { model.notice != nil }, set: { if !$0 { model.notice = nil } }),
-                presenting: model.notice
-            ) { _ in
-                Button("OK") { model.notice = nil }
+            .alert(model.notice?.title ?? "", item: $model.notice) { _ in
             } message: {
                 Text($0.message)
             }
             .background {
-                Color.clear.alert(
-                    "Couldn't import",
-                    isPresented: Binding(
-                        get: { model.importFailure != nil }, set: { if !$0 { model.importFailure = nil } })
-                ) {
-                    Button("OK") { model.importFailure = nil }
+                Color.clear.alert("Couldn't import", item: $model.importFailure) { _ in
                 } message: {
-                    Text(model.importFailure ?? "")
+                    Text($0)
                 }
             }
             .tint(tint)

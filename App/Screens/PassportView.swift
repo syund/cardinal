@@ -9,7 +9,6 @@ import SwiftUI
 
 struct PassportView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.palette) private var palette
     @State private var sort: Sort = .region
     @State private var search = ""
 
@@ -45,7 +44,7 @@ struct PassportView: View {
             Section {
                 ForEach(matches) { AirportRow(airport: $0) }
                 if matches.isEmpty {
-                    Text("No airport matches “\(search)”").foregroundStyle(palette.inkSecondary).themedRow()
+                    ContentUnavailableView.search.listRowBackground(Color.clear)
                 }
             }
         } else {
@@ -58,7 +57,7 @@ struct PassportView: View {
                 }
             case .alpha:
                 Section {
-                    ForEach(model.catalog.airports.sorted { $0.id < $1.id }) { AirportRow(airport: $0) }
+                    ForEach(model.catalog.airportsAToZ) { AirportRow(airport: $0) }
                 }
             }
         }
@@ -70,14 +69,14 @@ struct PassportView: View {
         switch sort {
         case .region:
             return model.catalog.regions.flatMap { r in model.catalog.airports.filter { $0.region == r.id }.map(\.id) }
-        case .alpha: return model.catalog.airports.map(\.id).sorted()
+        case .alpha: return model.catalog.airportsAToZ.map(\.id)
         }
     }
 
     private var matches: [Airport] {
         let q = search.trimmingCharacters(in: .whitespaces)
-        return model.catalog.airports.sorted { $0.id < $1.id }.filter {
-            $0.id.localizedCaseInsensitiveContains(q) || $0.name.localizedCaseInsensitiveContains(q)
+        return model.catalog.airportsAToZ.filter {
+            $0.id.localizedStandardContains(q) || $0.name.localizedStandardContains(q)
         }
     }
 }
@@ -94,7 +93,7 @@ struct AirportRow: View {
                 HStack {
                     Text(a.id).font(.headline.monospaced())
                     if model.groundVisits.contains(a.id) {
-                        IconText("by car", icon: "car.fill").font(.caption2).foregroundStyle(palette.secondary)
+                        IconText("by car", icon: "car.fill").font(.caption).foregroundStyle(palette.secondary)
                     }
                 }
                 Text(a.name).font(.subheadline).foregroundStyle(palette.inkSecondary)

@@ -93,9 +93,6 @@ public enum ArchiveCodec {
     static func validate(_ book: Logbook, catalog: Catalog) throws {
         let ids = book.pilots.map(\.id)
         guard Set(ids).count == ids.count else { throw ArchiveError.invalid("duplicate pilot ids") }
-        guard book.pilots.count <= Logbook.maxPilots else {
-            throw ArchiveError.invalid("more than \(Logbook.maxPilots) pilots")
-        }
         for p in book.pilots {
             for k in p.airports.keys where catalog.airport(k) == nil {
                 throw ArchiveError.invalid("unknown airport \(k)")

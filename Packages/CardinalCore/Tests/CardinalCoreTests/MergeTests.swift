@@ -4,11 +4,11 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/cardinal.
 
-import XCTest
+import Testing
 
 @testable import CardinalCore
 
-final class MergeTests: XCTestCase {
+struct MergeTests {
     func base() -> Logbook {
         var p = Pilot(id: "p1", name: "Riley", at: t0)
         p.setStamp(.airport, "KHEF", stamped: true, day: CalendarDay(rawValue: "2026-11-01"), at: at(10))
@@ -21,16 +21,16 @@ final class MergeTests: XCTestCase {
         return b
     }
 
-    func testIdempotent() {
+    @Test func idempotent() {
         let a = base()
-        XCTAssertEqual(a.merged(with: a), a)
+        #expect(a.merged(with: a) == a)
         let b = edit(a) { $0.setStamp(.airport, "KRIC", stamped: true, at: at(20)) }
         let m = a.merged(with: b)
-        XCTAssertEqual(m.merged(with: b), m)
-        XCTAssertEqual(m.merged(with: m), m)
+        #expect(m.merged(with: b) == m)
+        #expect(m.merged(with: m) == m)
     }
 
-    func testCommutative() {
+    @Test func commutative() {
         let a = edit(base()) {
             $0.setStamp(.airport, "KRIC", stamped: true, at: at(20))
             $0.rename("S", at: at(30))
@@ -42,73 +42,73 @@ final class MergeTests: XCTestCase {
             $0.setSeminar(1, at: at(26))
         }
         .withPilot(other)
-        XCTAssertEqual(a.merged(with: b), b.merged(with: a))
+        #expect(a.merged(with: b) == b.merged(with: a))
     }
 
-    func testBothSidesKeepTheirOwnStamps() {
+    @Test func bothSidesKeepTheirOwnStamps() {
         let a = edit(base()) { $0.setStamp(.airport, "KRIC", stamped: true, at: at(20)) }
         let b = edit(base()) { $0.setStamp(.airport, "KORF", stamped: true, at: at(21)) }
         let m = a.merged(with: b).pilots[0]
-        XCTAssertTrue(m.has(.airport, "KHEF") && m.has(.airport, "KRIC") && m.has(.airport, "KORF"))
+        #expect(m.has(.airport, "KHEF") && m.has(.airport, "KRIC") && m.has(.airport, "KORF"))
     }
 
-    func testTombstoneBeatsOlderStamp() {
+    @Test func tombstoneBeatsOlderStamp() {
         let removed = edit(base()) { $0.setStamp(.airport, "KHEF", stamped: false, at: at(50)) }
         let m = base().merged(with: removed).pilots[0]
-        XCTAssertFalse(m.has(.airport, "KHEF"))
-        XCTAssertNotNil(m.airports["KHEF"], "the tombstone is kept")
-        XCTAssertEqual(removed.merged(with: base()), base().merged(with: removed))
+        #expect(m.has(.airport, "KHEF") == false)
+        #expect(m.airports["KHEF"] != nil, "the tombstone is kept")
+        #expect(removed.merged(with: base()) == base().merged(with: removed))
     }
 
-    func testNewerStampBeatsOlderTombstone() {
+    @Test func newerStampBeatsOlderTombstone() {
         let removed = edit(base()) { $0.setStamp(.airport, "KHEF", stamped: false, at: at(50)) }
         let restamped = edit(base()) {
             $0.setStamp(.airport, "KHEF", stamped: true, day: CalendarDay(rawValue: "2026-11-20"), at: at(60))
         }
         let m = removed.merged(with: restamped).pilots[0]
-        XCTAssertTrue(m.has(.airport, "KHEF"))
-        XCTAssertEqual(m.day(.airport, "KHEF")?.rawValue, "2026-11-20")
+        #expect(m.has(.airport, "KHEF"))
+        #expect(m.day(.airport, "KHEF")?.rawValue == "2026-11-20")
     }
 
-    func testTombstoneWinsATie() {
+    @Test func tombstoneWinsATie() {
         let removed = edit(base()) { $0.setStamp(.airport, "KHEF", stamped: false, at: at(10)) }
-        XCTAssertFalse(base().merged(with: removed).pilots[0].has(.airport, "KHEF"))
-        XCTAssertFalse(removed.merged(with: base()).pilots[0].has(.airport, "KHEF"))
+        #expect(base().merged(with: removed).pilots[0].has(.airport, "KHEF") == false)
+        #expect(removed.merged(with: base()).pilots[0].has(.airport, "KHEF") == false)
     }
 
-    func testPilotOnOneSideIsKept() {
+    @Test func pilotOnOneSideIsKept() {
         let other = Logbook(pilots: [Pilot(id: "p2", name: "Dana", at: at(5))])
         let m = base().merged(with: other)
-        XCTAssertEqual(m.pilots.map(\.id), ["p1", "p2"])
-        XCTAssertEqual(other.merged(with: base()), m)
-        XCTAssertEqual(m.merged(with: m), m)
-        XCTAssertEqual(m.merged(with: base()), m)
+        #expect(m.pilots.map(\.id) == ["p1", "p2"])
+        #expect(other.merged(with: base()) == m)
+        #expect(m.merged(with: m) == m)
+        #expect(m.merged(with: base()) == m)
     }
 
-    func testResetStaysResetWhenMergedWithAnOlderCopy() {
+    @Test func resetStaysResetWhenMergedWithAnOlderCopy() {
         let reset = edit(base()) {
             $0.setSeminar(2, at: at(20))
             $0.reset(at: at(70))
         }
         let merged = base().merged(with: reset).pilots[0]
-        XCTAssertEqual(merged.name, Pilot.startingName)
-        XCTAssertEqual(merged.airportCount, 0)
-        XCTAssertEqual(merged.seminar.value, 0)
+        #expect(merged.name == Pilot.startingName)
+        #expect(merged.airportCount == 0)
+        #expect(merged.seminar.value == 0)
     }
 
-    func testIncludingKeepsOnlyTheChosenPilots() {
+    @Test func includingKeepsOnlyTheChosenPilots() {
         let book = Logbook(pilots: [Pilot(id: "p1", name: "A", at: t0), Pilot(id: "p2", name: "B", at: t0)])
-        XCTAssertEqual(book.including(pilots: ["p2", "p3"]).pilots.map(\.id), ["p2"])
-        XCTAssertEqual(book.including(pilots: []).pilots, [])
+        #expect(book.including(pilots: ["p2", "p3"]).pilots.map(\.id) == ["p2"])
+        #expect(book.including(pilots: []).pilots == [])
     }
 
-    func testSettingsLastWriteWins() {
+    @Test func settingsLastWriteWins() {
         var a = base()
         var b = base()
         a.settings = Settings(home: "KRIC", updatedAt: at(5))
         b.settings = Settings(home: "KORF", updatedAt: at(9))
-        XCTAssertEqual(a.merged(with: b).settings.home, "KORF")
-        XCTAssertEqual(b.merged(with: a).settings.home, "KORF")
+        #expect(a.merged(with: b).settings.home == "KORF")
+        #expect(b.merged(with: a).settings.home == "KORF")
     }
 }
 

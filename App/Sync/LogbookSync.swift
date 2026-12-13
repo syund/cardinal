@@ -46,6 +46,9 @@ final class LogbookSync: CKSyncEngineDelegate {
     /// Called when iCloud signed out or another Apple Account signed in. This sync is then done.
     @ObservationIgnored private let accountChanged: () -> Void
     @ObservationIgnored private var failure: String?
+    /// Set by `stop()`. The engine may still deliver an event it had started; it must not write
+    /// the sync state that turning sync off deletes.
+    @ObservationIgnored private var stopped = false
 
     init(
         logbook: Logbook, stateURL: URL, adopt: @escaping (Logbook) -> Void, dataWasDeleted: @escaping () -> Void,
@@ -73,6 +76,7 @@ final class LogbookSync: CKSyncEngineDelegate {
     /// Cancels what the engine is sending or fetching. Call before letting go of this object; the
     /// engine's later events are dropped with it.
     func stop() {
+        stopped = true
         let engine = engine
         Task { await engine?.cancelOperations() }
     }
@@ -166,7 +170,7 @@ final class LogbookSync: CKSyncEngineDelegate {
         _ context: CKSyncEngine.SendChangesContext,
         syncEngine: CKSyncEngine
     ) async -> CKSyncEngine.RecordZoneChangeBatch? {
-        guard syncEngine === engine else { return nil }
+        guard !stopped, syncEngine === engine else { return nil }
         let payloads = replica.payloads
         var records: [CKRecord.ID: CKRecord] = [:]
         var stale: [CKSyncEngine.PendingRecordZoneChange] = []
@@ -186,7 +190,7 @@ final class LogbookSync: CKSyncEngineDelegate {
     }
 
     func handleEvent(_ event: CKSyncEngine.Event, syncEngine: CKSyncEngine) async {
-        guard syncEngine === engine else { return }
+        guard !stopped, syncEngine === engine else { return }
         switch event {
         case .stateUpdate(let e):
             saved.engineState = e.stateSerialization

@@ -5,8 +5,8 @@ for it. Include the app version and build (Settings, About Cardinal) and the ste
 the problem.
 
 Cardinal has no accounts and no server, and makes no network requests of its own. Its data is
-one logbook file on the device, the backups the user chooses to export, and, only when the user
-turns on iCloud sync, records in Cardinal's area of that user's private iCloud database. The
+one logbook file on the device and the backups the user chooses to export. When the user turns
+on iCloud sync, Cardinal also keeps records in its area of that user's private iCloud database. The
 reports that matter most are ones where that data could reach somewhere the user did not send
 it, or where importing a backup file or a change from iCloud could damage or replace a logbook
 without the user's choice.

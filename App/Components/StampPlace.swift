@@ -8,7 +8,7 @@ import CardinalCore
 import MapKit
 
 /// Something on the passport a pilot stamps: an airport or a museum.
-protocol StampPlace: Identifiable, Hashable where ID == String {
+protocol StampPlace: Identifiable, Hashable, SendableMetatype where ID == String {
     static var kind: StampKind { get }
     /// The symbol on its map pin. Nil draws a plain dot.
     static var pinSymbol: String? { get }

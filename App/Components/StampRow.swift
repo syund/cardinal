@@ -7,21 +7,6 @@
 import CardinalCore
 import SwiftUI
 
-/// What a stamp row does when tapped. The screen or map callout that shows the row sets it.
-struct StampRowActions {
-    /// The place picked on the map. Its row is tinted.
-    var picked: String?
-    var pick: (String) -> Void = { _ in }
-    /// Opens a stamped place's date.
-    var open: (String) -> Void = { _ in }
-    /// Set for a list that keeps its leading row when the layout changes.
-    var onScreen: OnScreenRows<String>?
-}
-
-extension EnvironmentValues {
-    @Entry var stampRowActions = StampRowActions()
-}
-
 /// A stamp row: ring, then the title block, then trailing details. Tapping stamps it today;
 /// tapping a stamped one opens its date. At accessibility text sizes the details drop below the
 /// title instead of crushing it.
@@ -29,7 +14,8 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.palette) private var palette
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.stampRowActions) private var actions
+    /// Nil outside a stamp list.
+    @Environment(StampList<Place>.self) private var list: StampList<Place>?
     let place: Place
     @ViewBuilder var title: Title
     @ViewBuilder var detail: Detail
@@ -37,8 +23,7 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
     var body: some View {
         let stamped = model.selected.has(Place.kind, place.id)
         Button {
-            actions.pick(place.id)
-            if stamped { actions.open(place.id) } else { model.toggleStamp(Place.kind, place.id) }
+            tap(stamped: stamped)
         } label: {
             HStack(alignment: typeSize.isAccessibilitySize ? .firstTextBaseline : .center, spacing: 12) {
                 StampMark(stamped: stamped)
@@ -63,12 +48,17 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
         .listRowBackground(
             ZStack {
                 palette.card
-                if actions.picked == place.id { palette.accent.opacity(0.14) }
+                palette.accent.opacity(list?.picked == place.id ? 0.14 : 0)
             }
         )
         .id(place.id)
-        .onAppear { actions.onScreen?.appeared(place.id) }
-        .onDisappear { actions.onScreen?.disappeared(place.id) }
+        .onAppear { list?.onScreen.appeared(place.id) }
+        .onDisappear { list?.onScreen.disappeared(place.id) }
+    }
+
+    private func tap(stamped: Bool) {
+        list?.tapped(place, stamped: stamped)
+        if !stamped { model.toggleStamp(Place.kind, place.id) }
     }
 }
 

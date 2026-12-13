@@ -1,0 +1,33 @@
+{
+  "configurations" : [
+    {
+      "id" : "3B7E2C91-4D5A-4F68-8E1C-7A9D0B2C6E43",
+      "name" : "StoreKit",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "CARDINAL_STOREKIT_TESTS",
+            "value" : "1"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Cardinal.xcodeproj",
+      "identifier" : "EE9446BBE0C590BF29F60246",
+      "name" : "Cardinal"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Cardinal.xcodeproj",
+        "identifier" : "E3A625D36C2E35BE30A18153",
+        "name" : "CardinalTests"
+      }
+    }
+  ],
+  "version" : 1
+}

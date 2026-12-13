@@ -4,25 +4,25 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/cardinal.
 
-import XCTest
+import Testing
 
 @testable import CardinalCore
 
-final class PilotNameTests: XCTestCase {
+struct PilotNameTests {
     let book = Logbook(pilots: [Pilot(id: "a", name: "José", at: at(0)), Pilot(id: "b", name: "Dana", at: at(0))])
 
-    func testNamesMatchIgnoringCaseAccentsAndOuterSpaces() {
-        XCTAssertTrue(book.isNameTaken(" jose "))
-        XCTAssertTrue(book.isNameTaken("DANA"))
-        XCTAssertFalse(book.isNameTaken("Dan"))
-        XCTAssertFalse(book.isNameTaken("José", except: "a"), "a pilot's own name is not taken")
+    @Test func namesMatchIgnoringCaseAccentsAndOuterSpaces() {
+        #expect(book.isNameTaken(" jose "))
+        #expect(book.isNameTaken("DANA"))
+        #expect(book.isNameTaken("Dan") == false)
+        #expect(book.isNameTaken("José", except: "a") == false, "a pilot's own name is not taken")
     }
 
-    func testUnusedNameCountsUp() {
-        XCTAssertEqual(book.unusedName("Riley"), "Riley")
-        XCTAssertEqual(book.unusedName(" dana "), "dana 2")
+    @Test func unusedNameCountsUp() {
+        #expect(book.unusedName("Riley") == "Riley")
+        #expect(book.unusedName(" dana ") == "dana 2")
         var b = book
         b.pilots.append(Pilot(id: "c", name: "Dana 2", at: at(0)))
-        XCTAssertEqual(b.unusedName("Dana"), "Dana 3")
+        #expect(b.unusedName("Dana") == "Dana 3")
     }
 }

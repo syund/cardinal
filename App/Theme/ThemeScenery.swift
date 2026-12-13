@@ -50,7 +50,7 @@ struct ThemeScenery: View {
                 .frame(height: Self.ridgeSpan)
             case .sectional:
                 Color(hex: 0xF2ECD9)
-                GridLines().stroke(Color(hex: 0x1F5FA8).opacity(0.18), lineWidth: 1)
+                ChartScene()
             case .cardinalDogwood:
                 LinearGradient(
                     colors: [Color(hex: 0xB3122E).opacity(0.16), Color(hex: 0xB3122E).opacity(0.05)],
@@ -58,7 +58,7 @@ struct ThemeScenery: View {
             }
         }
         .frame(height: max(0, horizon))
-        .mask(
+        .mask {
             LinearGradient(
                 stops: [
                     .init(color: .black, location: 0),
@@ -66,7 +66,7 @@ struct ThemeScenery: View {
                     .init(color: .clear, location: 1),
                 ],
                 startPoint: .top, endPoint: .bottom)
-        )
+        }
         .clipped()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -91,16 +91,49 @@ private struct Ridge: Shape {
     }
 }
 
+/// Sectional's chart: terrain, an even grid, and Class C airspace's 5 and 10 mile rings centered
+/// on the top right corner, so that a quarter of each shows.
+private struct ChartScene: View {
+    var body: some View {
+        ZStack {
+            // A phone held upright has its own drawing. Anything wider has a panorama. Both hang from
+            // the top, so the ridge line stays behind the title however tall the band is.
+            GeometryReader { g in
+                Image(g.size.width > 500 ? .sectionalTerrainWide : .sectionalTerrain)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: g.size.width, height: g.size.height, alignment: .top)
+            }
+            GridLines().stroke(Color(hex: 0x1F5FA8).opacity(0.12), lineWidth: 2.0 / 3)
+            AirspaceRings().stroke(Color(hex: 0xA3166F).opacity(0.45), lineWidth: 1.5)
+        }
+    }
+}
+
+/// Squares, cut off by the same amount at both sides.
 private struct GridLines: Shape {
     func path(in rect: CGRect) -> Path {
+        let cell: CGFloat = 32
         var p = Path()
-        for x in stride(from: 0.0, through: rect.width, by: 48) {
+        for x in stride(from: rect.width.truncatingRemainder(dividingBy: cell) / 2, through: rect.width, by: cell) {
             p.move(to: CGPoint(x: x, y: 0))
             p.addLine(to: CGPoint(x: x, y: rect.height))
         }
-        for y in stride(from: 0.0, through: rect.height, by: 48) {
+        for y in stride(from: cell, through: rect.height, by: cell) {
             p.move(to: CGPoint(x: 0, y: y))
             p.addLine(to: CGPoint(x: rect.width, y: y))
+        }
+        return p
+    }
+}
+
+private struct AirspaceRings: Shape {
+    func path(in rect: CGRect) -> Path {
+        let outer: CGFloat = 134
+        var p = Path()
+        for radius in [outer / 2, outer] {
+            p.addEllipse(
+                in: CGRect(x: rect.maxX - radius, y: rect.minY - radius, width: radius * 2, height: radius * 2))
         }
         return p
     }

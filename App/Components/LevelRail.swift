@@ -49,7 +49,7 @@ struct LevelRail: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 2))
             }.frame(height: 10)
-            if typeSize.isAccessibilitySize { levels } else { levels.fixedSize() }
+            levels.fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: !typeSize.isAccessibilitySize)
             // Below a line, after every level: what all three need besides airports.
             Rectangle().fill(palette.hairline).frame(height: 1)
             FlowLayout(spacing: 14, lineSpacing: 6) {

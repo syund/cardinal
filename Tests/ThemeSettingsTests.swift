@@ -5,42 +5,45 @@
 // https://github.com/syund/cardinal.
 
 import SwiftUI
-import XCTest
+import Testing
 
 @testable import Cardinal
 
-final class ThemeSettingsTests: XCTestCase {
-    func testDefaultsFollowTheSystemWithDogwoodByDayAndBlueRidgeDuskByNight() {
-        let s = ThemeSettings(defaults: freshDefaults())
-        XCTAssertEqual(s.mode, .dayNight)
-        XCTAssertEqual(s.resolved(for: .light), .cardinalDogwood)
-        XCTAssertEqual(s.resolved(for: .dark), .blueRidgeDusk)
+@MainActor
+struct ThemeSettingsTests {
+    private let scratch = Scratch()
+
+    @Test func defaultsFollowTheSystemWithDogwoodByDayAndBlueRidgeDuskByNight() {
+        let s = ThemeSettings(defaults: scratch.defaults())
+        #expect(s.mode == .dayNight)
+        #expect(s.resolved(for: .light) == .cardinalDogwood)
+        #expect(s.resolved(for: .dark) == .blueRidgeDusk)
     }
 
     /// A dark day theme would put light palette text under the system's light bars and labels.
-    func testDayNightThemesAlwaysMatchTheSystemAppearance() {
-        let d = freshDefaults()
+    @Test func dayNightThemesAlwaysMatchTheSystemAppearance() {
+        let d = scratch.defaults()
         d.set("dayNight", forKey: "appearanceMode")
         d.set("blueRidgeDusk", forKey: "dayTheme")
         d.set("sectional", forKey: "nightTheme")
         let s = ThemeSettings(defaults: d)
-        XCTAssertEqual(s.resolved(for: .light).colorScheme, .light)
-        XCTAssertEqual(s.resolved(for: .dark).colorScheme, .dark)
+        #expect(s.resolved(for: .light).colorScheme == .light)
+        #expect(s.resolved(for: .dark).colorScheme == .dark)
     }
 
-    func testMatchingStoredThemesAreKept() {
-        let d = freshDefaults()
+    @Test func matchingStoredThemesAreKept() {
+        let d = scratch.defaults()
         d.set("sectional", forKey: "dayTheme")
         d.set("blueRidgeDusk", forKey: "nightTheme")
         let s = ThemeSettings(defaults: d)
-        XCTAssertEqual(s.dayTheme, .sectional)
-        XCTAssertEqual(s.nightTheme, .blueRidgeDusk)
+        #expect(s.dayTheme == .sectional)
+        #expect(s.nightTheme == .blueRidgeDusk)
     }
 
-    func testSingleThemePinsItsOwnAppearance() {
-        let d = freshDefaults()
+    @Test func singleThemePinsItsOwnAppearance() {
+        let d = scratch.defaults()
         d.set("single", forKey: "appearanceMode")
         d.set("chesapeakeNight", forKey: "theme")
-        XCTAssertEqual(ThemeSettings(defaults: d).forcedScheme, .dark)
+        #expect(ThemeSettings(defaults: d).forcedScheme == .dark)
     }
 }

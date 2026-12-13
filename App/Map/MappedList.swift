@@ -37,8 +37,8 @@ struct MappedList<Rows: View, MapView: View, Callout: View>: View {
     let onScreen: OnScreenRows<String>
     /// Called when the map picks something the list is hiding, such as a search miss.
     var reveal: () -> Void = {}
-    @ViewBuilder let rows: () -> Rows
-    @ViewBuilder let map: () -> MapView
+    @ViewBuilder let rows: Rows
+    @ViewBuilder let map: MapView
     /// The picked row, shown under the map in the phone sheet.
     @ViewBuilder let callout: (String) -> Callout
 
@@ -56,7 +56,7 @@ struct MappedList<Rows: View, MapView: View, Callout: View>: View {
                 }
                 HStack(spacing: Metrics.gutter) {
                     ThemedList(backdrop: false) {
-                        rows()
+                        rows
                     }
                     .frame(width: arrangement == .sideBySide ? Metrics.column : nil)
                     if arrangement == .sideBySide {
@@ -105,7 +105,7 @@ struct MappedList<Rows: View, MapView: View, Callout: View>: View {
     }
 
     private var card: some View {
-        map().clipShape(.rect(cornerRadius: 16, style: .continuous))
+        map.clipShape(.rect(cornerRadius: 16))
     }
 
     /// Virginia's shape, but never more than 40% of the screen.
@@ -122,17 +122,17 @@ private struct StampMapSheet<MapView: View, Callout: View>: View {
     @Environment(\.dismiss) private var dismiss
     let title: LocalizedStringKey
     let picked: String?
-    let map: () -> MapView
+    let map: MapView
     let callout: (String) -> Callout
 
     var body: some View {
         NavigationStack {
-            map()
+            map
                 .safeAreaInset(edge: .bottom) {
                     if let picked {
                         callout(picked)
                             .padding(.horizontal, 16).padding(.vertical, 12)
-                            .background(palette.card, in: .rect(cornerRadius: 16, style: .continuous))
+                            .background(palette.card, in: .rect(cornerRadius: 16))
                             .padding(.horizontal, 16).padding(.bottom, 8)
                     }
                 }

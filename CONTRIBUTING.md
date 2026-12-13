@@ -31,11 +31,15 @@ decisions that are not obvious from the code.
 The package holds the logic: catalog, logbook and merge, levels, planner, import plan and
 the backup format. Add or update a test there for any change to that logic. The app tests
 (`Tests/`, `UITests/`) run in the simulator; the command is in the [README](README.md).
-Write new unit tests with Swift Testing; UI tests use XCTest.
+Unit tests use Swift Testing; UI tests use XCTest. Give each test its own state: a fixed
+date (`t0` and `at(_:)` in the package), and in the app a `Scratch` for settings storage and
+folders, never `UserDefaults.standard`. Check a thrown error by its case, not just that
+something was thrown. Prefer one test case per input (`@Test(arguments:)`) to a loop, so a
+failure names the input.
 
 ## Rules that protect pilots' logbooks
 
-A change that breaks one of these will not be merged.
+The maintainer does not merge a change that breaks one of these.
 
 - **Nothing leaves the device unless the user sends it.** No server, no accounts, no
   analytics, no network requests of our own. The only exception is iCloud sync, which is off
@@ -54,7 +58,8 @@ A change that breaks one of these will not be merged.
 - **Airport positions come from the FAA.** Run `Tools/check_catalog.py` instead of editing
   positions by hand. Display-only nudges for the map go in `MapOffsets`.
 - **The planner matches the recorded plans** in `Fixtures/plans.json`. If a catalog change
-  moves them, re-record them as described in the README.
+  makes the planner tests fail, say so in the pull request; the maintainer re-records the
+  plans.
 
 ## Code style
 

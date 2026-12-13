@@ -91,18 +91,18 @@ struct RootView: View {
 }
 
 struct ContentView: View {
-    @State private var tab = LaunchArguments.string("initialTab") ?? "passport"
+    @State private var tab = LaunchArguments.string("initialTab").flatMap(AppTab.init) ?? .passport
     // UI tests and App Store screenshots start past the notice.
     @AppStorage(UseNotice.acknowledgedKey) private var acknowledgedNotice = LaunchArguments.bool("uiTesting")
 
     var body: some View {
         if acknowledgedNotice {
             TabView(selection: $tab) {
-                PassportView().tag("passport").tabItem { Label("Passport", systemImage: "book.closed") }
-                MuseumsView().tag("museums").tabItem { Label("Museums", systemImage: "building.columns") }
-                TripsView().tag("trips").tabItem { Label("Trips", systemImage: "airplane") }
-                CrewView().tag("crew").tabItem { Label("Crew", systemImage: "person.2") }
-                SettingsView().tag("settings").tabItem { Label("Settings", systemImage: "gearshape") }
+                Tab("Passport", systemImage: "book.closed", value: .passport) { PassportView() }
+                Tab("Museums", systemImage: "building.columns", value: .museums) { MuseumsView() }
+                Tab("Trips", systemImage: "airplane", value: .trips) { TripsView() }
+                Tab("Crew", systemImage: "person.2", value: .crew) { CrewView() }
+                Tab("Settings", systemImage: "gearshape", value: .settings) { SettingsView() }
             }
         } else {
             NavigationStack {

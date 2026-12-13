@@ -4,7 +4,8 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/cardinal.
 
-import XCTest
+import Foundation
+import Testing
 
 @testable import CardinalCore
 
@@ -12,13 +13,13 @@ import XCTest
 /// backups by the schema, so a field added on one side only must fail here.
 /// The checker below covers the subset the schema uses: $ref, type, const, enum, pattern, minimum,
 /// minLength, properties, required, additionalProperties and items.
-final class SchemaTests: XCTestCase {
+struct SchemaTests {
     private static let schemaURL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .appendingPathComponent("Schema/cardinal-backup.schema.json")
 
     private func schema() throws -> [String: Any] {
-        try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: Self.schemaURL)) as? [String: Any])
+        try #require(JSONSerialization.jsonObject(with: Data(contentsOf: Self.schemaURL)) as? [String: Any])
     }
 
     /// An archive that uses every field: a stamp with a day, a tombstone, both counters, ground visits,
@@ -37,36 +38,36 @@ final class SchemaTests: XCTestCase {
         return b
     }
 
-    func testEncodedArchiveFollowsTheSchemaAndUsesEveryField() throws {
+    @Test func encodedArchiveFollowsTheSchemaAndUsesEveryField() throws {
         let data = try ArchiveCodec.encode(Archive(logbook: full(), exportedAt: at(100)))
         var check = Checker(root: try schema())
         try check.validate(JSONSerialization.jsonObject(with: data), against: ["$ref": "#"], at: "$")
-        XCTAssertEqual(check.errors, [])
-        XCTAssertEqual(check.unused, [], "the schema declares fields the app never writes")
+        #expect(check.errors == [])
+        #expect(check.unused == [], "the schema declares fields the app never writes")
     }
 
-    func testFixtureFollowsTheSchema() throws {
+    @Test func fixtureFollowsTheSchema() throws {
         var check = Checker(root: try schema())
         try check.validate(
             JSONSerialization.jsonObject(with: fixtureData("archive-v2")), against: ["$ref": "#"], at: "$")
-        XCTAssertEqual(check.errors, [])
+        #expect(check.errors == [])
     }
 
     /// A version 1 backup as the reference web tracker wrote it. The app still reads it.
-    func testVersionOneServerBackupReadsInTheApp() throws {
+    @Test func versionOneServerBackupReadsInTheApp() throws {
         let archive = try ArchiveCodec.decode(try fixtureData("server-backup"))
-        XCTAssertEqual(archive.logbook.pilots.map(\.name), ["Riley", "Jordan"])
-        XCTAssertTrue(archive.logbook.pilots[1].has(.museum, "udvar"))
+        #expect(archive.logbook.pilots.map(\.name) == ["Riley", "Jordan"])
+        #expect(archive.logbook.pilots[1].has(.museum, "udvar"))
     }
 
-    func testCheckerRejectsWhatTheSchemaForbids() throws {
-        var book = try XCTUnwrap(
+    @Test func checkerRejectsWhatTheSchemaForbids() throws {
+        var book = try #require(
             JSONSerialization.jsonObject(
                 with: ArchiveCodec.encode(Archive(logbook: full(), exportedAt: at(100)))) as? [String: Any])
         book["extra"] = 1
         var check = Checker(root: try schema())
         try check.validate(book, against: ["$ref": "#"], at: "$")
-        XCTAssertEqual(check.errors.count, 1)
+        #expect(check.errors.count == 1)
     }
 
     struct Checker {
@@ -83,7 +84,7 @@ final class SchemaTests: XCTestCase {
 
         mutating func validate(_ v: Any, against node: [String: Any], at path: String, name: String = "#") throws {
             if let ref = node["$ref"] as? String {
-                let target = ref == "#" ? root : try XCTUnwrap(resolve(ref))
+                let target = ref == "#" ? root : try #require(resolve(ref))
                 var merged = target
                 for (k, x) in node where k != "$ref" { merged[k] = x }
                 return try validate(v, against: merged, at: path, name: ref)

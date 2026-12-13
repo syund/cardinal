@@ -21,7 +21,7 @@ struct MuseumsView: View {
             Section {
                 ForEach(matches) { MuseumRow(museum: $0) }
                 if matches.isEmpty {
-                    Text("No museum matches “\(search)”").foregroundStyle(palette.inkSecondary).themedRow()
+                    ContentUnavailableView.search.listRowBackground(Color.clear)
                 }
             } header: {
                 let needed = Text(
@@ -67,19 +67,20 @@ struct MuseumsView: View {
         guard !q.isEmpty else { return model.catalog.museums }
         return model.catalog.museums.filter { m in
             [m.name, m.city, m.code, model.anchors[m.id]?.field.id ?? ""].contains {
-                $0.localizedCaseInsensitiveContains(q)
+                $0.localizedStandardContains(q)
             }
         }
     }
 
     /// A fifth museum stands in for the fly-in.
-    private var flyInNote: String? {
+    private var flyInNote: LocalizedStringResource? {
         guard model.selected.flyIn.value == 0 else { return nil }
         return model.status.museums >= 5 ? "Covered by your 5th museum" : "Or visit a 5th museum"
     }
 
     private func counter(
-        _ title: String, id: String, value: Int, set: @escaping (Int) -> Void, done: Bool, note: String?
+        _ title: LocalizedStringResource, id: String, value: Int, set: @escaping (Int) -> Void, done: Bool,
+        note: LocalizedStringResource?
     ) -> some View {
         HStack(spacing: 10) {
             Image(systemName: done ? "checkmark.circle.fill" : "circle")
@@ -123,7 +124,7 @@ private struct CountStepper: View {
     private func step(_ icon: String, enabled: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon).font(.body.weight(.semibold))
-                .frame(width: 46, height: 34).contentShape(Rectangle())
+                .frame(width: 46, height: 44).contentShape(.rect)
         }
         .buttonStyle(.borderless)
         .foregroundStyle(enabled ? palette.accent : palette.outline)

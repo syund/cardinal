@@ -5,21 +5,33 @@
 // https://github.com/syund/cardinal.
 
 import Foundation
-import XCTest
 
-extension XCTestCase {
-    /// Settings storage of the test's own, deleted when the test ends. Tests never use the
-    /// standard one, which belongs to the app the tests run in.
-    func freshDefaults() -> UserDefaults {
+/// Settings storage and folders of a test's own, deleted when it goes away. A suite holds one,
+/// so each test gets a fresh one. Tests never use the standard settings storage, which belongs
+/// to the app they run in.
+final class Scratch {
+    private var suiteNames: [String] = []
+    private var folders: [URL] = []
+
+    /// Settings storage no other test sees.
+    func defaults() -> UserDefaults {
         let name = "test-\(UUID().uuidString)"
-        addTeardownBlock { UserDefaults.standard.removePersistentDomain(forName: name) }
-        return UserDefaults(suiteName: name)!
+        suiteNames.append(name)
+        guard let defaults = UserDefaults(suiteName: name) else {
+            preconditionFailure("UserDefaults refused the suite name \(name)")
+        }
+        return defaults
     }
 
-    /// A folder of the test's own, deleted when the test ends. It is not created.
-    func temporaryFolder() -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        addTeardownBlock { try? FileManager.default.removeItem(at: url) }
+    /// A folder no other test sees. It is not created.
+    func folder() -> URL {
+        let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        folders.append(url)
         return url
+    }
+
+    deinit {
+        for name in suiteNames { UserDefaults.standard.removePersistentDomain(forName: name) }
+        for url in folders { try? FileManager.default.removeItem(at: url) }
     }
 }

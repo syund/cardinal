@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/syund/cardinal/blob/main/Packages/CardinalCore/Schema/cardinal-backup.schema.json",
   "title": "Cardinal backup, format version 2",
-  "description": "The one file format for Cardinal's storage and its exported backups. CardinalCore's Archive type owns it. Change Archive, Logbook and this file together; SchemaTests fails when they drift. Beyond this schema, a valid backup also needs: every airport key in the catalog's airports, every museum key in the catalog's museums, settings.home an airport in the catalog, unique pilot ids, and at most 16 pilots. A removed pilot is not in the file. Version 1 files marked one with removed true; readers drop those pilots.",
+  "description": "The one file format for Cardinal's storage and its exported backups. CardinalCore's Archive type owns it. Change Archive, Logbook and this file together; SchemaTests fails when they drift. Beyond this schema, a valid backup also needs: every airport key in the catalog's airports, every museum key in the catalog's museums, settings.home an airport in the catalog, and unique pilot ids. A removed pilot is not in the file. Version 1 files marked one with removed true; readers drop those pilots.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "version", "exportedAt", "logbook"],

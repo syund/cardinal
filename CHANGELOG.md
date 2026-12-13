@@ -5,6 +5,20 @@ All notable changes to Cardinal are listed here, newest first. The format follow
 [Semantic Versioning](https://semver.org/). Each section becomes the notes of the release page
 for that version, so write it for the people who install the app.
 
+## [1.0.1] - 2026-12-13
+
+### Changed
+
+- Add as many pilots as you fly with.
+- The Sectional theme's header now looks like a real chart, with terrain, a finer grid and
+  airspace rings.
+
+### Fixed
+
+- Backups sent through Signal or other messengers keep their `.cardinal` name, and Cardinal shows
+  up when you share them.
+- You can import a backup that a messenger renamed to `.json`.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

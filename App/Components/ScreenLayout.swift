@@ -141,6 +141,7 @@ struct EdgeMargin: ViewModifier {
 
 /// The rows a list has on screen, so the same row can lead after the layout changes (the iPhone
 /// Duo folding or unfolding). A plain class, because scrolling shouldn't redraw the screen.
+@MainActor
 final class OnScreenRows<ID: Hashable> {
     private var ids = Set<ID>()
     func appeared(_ id: ID) { ids.insert(id) }

@@ -13,29 +13,61 @@
 import XCTest
 
 extension XCUIApplication {
-    /// Launches Cardinal in UI-test mode, with a fresh logbook.
+    /// Launches Cardinal in UI-test mode, with a fresh logbook. The device is held upright unless
+    /// the tests run with UI_ORIENTATION=landscape (TEST_RUNNER_UI_ORIENTATION=landscape for
+    /// xcodebuild), which turns an iPad on its side; the iPhone app is upright only.
     static func cardinal(_ arguments: [String] = []) -> XCUIApplication {
+        let landscape = ProcessInfo.processInfo.environment["UI_ORIENTATION"] == "landscape"
+        XCUIDevice.shared.orientation = landscape ? .landscapeLeft : .portrait
         let app = XCUIApplication()
         app.launchArguments = ["-uiTesting", "YES"] + arguments
         app.launch()
         return app
     }
 
+    /// Opens a tab and waits for its screen, which is titled with the tab's name. On iPad the tabs
+    /// float at the top of the screen, and accessibility shows them as plain buttons rather than a
+    /// tab bar; iPadOS 18 doesn't mark the open one as selected.
     func openTab(_ tab: String) {
-        let button = tabBars.buttons[tab]
+        let button = UIDevice.current.userInterfaceIdiom == .pad ? buttons[tab].firstMatch : tabBars.buttons[tab]
         button.tap()
-        XCTAssertTrue(button.wait(for: \.isSelected, toEqual: true, timeout: 10), "the \(tab) tab opens")
+        XCTAssertTrue(navigationBars[tab].waitForExistence(timeout: 10), "the \(tab) tab opens")
     }
 
-    /// Swipes up until `element` can be tapped. Lists load rows as they scroll into view. `exists`
-    /// answers at once; asking whether a missing element is hittable retries for about two seconds.
+    /// Scrolls the screen's list up until all of `element` is on screen. Lists load rows as they
+    /// scroll into view, and how many fit depends on the screen: an iPad mini in portrait shows
+    /// three under its map. Each step drags the list, not the middle of the screen, which can be
+    /// that map, by half its height and holds before lifting, so the list stops there; a swipe
+    /// flings it on and can carry the element past.
     func scroll(to element: XCUIElement) {
-        var swipes = 0
-        while !(element.exists && element.isHittable), swipes < 10 {
-            swipeUp()
-            swipes += 1
+        let list = collectionViews.firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 5), "the screen shows a list")
+        _ = element.waitForExistence(timeout: 2)
+        let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+        let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        var steps = 0
+        while !isOnScreen(element), steps < 30 {
+            start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.2)
+            steps += 1
         }
-        XCTAssertTrue(element.isHittable, "\(element) is on screen")
+        XCTAssertTrue(isOnScreen(element), "\(element) is on screen")
+    }
+
+    /// Whether all of `element` is on screen. An element with a sliver on screen counts as
+    /// hittable, but a tap there can land on the screen's edge and do nothing. `exists` answers at
+    /// once; asking whether a missing element is hittable retries for about two seconds.
+    func isOnScreen(_ element: XCUIElement) -> Bool {
+        element.exists && element.isHittable && windows.firstMatch.frame.contains(element.frame)
+    }
+
+    /// Waits up to `timeout` seconds for all of `element` to be on screen.
+    func waitUntilOnScreen(_ element: XCUIElement, timeout: TimeInterval = 3) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !isOnScreen(element) {
+            if Date() > deadline { return false }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        return true
     }
 
     /// Waits until `element` stops moving, as a map's dots do while the map settles on its region.

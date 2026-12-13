@@ -295,16 +295,6 @@
         }
       }
     },
-    "%lld of %lld pilots" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld pilots"
-          }
-        }
-      }
-    },
     "%lld sm by ground" : {
 
     },
@@ -474,6 +464,9 @@
     "Counts for no one" : {
 
     },
+    "Covered by your 5th museum" : {
+
+    },
     "Crew" : {
 
     },
@@ -578,6 +571,9 @@
 
     },
     "Fly-in" : {
+
+    },
+    "Fly-in or event" : {
 
     },
     "Flying" : {
@@ -725,12 +721,6 @@
     "Night theme" : {
 
     },
-    "No airport matches “%@”" : {
-
-    },
-    "No museum matches “%@”" : {
-
-    },
     "No pilots" : {
 
     },
@@ -746,7 +736,7 @@
     "OK" : {
 
     },
-    "On this %@ after import" : {
+    "On this device after import" : {
 
     },
     "One theme" : {
@@ -756,6 +746,9 @@
 
     },
     "Opens the date and Remove stamp" : {
+
+    },
+    "Or visit a 5th museum" : {
 
     },
     "Overnight tour" : {
@@ -876,9 +869,6 @@
 
     },
     "That isn't a Cardinal backup." : {
-
-    },
-    "That's %lld pilots. Cardinal holds %lld." : {
 
     },
     "The backup looks damaged (%@). Nothing was changed." : {

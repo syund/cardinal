@@ -148,6 +148,7 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
 
 /// The look. It is not part of the logbook, so it never travels in a backup.
 @Observable
+@MainActor
 final class ThemeSettings {
     private let defaults: UserDefaults
 
@@ -183,10 +184,6 @@ final class ThemeSettings {
     }
 }
 
-private struct PaletteKey: EnvironmentKey { static let defaultValue = AppTheme.cardinalDogwood.palette }
 extension EnvironmentValues {
-    var palette: Palette {
-        get { self[PaletteKey.self] }
-        set { self[PaletteKey.self] = newValue }
-    }
+    @Entry var palette = AppTheme.cardinalDogwood.palette
 }

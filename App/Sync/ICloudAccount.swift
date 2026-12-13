@@ -42,8 +42,10 @@ final class ICloudAccount {
 
     /// Checks now, and again whenever the account changes, until the task is cancelled.
     func watch() async {
+        // Listen first, so a change during the first check is not missed.
+        let changes = NotificationCenter.default.notifications(named: .CKAccountChanged)
         await refresh()
-        for await _ in NotificationCenter.default.notifications(named: .CKAccountChanged) { await refresh() }
+        for await _ in changes { await refresh() }
     }
 
     func refresh() async {

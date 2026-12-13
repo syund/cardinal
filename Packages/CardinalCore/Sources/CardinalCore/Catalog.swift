@@ -49,6 +49,8 @@ public struct Catalog: Codable, Sendable {
     public let regions: [Region]
     public let airports: [Airport]
     public let museums: [Museum]
+    /// Every airport, ordered by identifier.
+    public let airportsAToZ: [Airport]
 
     /// Fields near the DC Flight Restricted Zone that the pilot may count as a ground visit or fly
     /// into. `Airport.groundVisit` is only the starting choice.
@@ -78,6 +80,7 @@ public struct Catalog: Codable, Sendable {
         self.regions = regions
         self.airports = airports
         self.museums = museums
+        airportsAToZ = airports.sorted { $0.id < $1.id }
         airportsByID = Dictionary(uniqueKeysWithValues: airports.map { ($0.id, $0) })
         museumsByID = Dictionary(uniqueKeysWithValues: museums.map { ($0.id, $0) })
     }

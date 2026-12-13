@@ -18,7 +18,7 @@ final class PassportUITests: XCTestCase {
     func testStampAndTheMapFindsAnAirport() {
         let app = XCUIApplication.cardinal()
         let row = app.buttons["airport-KHEF"]
-        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        app.scroll(to: row)
         XCTAssertEqual(row.value as? String, "not stamped")
         row.tap()
         XCTAssertEqual(row.value as? String, "stamped")
@@ -34,13 +34,13 @@ final class PassportUITests: XCTestCase {
         let narrow = mapButton.waitForExistence(timeout: 3)
         if narrow { mapButton.tap() }
         let tangier = app.buttons["airport-KTGI"]
-        if !narrow { XCTAssertFalse(tangier.exists && tangier.isHittable, "Tangier Island starts off screen") }
+        if !narrow { XCTAssertFalse(app.isOnScreen(tangier), "Tangier Island starts off screen") }
         let pin = app.descendants(matching: .any)["pin-KTGI"]
         XCTAssertTrue(pin.waitForExistence(timeout: 5), "the map shows Tangier Island's dot")
         app.waitUntilStill(pin)
         pin.tap()
         XCTAssertTrue(tangier.waitForExistence(timeout: 3), "the dot finds Tangier Island")
-        XCTAssertTrue(tangier.wait(for: \.isHittable, toEqual: true, timeout: 3), "Tangier Island's row is on screen")
+        XCTAssertTrue(app.waitUntilOnScreen(tangier), "all of Tangier Island's row is on screen")
         tangier.tap()
         XCTAssertEqual(tangier.value as? String, "stamped", "the found row stamps like any other")
         if narrow { app.navigationBars.buttons["Done"].tap() }

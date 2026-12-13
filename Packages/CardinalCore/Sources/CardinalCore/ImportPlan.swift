@@ -61,7 +61,6 @@ public struct ImportPlan: Equatable, Sendable {
         case noPilots
         case blankName
         case duplicateName(String)
-        case tooManyPilots(Int)
         case noMe
     }
 
@@ -193,7 +192,6 @@ public struct ImportPlan: Equatable, Sendable {
         for c in included where hasClash(.backup(c.id)) && reported.insert(c.name.nameKey).inserted {
             out.append(.duplicateName(c.name.trimmed))
         }
-        if kept.count > Logbook.maxPilots { out.append(.tooManyPilots(kept.count)) }
         if !kept.isEmpty && resolvedMe == nil { out.append(.noMe) }
         return out
     }

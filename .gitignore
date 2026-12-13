@@ -14,7 +14,6 @@ build/
 xcuserdata/
 .DS_Store
 __pycache__/
-/docs/appstore/
 
 # Coding agents: personal instructions, settings, sessions and worktrees. The shared notes
 # for every agent are in .agents/, which stays in the repository.

@@ -9,11 +9,15 @@
 #
 #   xcodegen   Install the pinned XcodeGen release into $RUNNER_TEMP, checked against its SHA-256,
 #              and add it to the job's PATH.
-#   simulator [IOS]
-#              Print an xcodebuild destination for an iPhone simulator: the newest iOS, or the
-#              newest runtime whose version starts with IOS, such as 18.6.
+#   simulator [IOS [KIND]]
+#              Print an xcodebuild destination for a simulator of KIND, iPhone (the default) or
+#              iPad: the newest iOS, or the newest runtime whose version starts with IOS, such as
+#              18.6. IOS may be empty: `simulator "" iPad`.
 #   boot ID    Boot simulator ID with its first-boot background jobs disabled, and return.
 #   quiet ID   Wait for simulator ID to finish booting, then stop its first-boot background jobs.
+#   log ID SINCE FILE
+#              Write simulator ID's system log since SINCE ("YYYY-MM-DD HH:MM:SS", local time) to
+#              FILE, gzip-compressed.
 set -eu
 
 xcodegen_version=2.48.0
@@ -68,11 +72,11 @@ runtimes = json.load(sys.stdin)["devices"]
 # "iOS-27-2-iPhone19-4", serves one special device (the iPhone Duo); the UI tests need a plain one.
 standard = re.compile(r"\.iOS-(\d+(?:-\d+)*)$")
 version = lambda r: [int(n) for n in standard.search(r).group(1).split("-")]
-want = sys.argv[1].split(".") if len(sys.argv) > 1 and sys.argv[1] else []
+want = sys.argv[1].split(".") if sys.argv[1] else []
 ios = sorted((r for r in runtimes if standard.search(r) and [str(n) for n in version(r)][:len(want)] == want), key=version)
-phones = [d for r in reversed(ios) for d in runtimes[r] if d["name"].startswith("iPhone")]
-print(phones[0]["udid"] if phones else "")' "${1:-}")"
-  [ -n "$id" ] || die "no iPhone simulator for iOS ${1:-(any)} is available"
+devices = [d for r in reversed(ios) for d in runtimes[r] if d["name"].startswith(sys.argv[2])]
+print(devices[0]["udid"] if devices else "")' "${1:-}" "${2:-iPhone}")"
+  [ -n "$id" ] || die "no ${2:-iPhone} simulator for iOS ${1:-(any)} is available"
   echo "platform=iOS Simulator,id=$id"
 }
 
@@ -88,7 +92,17 @@ cmd_quiet() {
   start=$(date +%s)
   within 900 xcrun simctl bootstatus "$id" -b > /dev/null || echo "the simulator still isn't booted after 15 minutes"
   echo "booted after $(($(date +%s) - start)) s"
-  loaded=" $(within 60 xcrun simctl spawn "$id" launchctl list 2>/dev/null | awk 'NR > 1 { print $3 }' | tr '\n' ' ') "
+  # Just after a first boot the device can be too busy to list its jobs in time, so it asks again.
+  loaded=""
+  for attempt in 1 2 3; do
+    loaded="$(within 60 xcrun simctl spawn "$id" launchctl list 2>/dev/null | awk 'NR > 1 { print $3 }' | tr '\n' ' ')"
+    [ -n "$loaded" ] && break
+  done
+  if [ -z "$loaded" ]; then
+    echo "could not list the simulator's jobs in 3 tries after $(($(date +%s) - start)) s; removed none"
+    return
+  fi
+  loaded=" $loaded "
   removed="" left=""
   for job in $first_boot_jobs; do
     case "$loaded" in *" $job "*) ;; *) continue ;; esac
@@ -101,11 +115,25 @@ cmd_quiet() {
   echo "removed$removed after $(($(date +%s) - start)) s${left:+; could not remove$left}"
 }
 
-[ $# -ge 1 ] && [ $# -le 2 ] || die "usage: Tools/ci.sh xcodegen | simulator [IOS] | boot ID | quiet ID"
+# Writes the simulated device's system log from $since to now to $out, compressed. A screen
+# recording shows that a tap did nothing; the log shows why: backboardd logs each touch, the app's
+# UIKit where it sent the event, and SpringBoard whether a system gesture took it. It also has app
+# launches, crashes and memory kills. Debug messages aren't kept, so this is all there is.
+cmd_log() {
+  within 300 xcrun simctl spawn "$id" log show --style compact --info --start "$since" | gzip -6 > "$out"
+  echo "wrote $out ($(du -h "$out" | cut -f1)), the simulator's log since $since"
+}
+
+[ $# -ge 1 ] && [ $# -le 4 ] || die "usage: Tools/ci.sh xcodegen | simulator [IOS [KIND]] | boot ID | quiet ID | log ID SINCE FILE"
 case "$1" in
   xcodegen) cmd_xcodegen ;;
-  simulator) cmd_simulator "${2:-}" ;;
+  simulator) cmd_simulator "${2:-}" "${3:-}" ;;
   boot) id="${2:?usage: Tools/ci.sh boot ID}"; cmd_boot ;;
   quiet) id="${2:?usage: Tools/ci.sh quiet ID}"; cmd_quiet ;;
+  log)
+    id="${2:?usage: Tools/ci.sh log ID SINCE FILE}" since="${3:?usage: Tools/ci.sh log ID SINCE FILE}"
+    out="${4:?usage: Tools/ci.sh log ID SINCE FILE}"
+    cmd_log
+    ;;
   *) die "unknown command $1" ;;
 esac

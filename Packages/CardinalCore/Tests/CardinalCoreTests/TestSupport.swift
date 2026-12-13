@@ -5,7 +5,7 @@
 // https://github.com/syund/cardinal.
 
 import Foundation
-import XCTest
+import Testing
 
 @testable import CardinalCore
 
@@ -13,6 +13,6 @@ let t0 = Date(timeIntervalSince1970: 1_700_000_000)
 func at(_ seconds: Double) -> Date { t0.addingTimeInterval(seconds) }
 
 func fixtureData(_ name: String) throws -> Data {
-    let url = try XCTUnwrap(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"))
+    let url = try #require(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"))
     return try Data(contentsOf: url)
 }

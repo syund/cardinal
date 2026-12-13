@@ -1,4 +1,4 @@
 # Agent notes
 
-Short notes for anyone (human or agent) working in this repo. See `project-context.md` for the
-decisions and `workflows.md` for commands.
+These are short notes for people and agents working in this repository. `project-context.md`
+has the decisions and `workflows.md` the commands.

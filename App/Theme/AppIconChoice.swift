@@ -47,6 +47,7 @@ enum AppIconChoice: Hashable {
         UIApplication.shared.setAlternateIconName(name) { _ in }
     }
 
+    @MainActor
     private static func iconName(_ choice: AppIconChoice, _ themes: ThemeSettings) -> String? {
         switch choice {
         case .fixed(let t): return iconName(t)
@@ -101,7 +102,7 @@ struct IconPreview: View {
     var body: some View {
         Image("IconPreview-\(theme.rawValue)").resizable()
             .frame(width: 44, height: 44)
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .clipShape(.rect(cornerRadius: 10))
             .accessibilityHidden(true)
     }
 }

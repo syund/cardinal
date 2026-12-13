@@ -11,7 +11,8 @@ import UniformTypeIdentifiers
 extension UTType {
     /// A backup: JSON in a file ending .cardinal. Declared in project.yml.
     static let cardinalBackup = UTType(exportedAs: "io.yund.cardinal.backup", conformingTo: .json)
-    /// What Import accepts. Backups made before the type existed end in .json.
+    /// What Import accepts. Backups made before the type existed, and some sent through a
+    /// messenger, end in .json.
     static let importable: [UTType] = [.cardinalBackup, .json]
 }
 

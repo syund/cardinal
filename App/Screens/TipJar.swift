@@ -64,24 +64,45 @@ final class TipStore {
         }
     }
 
-    /// `purchase` calls the view's `\.purchase` action, so the payment sheet shows over its window.
-    func tip(_ product: Product?, using purchase: (Product) async throws -> Product.PurchaseResult) async {
-        guard let product else { return }
+    /// `pay` takes the payment and says how it went. In the app it is `Payment.purchase`, which
+    /// calls the view's `\.purchase` action, so the payment sheet shows over its window.
+    func tip<Item: Sendable>(_ item: Item?, using pay: (Item) async throws -> Payment) async {
+        // A second tap can reach here before the disabled buttons are drawn.
+        guard let item, !purchasing else { return }
         purchasing = true
         outcome = nil
         defer { purchasing = false }
         do {
-            switch try await purchase(product) {
-            case .success(let result):
-                // Verified or not, the payment went through; see finishInterrupted.
-                await result.unsafePayloadValue.finish()
-                outcome = .thanked
+            switch try await pay(item) {
+            case .paid: outcome = .thanked
             case .pending: outcome = .waitingForApproval
-            case .userCancelled: break
-            @unknown default: break
+            case .cancelled: break
             }
         } catch {
             outcome = .failed
+        }
+    }
+
+    /// How a payment went, as far as a tip cares.
+    enum Payment: Equatable {
+        case paid
+        /// Ask to Buy: it goes through if a parent approves it.
+        case pending
+        case cancelled
+
+        /// Buys `product` with `purchase` and finishes the transaction. Verified or not, the
+        /// payment went through; see finishInterrupted.
+        @MainActor static func purchase(
+            _ product: Product, with purchase: (Product) async throws -> Product.PurchaseResult
+        ) async throws -> Payment {
+            switch try await purchase(product) {
+            case .success(let result):
+                await result.unsafePayloadValue.finish()
+                return .paid
+            case .pending: return .pending
+            case .userCancelled: return .cancelled
+            @unknown default: return .cancelled
+            }
         }
     }
 }
@@ -109,7 +130,11 @@ struct TipJarSection: View {
                     HStack(spacing: 8) {
                         ForEach(store.offers) { offer in
                             Button {
-                                Task { await store.tip(offer.product) { try await purchase($0) } }
+                                Task {
+                                    await store.tip(offer.product) {
+                                        try await TipStore.Payment.purchase($0) { try await purchase($0) }
+                                    }
+                                }
                             } label: {
                                 Text(offer.price).frame(maxWidth: .infinity, minHeight: 32)
                             }
