@@ -7,7 +7,7 @@
 import SwiftUI
 import UIKit
 
-/// The app's own alerts (a failed save, an iCloud change, a backup that won't open) can come at
+/// The app's own alerts (a failed save, an iCloud change, a backup that won't open or save) can come at
 /// any time. Presented from the app's views, one would close whatever sheet is open. They show in
 /// a window above the app instead, which lets every touch outside an alert through, so a sheet
 /// stays open under them.
@@ -92,8 +92,17 @@ struct AlertHost: View {
             }
             .background {
                 Color.clear.alert(
-                    "Couldn't import", isPresented: Binding(whileSet: $model.importFailure),
+                    "Couldn't Import", isPresented: Binding(whileSet: $model.importFailure),
                     presenting: model.importFailure
+                ) { _ in
+                } message: {
+                    Text($0)
+                }
+            }
+            .background {
+                Color.clear.alert(
+                    "Couldn't Save the File", isPresented: Binding(whileSet: $model.exportFailure),
+                    presenting: model.exportFailure
                 ) { _ in
                 } message: {
                     Text($0)

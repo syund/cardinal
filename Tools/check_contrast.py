@@ -29,7 +29,7 @@ for name,body,hi in blocks:
     print(name+(' (increased contrast)' if hi else ''))
     # text tokens need 4.5 (body), control/outline tokens need 3.0 (WCAG 1.4.11); more with Increase Contrast
     text,mark=(7.0,4.5) if hi else (4.5,3.0)
-    checks=[(k,s,text) for k in('ink','inkSecondary','accent','secondary') for s in('background','card') if k in t]
+    checks=[(k,s,text) for k in('ink','inkSecondary','accent','secondary','warning','error') for s in('background','card') if k in t]
     checks+=[('onAccent','accent',text)]+[(k,'card',mark) for k in('outline','bronze','silver','gold') if k in t]
     if hi: checks+=[('hairline','card',3.0)]
     for k,s,need in checks:

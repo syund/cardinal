@@ -17,7 +17,7 @@ struct PlanEmptyState: View {
             Label("Nothing left to fly", systemImage: "checkmark.seal")
                 .font(.headline)
             if model.planOptions.target == .next {
-                Button("Plan every field left", action: planEveryField)
+                Button("Plan Every Field Left", action: planEveryField)
                     .buttonStyle(.bordered)
             }
             GroundNote(report: report)

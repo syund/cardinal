@@ -6,15 +6,10 @@
 
 import Foundation
 
-/// How the plan writes times and fuel.
+/// How the plan writes times.
 enum PlanFormat {
     /// "1:05" for 65 minutes.
     static func hoursMinutes(_ minutes: Double) -> String {
         Duration.seconds(Int(minutes.rounded()) * 60).formatted(.time(pattern: .hourMinute))
-    }
-
-    /// "12.4", in the reader's own decimal separator.
-    static func gallons(_ gallons: Double) -> String {
-        gallons.formatted(.number.precision(.fractionLength(1)))
     }
 }

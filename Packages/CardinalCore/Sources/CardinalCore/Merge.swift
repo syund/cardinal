@@ -81,6 +81,54 @@ extension Pilot {
         return out
     }
 
+    /// The newest time anything about this pilot was written: the name, a stamp or a count.
+    public var latestChange: Date {
+        let stamps = Array(airports.values.map(\.updatedAt)) + Array(museums.values.map(\.updatedAt))
+        return ([updatedAt, seminar.updatedAt, flyIn.updatedAt] + stamps).max() ?? updatedAt
+    }
+
+    /// This pilot with the name, every live stamp and every count written again at `now`, so the
+    /// copy wins a merge with every older one. A removal keeps its own date: written again, it
+    /// could beat a stamp another device made after it. It brings back a pilot who was removed or
+    /// started over without a merge undoing it.
+    public func rewritten(at now: Date) -> Pilot {
+        var out = self
+        out.updatedAt = now
+        for kind in StampKind.allCases {
+            for (id, stamp) in self[keyPath: kind.stamps] where !stamp.removed {
+                out.setStamp(kind, id, stamped: true, day: stamp.day, at: now)
+            }
+        }
+        out.setSeminar(seminar.value, at: now)
+        out.setFlyIn(flyIn.value, at: now)
+        return out
+    }
+
+    /// This pilot with the change from `old` to `new` taken back, for an undo. Only what the change
+    /// touched is written, at `now`, and a stamp it added becomes a dated removal, so a merge with a
+    /// device that saw the change takes the undo. What has been changed again since, such as by
+    /// another device, is kept.
+    public func undoing(from old: Pilot, to new: Pilot, at now: Date) -> Pilot {
+        var out = self
+        if old.name != new.name, name == new.name { out.rename(old.name, at: now) }
+        for kind in StampKind.allCases {
+            func same(_ a: Pilot, _ b: Pilot, _ id: String) -> Bool {
+                a.has(kind, id) == b.has(kind, id) && a.day(kind, id) == b.day(kind, id)
+            }
+            let ids = Set(old[keyPath: kind.stamps].keys).union(new[keyPath: kind.stamps].keys)
+            for id in ids where !same(old, new, id) && same(self, new, id) {
+                out.setStamp(kind, id, stamped: old.has(kind, id), day: old.day(kind, id), at: now)
+            }
+        }
+        if old.seminar.value != new.seminar.value, seminar.value == new.seminar.value {
+            out.setSeminar(old.seminar.value, at: now)
+        }
+        if old.flyIn.value != new.flyIn.value, flyIn.value == new.flyIn.value {
+            out.setFlyIn(old.flyIn.value, at: now)
+        }
+        return out
+    }
+
     private static func larger(_ mine: Counter, _ theirs: Counter, at now: Date) -> Counter {
         theirs.value > mine.value ? Counter(value: theirs.value, updatedAt: max(theirs.updatedAt, now)) : mine
     }

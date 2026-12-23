@@ -46,10 +46,20 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
             .navigationTitle(title)
             .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: searchPrompt)
             .toolbar {
+                UndoMenu()
                 // On a wide screen the map is always showing.
-                if list.arrangement == .single { Button("Map", systemImage: "map", action: openMap) }
+                if list.arrangement == .single {
+                    ToolbarItem(placement: .topBarTrailing) { Button("Map", systemImage: "map", action: openMap) }
+                }
             }
             .sheet(item: $list.opened) { StampSheet(place: $0) }
+            // App Store screenshots open the map with `-showMap ID` (Debug), the place with that
+            // ID picked, as a pilot would leave it.
+            .task {
+                guard let id = LaunchArguments.string("showMap") else { return }
+                list.picked = id
+                showMap = true
+            }
         }
     }
 

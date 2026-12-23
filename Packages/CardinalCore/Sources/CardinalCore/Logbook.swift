@@ -118,7 +118,16 @@ public struct Pilot: Codable, Equatable, Identifiable, Sendable {
 
     public var airportCount: Int { airports.values.filter { !$0.removed }.count }
     public var museumCount: Int { museums.values.filter { !$0.removed }.count }
-    var isEmpty: Bool { airportCount == 0 && museumCount == 0 && seminar.value == 0 && flyIn.value == 0 }
+    public var isEmpty: Bool { airportCount == 0 && museumCount == 0 && seminar.value == 0 && flyIn.value == 0 }
+
+    /// Whether both have the same name, stamps, dates and counts, whenever they were written.
+    public func hasSameEntries(as other: Pilot) -> Bool {
+        func stamps(_ p: Pilot, _ kind: StampKind) -> [String: CalendarDay?] {
+            p[keyPath: kind.stamps].filter { !$0.value.removed }.mapValues(\.day)
+        }
+        return name == other.name && seminar.value == other.seminar.value && flyIn.value == other.flyIn.value
+            && StampKind.allCases.allSatisfy { stamps(self, $0) == stamps(other, $0) }
+    }
 
     /// Exactly as a fresh install made it: never renamed, stamped or counted. A reset or a removed
     /// stamp leaves timestamps behind, so a pilot someone has touched is never untouched again.
@@ -177,13 +186,20 @@ public struct PlanOptions: Codable, Equatable, Sendable {
     public var groundMinutes: Double = 25
     public var budgetHours: Double = 5
     public var gph: Double = 9.5
+    /// Plan around restricted areas, and around MOAs. Each stays where the pilot last left it.
+    public var avoidRestricted = true
+    public var avoidMOAs = true
+    /// Cruising altitudes, feet MSL, for legs flown east and west. The planner reads `cruise`. With
+    /// both blank (nil) every area counts as hit, at any altitude.
+    public var eastAltitudeFeet: Double?
+    public var westAltitudeFeet: Double?
     /// Pilots left out of the trip, sorted. Everyone else is planned for, so a pilot
     /// added or imported later joins the plan.
     public var sittingOut: [String] = []
 
     public init() {}
 
-    /// `sittingOut` is optional in the file.
+    /// `sittingOut`, the airspace switches and the altitudes are optional in the file.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         mode = try c.decode(PlanMode.self, forKey: .mode)
@@ -194,7 +210,28 @@ public struct PlanOptions: Codable, Equatable, Sendable {
         groundMinutes = try c.decode(Double.self, forKey: .groundMinutes)
         budgetHours = try c.decode(Double.self, forKey: .budgetHours)
         gph = try c.decode(Double.self, forKey: .gph)
+        avoidRestricted = try c.decodeIfPresent(Bool.self, forKey: .avoidRestricted) ?? true
+        avoidMOAs = try c.decodeIfPresent(Bool.self, forKey: .avoidMOAs) ?? true
+        eastAltitudeFeet = try c.decodeIfPresent(Double.self, forKey: .eastAltitudeFeet)
+        westAltitudeFeet = try c.decodeIfPresent(Double.self, forKey: .westAltitudeFeet)
         sittingOut = try c.decodeIfPresent([String].self, forKey: .sittingOut) ?? []
+    }
+
+    /// These options with every number one a plan can be made with. A zero or a number that isn't
+    /// one falls back to the starting value, except for fuel and altitude, where zero means none.
+    public var usable: PlanOptions {
+        func number(_ x: Double, _ range: ClosedRange<Double>, orElse start: Double) -> Double {
+            x.isNaN || x == 0 ? start : min(max(x, range.lowerBound), range.upperBound)
+        }
+        let start = PlanOptions()
+        var o = self
+        o.tas = number(tas, 40...1_000, orElse: start.tas)
+        o.gph = number(gph, 0...10_000, orElse: 0)
+        o.groundMinutes = number(max(0, groundMinutes), 0...1_440, orElse: start.groundMinutes)
+        o.budgetHours = number(budgetHours, 1...24, orElse: start.budgetHours)
+        o.eastAltitudeFeet = eastAltitudeFeet.map { number($0, 0...60_000, orElse: 0) }
+        o.westAltitudeFeet = westAltitudeFeet.map { number($0, 0...60_000, orElse: 0) }
+        return o
     }
 }
 

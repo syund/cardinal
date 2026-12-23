@@ -40,3 +40,15 @@ extension Museum: StampPlace {
         return StampLink(fieldID: a.field.id, field: a.field.pinCoordinate)
     }
 }
+
+extension Catalog {
+    /// The name of a box in the paper passport.
+    func title(_ place: PassportPlace) -> String {
+        switch place {
+        case .airport(let id): airport(id)?.name ?? id
+        case .museum(let id): museum(id)?.name ?? id
+        case .seminar: String(localized: "Safety Seminar")
+        case .flyIn: String(localized: "Virginia Fly-In")
+        }
+    }
+}

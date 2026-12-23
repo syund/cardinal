@@ -4,6 +4,36 @@
     "" : {
 
     },
+    "%@ — %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@ airborne · %@ elapsed · ~%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@ airborne · %3$@ elapsed · ~%4$@"
+          }
+        }
+      }
+    },
+    "%@ → %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@"
+          }
+        }
+      }
+    },
     "%@ +%lld → %lld/%lld" : {
 
     },
@@ -39,50 +69,58 @@
         }
       }
     },
-    "%@ airborne · ~%lld gal" : {
+    "%@ airborne · ~%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ airborne · ~%2$lld gal"
+            "value" : "%1$@ airborne · ~%2$@"
           }
         }
       }
     },
-    "%@ kt · %@ gph · %@ min per stop · %@ h a day" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ kt · %2$@ gph · %3$@ min per stop · %4$@ h a day"
-          }
-        }
-      }
-    },
-    "%@ — %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ — %2$@"
-          }
-        }
-      }
-    },
-    "%@ → %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ → %2$@"
-          }
-        }
-      }
-    },
-    "%@, you" : {
+    "%@ already has all of these." : {
 
     },
-    "%@.cardinal" : {
+    "%@ by ground" : {
+
+    },
+    "%@ east, %@ west" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ east, %2$@ west"
+          }
+        }
+      }
+    },
+    "%@ for %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ for %2$@"
+          }
+        }
+      }
+    },
+    "%@ h a day" : {
+
+    },
+    "%@ headwind" : {
+
+    },
+    "%@ min per stop" : {
+
+    },
+    "%@ MSL" : {
+
+    },
+    "%@ tailwind" : {
+
+    },
+    "%@, you" : {
 
     },
     "%@: %@" : {
@@ -96,6 +134,9 @@
       }
     },
     "%@: %@ from %@" : {
+
+    },
+    "%@.cardinal" : {
 
     },
     "%lld" : {
@@ -175,12 +216,12 @@
         }
       }
     },
-    "%lld flying days · %lld stops · %lld nm" : {
+    "%lld flying days · %lld stops · %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%#@days@ · %#@stops@ · %3$lld nm"
+            "value" : "%#@days@ · %#@stops@ · %3$@"
           },
           "substitutions" : {
             "days" : {
@@ -227,6 +268,9 @@
         }
       }
     },
+    "%lld found" : {
+
+    },
     "%lld museums" : {
       "localizations" : {
         "en" : {
@@ -249,35 +293,22 @@
         }
       }
     },
-    "%lld nm" : {
-
-    },
-    "%lld nm · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld nm · %2$@"
-          }
-        }
-      }
-    },
-    "%lld nm · %@ airborne · %@ elapsed · ~%@ gal" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld nm · %2$@ airborne · %3$@ elapsed · ~%4$@ gal"
-          }
-        }
-      }
-    },
     "%lld of %lld" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld kept" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld kept"
           }
         }
       }
@@ -295,9 +326,6 @@
         }
       }
     },
-    "%lld sm by ground" : {
-
-    },
     "%lld/%lld airports · %lld/%lld museums" : {
       "localizations" : {
         "en" : {
@@ -314,26 +342,87 @@
     "%lld×" : {
 
     },
+    "^[%lld date](inflect: true) changed" : {
+
+    },
+    "^[%lld photo](inflect: true) could not be read." : {
+
+    },
+    "^[%lld stamp](inflect: true) found" : {
+
+    },
+    "A backup holds every pilot and stamp, your home field, and your trip settings." : {
+
+    },
+    "A photo could not be read, and Overwrite would remove the stamps on it. Try it again, leave it out, or choose Merge." : {
+
+    },
+    "A stamp in a box with no printed name was left out. Stamp it by hand." : {
+
+    },
+    "A–Z" : {
+
+    },
     "About" : {
 
     },
     "About Cardinal" : {
 
     },
+    "Above sea level. Leave blank to avoid areas at all altitudes." : {
+
+    },
+    "Above sea level. Leave blank to use the same altitude both ways." : {
+
+    },
     "Add" : {
 
     },
-    "Add as new pilot" : {
+    "Add %@" : {
 
     },
-    "Add pilot" : {
+    "Add as New Pilot" : {
+
+    },
+    "Add Date" : {
+
+    },
+    "Add Pilot" : {
+
+    },
+    "Add Pilot with ^[%lld Stamp](inflect: true)" : {
+
+    },
+    "Add the stamps you already have from photos of its pages, now or any time from Crew." : {
+
+    },
+    "Add the stamps you already have from photos of its pages." : {
+
+    },
+    "Add To" : {
+
+    },
+    "Adds a date and time, which plans the trip with forecast winds" : {
+
+    },
+    "After merge" : {
 
     },
     "After merge · %@ · %@" : {
 
     },
-    "After overwrite · %@" : {
+    "After overwrite" : {
 
+    },
+    "After overwrite · %@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "After overwrite · %1$@ · %2$@"
+          }
+        }
+      }
     },
     "AirDrop, Messages, or Mail" : {
 
@@ -344,13 +433,31 @@
     "Airports" : {
 
     },
+    "Airports Map" : {
+
+    },
     "Airspeed" : {
+
+    },
+    "Allow It in Settings" : {
 
     },
     "Already stamped" : {
 
     },
+    "Already stamped · adds the date" : {
+
+    },
+    "Already stamped · keeps %@" : {
+
+    },
+    "Already stamped · replaces %@" : {
+
+    },
     "Also needed" : {
+
+    },
+    "Altitude" : {
 
     },
     "App icon" : {
@@ -359,25 +466,44 @@
     "Appearance" : {
 
     },
-    "A–Z" : {
+    "Apple Intelligence is getting ready. Try again in a little while." : {
+
+    },
+    "Around %@" : {
+
+    },
+    "At %@" : {
+
+    },
+    "At all altitudes" : {
+
+    },
+    "Avoid MOAs" : {
+
+    },
+    "Avoid restricted areas" : {
 
     },
     "Backup" : {
 
     },
-    "Backups contain all pilots, stamps, and settings." : {
-
-    },
-    "Before you fly, check everything against the chart supplement and other approved sources." : {
-
+    "Between %@ and %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Between %1$@ and %2$@"
+          }
+        }
+      }
     },
     "Bronze" : {
 
     },
-    "By car: %@" : {
+    "by car" : {
 
     },
-    "By crew car from the field" : {
+    "By car: %@" : {
 
     },
     "By region" : {
@@ -395,13 +521,16 @@
     "Cardinal is free. A tip is optional and helps cover the yearly cost of keeping it on the App Store. Tips unlock nothing." : {
 
     },
-    "Cardinal is not a flight planning tool. Routes, distances, and times are rough guides for choosing stamps. They assume still air, with no taxi time or reserves." : {
+    "Cardinal is not a flight planning tool. Plans are rough guides for choosing stamps. Routes, distances, times, fuel, and winds are estimates, and they leave out taxi time and reserves." : {
 
     },
-    "Cardinal is not an official source of navigational data. Airport positions and details are approximate and can be out of date." : {
+    "Cardinal is not an official source of navigational data. Airport positions, airspace, and other details are approximate and can be out of date, and Cardinal does not show NOTAMs or TFRs." : {
 
     },
     "Cardinal is not endorsed by or associated with the Virginia Aviation Ambassadors Program or the Virginia Department of Aviation. Your printed passport is the program's record, not this app." : {
+
+    },
+    "Cardinal isn't allowed to use the camera." : {
 
     },
     "Cardinal set the file aside as %@ and started a new logbook." : {
@@ -410,7 +539,19 @@
     "Cardinal's source code is available under the Mozilla Public License 2.0 with the Commons Clause." : {
 
     },
+    "Change Date %@" : {
+
+    },
+    "Change Fly-Ins" : {
+
+    },
+    "Change Safety Seminars" : {
+
+    },
     "Changes you make now won't be saved. Quit and reopen Cardinal to try again." : {
+
+    },
+    "Check the date" : {
 
     },
     "Choose at least one pilot to import." : {
@@ -419,13 +560,22 @@
     "Choose at least one pilot." : {
 
     },
+    "Choose Photos" : {
+
+    },
     "Clear %@'s name and stamps?" : {
 
     },
-    "Clear name and stamps" : {
+    "Clear Name and Stamps" : {
 
     },
-    "Clear name and stamps…" : {
+    "Clear Name and Stamps…" : {
+
+    },
+    "Close" : {
+
+    },
+    "Code, name or city" : {
 
     },
     "Copied" : {
@@ -434,13 +584,25 @@
     "Copy" : {
 
     },
-    "Couldn't import" : {
+    "Copy day %lld's route" : {
+
+    },
+    "Couldn't get new winds. Using the forecast from %@." : {
+
+    },
+    "Couldn't get winds. Planned with no wind." : {
+
+    },
+    "Couldn't Import" : {
 
     },
     "Couldn't merge a change from iCloud. Update Cardinal on your other devices." : {
 
     },
-    "Couldn't open your logbook" : {
+    "Couldn't Open Your Logbook" : {
+
+    },
+    "Couldn't reach iCloud. Cardinal will try again." : {
 
     },
     "Couldn't reach iCloud. Try again later." : {
@@ -449,13 +611,16 @@
     "Couldn't read that file." : {
 
     },
-    "Couldn't read your logbook" : {
+    "Couldn't Read Your Logbook" : {
 
     },
-    "Couldn't save" : {
+    "Couldn't Save" : {
 
     },
-    "Couldn't save sync state: %@" : {
+    "Couldn't Save the File" : {
+
+    },
+    "Couldn't save what was synced. %@" : {
 
     },
     "Counts for %@" : {
@@ -470,7 +635,22 @@
     "Crew" : {
 
     },
+    "Crosses %@: no way around." : {
+
+    },
+    "Crosses the SFRA." : {
+
+    },
     "Date stamped" : {
+
+    },
+    "Date Stamped" : {
+
+    },
+    "Date unclear: %@" : {
+
+    },
+    "Day %lld" : {
 
     },
     "Day %lld · %lld stops · finishes at %@" : {
@@ -537,16 +717,62 @@
         }
       }
     },
+    "Day %lld on has no wind forecast." : {
+
+    },
     "Day theme" : {
 
     },
-    "Don't import" : {
+    "DC FRZ" : {
+
+    },
+    "DC SFRA" : {
+
+    },
+    "Departure time" : {
+
+    },
+    "Different Dates" : {
+
+    },
+    "Discard Scan" : {
+
+    },
+    "Discard the stamps found in this scan?" : {
+
+    },
+    "Distance" : {
+
+    },
+    "Don't Import" : {
 
     },
     "Done" : {
 
     },
-    "Drive %lld sm from %@" : {
+    "Drive %@ from %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Drive %1$@ from %2$@"
+          }
+        }
+      }
+    },
+    "Eastbound altitude" : {
+
+    },
+    "Enter the pilot's name." : {
+
+    },
+    "Enters the FRZ." : {
+
+    },
+    "Enters the SFRA and FRZ." : {
+
+    },
+    "Enters the SFRA." : {
 
     },
     "Every field left" : {
@@ -555,7 +781,16 @@
     "Everyone's next level" : {
 
     },
-    "Export stamps as CSV" : {
+    "Export Stamps as CSV" : {
+
+    },
+    "FAA airspace data" : {
+
+    },
+    "Faint: check the photo" : {
+
+    },
+    "Feet" : {
 
     },
     "Fields any of us need" : {
@@ -588,7 +823,16 @@
     "ForeFlight" : {
 
     },
+    "FRZ" : {
+
+    },
+    "Fuel" : {
+
+    },
     "Fuel burn" : {
+
+    },
+    "Getting winds…" : {
 
     },
     "Give every pilot a name." : {
@@ -597,13 +841,25 @@
     "Go by car, not plane" : {
 
     },
+    "Goes around %@" : {
+
+    },
     "Goes to" : {
 
     },
     "Gold" : {
 
     },
-    "Help and feedback" : {
+    "h" : {
+
+    },
+    "Help and Feedback" : {
+
+    },
+    "Hide day %lld's legs" : {
+
+    },
+    "Hide legs" : {
 
     },
     "Home" : {
@@ -615,13 +871,37 @@
     "Home field" : {
 
     },
+    "Home Field" : {
+
+    },
     "Home field and trip settings" : {
 
     },
-    "I understand" : {
+    "I Understand" : {
 
     },
-    "Import %lld pilots" : {
+    "iCloud" : {
+
+    },
+    "iCloud Account Changed" : {
+
+    },
+    "iCloud Data Deleted" : {
+
+    },
+    "iCloud is restricted on this device." : {
+
+    },
+    "iCloud isn't available right now. Try again later." : {
+
+    },
+    "iCloud isn't available." : {
+
+    },
+    "iCloud refused a change (error %lld). Your next change tries again." : {
+
+    },
+    "Import %lld Pilots" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -629,13 +909,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Import %lld pilot"
+                  "value" : "Import %lld Pilot"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Import %lld pilots"
+                  "value" : "Import %lld Pilots"
                 }
               }
             }
@@ -643,31 +923,85 @@
         }
       }
     },
-    "Import backup" : {
-
-    },
-    "Import from a backup file" : {
+    "Import Backup" : {
 
     },
     "In the backup from %@" : {
 
     },
+    "In the photos, but not kept" : {
+
+    },
+    "Inside %@." : {
+
+    },
     "Inside the DC Flight Restricted Zone" : {
+
+    },
+    "It ends during day %lld." : {
 
     },
     "Keep %@" : {
 
     },
-    "Keep current" : {
+    "Keep at least one stamp." : {
+
+    },
+    "Keep Cardinal's" : {
+
+    },
+    "Keep Current" : {
+
+    },
+    "Keep Scan" : {
+
+    },
+    "Keep This Stamp" : {
+
+    },
+    "Keeps your pilots, stamps, and trip settings the same on all your devices." : {
+
+    },
+    "Kilometers" : {
+
+    },
+    "Kilometers per hour" : {
+
+    },
+    "Knots" : {
 
     },
     "Last synced %@" : {
 
     },
+    "Leave Out" : {
+
+    },
+    "leaves %@" : {
+
+    },
+    "Leaves the FRZ and SFRA." : {
+
+    },
+    "Leaves the FRZ." : {
+
+    },
+    "Leaves the SFRA." : {
+
+    },
+    "Legs can go through them" : {
+
+    },
     "Length of a flying day" : {
 
     },
+    "Liters" : {
+
+    },
     "Map" : {
+
+    },
+    "Map of day %lld" : {
 
     },
     "Mark %@ as you" : {
@@ -679,13 +1013,37 @@
     "Me" : {
 
     },
-    "Merge with %@" : {
+    "Merge" : {
+
+    },
+    "Merge into %@" : {
+
+    },
+    "Merge or Overwrite" : {
+
+    },
+    "Merge Scan into %@" : {
+
+    },
+    "Meters" : {
+
+    },
+    "Miles per hour" : {
+
+    },
+    "min" : {
+
+    },
+    "MOA" : {
 
     },
     "Mode" : {
 
     },
     "More for %@" : {
+
+    },
+    "More Pages" : {
 
     },
     "Museum stops" : {
@@ -697,7 +1055,7 @@
     "Museums" : {
 
     },
-    "Museums map" : {
+    "Museums Map" : {
 
     },
     "Name" : {
@@ -706,13 +1064,32 @@
     "Name already used" : {
 
     },
+    "Nautical miles" : {
+
+    },
     "Needs a name" : {
 
     },
-    "New pilot" : {
+    "Needs Apple Intelligence. Turn it on in Settings, Apple Intelligence & Siri." : {
+
+    },
+    "New" : {
 
     },
     "New · %@" : {
+
+    },
+    "New Dates for %@ (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "New Dates for %1$@ (%2$lld)"
+          }
+        }
+      }
+    },
+    "New Pilot" : {
 
     },
     "Next level" : {
@@ -721,19 +1098,67 @@
     "Night theme" : {
 
     },
+    "No airport matches “%@”." : {
+
+    },
+    "No date" : {
+
+    },
+    "No Date" : {
+
+    },
+    "No passport page was seen in ^[%lld photo](inflect: true). Photograph one open spread at a time, flat and filling the frame." : {
+
+    },
+    "No passport page was seen in a photo, and Overwrite would remove the stamps on it. Leave it out or choose Merge." : {
+
+    },
     "No pilots" : {
+
+    },
+    "No stamp seen in ^[%lld box](inflect: true)" : {
+
+    },
+    "No stamp seen in its box" : {
+
+    },
+    "No stamps found." : {
+
+    },
+    "no wind forecast" : {
+
+    },
+    "No wind forecast" : {
+
+    },
+    "Not done" : {
 
     },
     "Not flying" : {
 
     },
-    "Not for flight planning" : {
+    "Not for Flight Planning" : {
+
+    },
+    "Not reached" : {
+
+    },
+    "Not set" : {
+
+    },
+    "not stamped" : {
 
     },
     "Nothing left to fly" : {
 
     },
-    "OK" : {
+    "of %lld airports" : {
+
+    },
+    "Offline. Planned with no wind." : {
+
+    },
+    "on the field" : {
 
     },
     "On this device after import" : {
@@ -745,7 +1170,19 @@
     "Open a backup file" : {
 
     },
-    "Opens the date and Remove stamp" : {
+    "Open day %lld's route in ForeFlight" : {
+
+    },
+    "Open-Meteo.com" : {
+
+    },
+    "Opens it full screen" : {
+
+    },
+    "Opens the stamp to change or remove it" : {
+
+    },
+    "Optional" : {
 
     },
     "Or visit a 5th museum" : {
@@ -754,13 +1191,38 @@
     "Overnight tour" : {
 
     },
+    "Overwrite" : {
+
+    },
     "Overwrite %@" : {
 
+    },
+    "Overwrite %@ with Scan" : {
+
+    },
+    "Overwrite removes every stamp not kept above. To keep these, add their pages or choose Merge." : {
+
+    },
+    "Overwrite removes what the backup doesn't have. To keep these, choose Merge." : {
+
+    },
+    "Passes within %@ of %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Passes within %1$@ of %2$@."
+          }
+        }
+      }
     },
     "Passport" : {
 
     },
     "Pick who's flying" : {
+
+    },
+    "pilot" : {
 
     },
     "Pilot" : {
@@ -775,61 +1237,141 @@
     "Plan" : {
 
     },
-    "Plan every field left" : {
+    "Plan Every Field Left" : {
+
+    },
+    "Plan every flight with the chart supplement or other approved sources." : {
 
     },
     "Plan for" : {
 
     },
+    "Planning your trip…" : {
+
+    },
     "Privacy" : {
 
     },
-    "Privacy policy" : {
+    "Privacy Policy" : {
+
+    },
+    "Prohibited" : {
+
+    },
+    "Prohibited areas are always avoided. The DC FRZ is avoided unless a leg starts or ends inside it." : {
 
     },
     "Reach %@" : {
 
     },
+    "Reached" : {
+
+    },
+    "Reading photo %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reading photo %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+
+    },
     "Remove %@?" : {
 
     },
-    "Remove pilot and stamps" : {
+    "Remove Departure Time" : {
 
     },
-    "Remove stamp" : {
+    "Remove Pilot and Stamps" : {
+
+    },
+    "Remove Stamp" : {
+
+    },
+    "Remove Stamp %@" : {
 
     },
     "Remove…" : {
 
     },
+    "Removed from %@ (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Removed from %1$@ (%2$lld)"
+          }
+        }
+      }
+    },
     "Rename" : {
+
+    },
+    "Rename %@" : {
+
+    },
+    "Restricted" : {
 
     },
     "Safety seminar" : {
 
     },
+    "Safety Seminar" : {
+
+    },
     "Save" : {
 
     },
-    "Save backup to Files" : {
+    "Save Backup to Files" : {
 
     },
     "Save to Files" : {
 
     },
+    "Scan a Paper Passport" : {
+
+    },
+    "Scan Pages" : {
+
+    },
+    "Scan Passport" : {
+
+    },
+    "Scan Your Paper Passport" : {
+
+    },
+    "Search for any other airport in the US by its code, name or city." : {
+
+    },
     "Send" : {
 
     },
-    "Send backup" : {
+    "Send Backup" : {
 
     },
-    "Send or save pilots" : {
+    "Send or Save Pilots" : {
+
+    },
+    "Set a cruising altitude to plan with winds." : {
 
     },
     "Settings" : {
 
     },
-    "Share your pilots and stamps with your other devices." : {
+    "SFRA" : {
+
+    },
+    "Show day %lld's legs" : {
+
+    },
+    "Show legs" : {
+
+    },
+    "Shows it on the map" : {
 
     },
     "Sign in to iCloud in the Settings app to use this." : {
@@ -841,16 +1383,43 @@
     "Sort" : {
 
     },
-    "Source code" : {
+    "Source Code" : {
 
     },
-    "Speed, fuel, and timing" : {
+    "Speed" : {
+
+    },
+    "Speed, fuel, altitude, and timing" : {
+
+    },
+    "Stamp" : {
 
     },
     "Stamp #%lld" : {
 
     },
+    "Stamp %@" : {
+
+    },
+    "stamped" : {
+
+    },
+    "Stamped %@, change date" : {
+
+    },
+    "Stamps" : {
+
+    },
     "Stamps it today" : {
+
+    },
+    "Statute miles" : {
+
+    },
+    "Stays inside the FRZ." : {
+
+    },
+    "Stays inside the SFRA." : {
 
     },
     "Sync pilots and stamps" : {
@@ -862,6 +1431,9 @@
     "Syncing…" : {
 
     },
+    "Take one photo of each open spread. Photos are read on this device and not kept." : {
+
+    },
     "Tap the circle by your name." : {
 
     },
@@ -871,25 +1443,34 @@
     "That isn't a Cardinal backup." : {
 
     },
+    "The App Store couldn't finish the tip." : {
+
+    },
     "The backup looks damaged (%@). Nothing was changed." : {
+
+    },
+    "The camera stopped before the pages were saved. Scan them again." : {
 
     },
     "The catalog has %lld airports, and the program publishes 65. It follows the FAA's public-use list for Virginia, so it adds Dulles, National, and Manassas and leaves out Grundy (KGDY), which is closed." : {
 
     },
-    "The tip didn't go through. You weren't charged." : {
-
-    },
     "Theme" : {
 
     },
-    "This backup came from a newer version of Cardinal (format %lld). Update Cardinal to open it." : {
+    "These are the first %lld. Type more to narrow them down." : {
+
+    },
+    "This backup came from a newer version of Cardinal. Update Cardinal to open it." : {
 
     },
     "This build isn't signed for iCloud." : {
 
     },
     "This device stopped syncing pilots and stamps. To upload them again, turn on Sync pilots and stamps in Settings." : {
+
+    },
+    "This Is Me" : {
 
     },
     "Time on the ground per stop" : {
@@ -910,79 +1491,139 @@
     "Trips" : {
 
     },
-    "Two pilots are named %@. Rename one, or pick Merge with %@." : {
+    "Try Again" : {
 
     },
+    "Two pilots are named %@. Rename one, or pick Merge into %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Two pilots are named %1$@. Rename one, or pick Merge into %2$@."
+          }
+        }
+      }
+    },
     "Unchanged · %@" : {
+
+    },
+    "Under %@: stay below %@ AGL." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Under %1$@: stay below %2$@ AGL."
+          }
+        }
+      }
+    },
+    "Under %@: stay below %@ MSL." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Under %1$@: stay below %2$@ MSL."
+          }
+        }
+      }
+    },
+    "Undo" : {
+
+    },
+    "Units" : {
+
+    },
+    "Unknown" : {
+
+    },
+    "Updating…" : {
+
+    },
+    "US gallons" : {
 
     },
     "Use %@" : {
 
     },
-    "Use backup's" : {
+    "Use Backup's" : {
+
+    },
+    "Use FAA Units" : {
+
+    },
+    "Use the Passport's" : {
+
+    },
+    "Used on every screen of this device. Backups and other devices are not affected." : {
 
     },
     "Version" : {
 
     },
+    "via %@" : {
+
+    },
+    "Virginia fields" : {
+
+    },
+    "Virginia Fly-In" : {
+
+    },
+    "Wait for the photos to be read." : {
+
+    },
     "Waiting for approval." : {
+
+    },
+    "Westbound altitude" : {
+
+    },
+    "When you set a departure and an altitude, Cardinal asks Open-Meteo for the forecast wind from NOAA's GFS model. The request holds places, altitudes and hours.\n\nWeather data by Open-Meteo.com (CC BY 4.0). Airspace and airport data from the FAA." : {
 
     },
     "Who's flying" : {
 
     },
+    "Wind %@ at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Wind %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "Wind %@ at %@. The forecast ends during the day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Wind %1$@ at %2$@. The forecast ends during the day."
+          }
+        }
+      }
+    },
+    "Winds" : {
+
+    },
+    "Winds are forecast %lld days ahead. Planned with no wind." : {
+
+    },
+    "Winds at %@. NOAA forecast, got %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Winds at %1$@. NOAA forecast, got %2$@."
+          }
+        }
+      }
+    },
     "Your iCloud storage is full." : {
 
     },
-    "Your logbook lives on this device and in your own device backups. Cardinal has no server and no analytics. Nothing leaves the device unless you export a file or turn on iCloud sync, which keeps your data in your own iCloud account." : {
-
-    },
-    "by car" : {
-
-    },
-    "gph" : {
-
-    },
-    "hours" : {
-
-    },
-    "iCloud" : {
-
-    },
-    "iCloud account changed" : {
-
-    },
-    "iCloud data deleted" : {
-
-    },
-    "iCloud is restricted on this device." : {
-
-    },
-    "iCloud isn't available right now. Try again later." : {
-
-    },
-    "iCloud isn't available." : {
-
-    },
-    "kt" : {
-
-    },
-    "min" : {
-
-    },
-    "not stamped" : {
-
-    },
-    "of %lld airports" : {
-
-    },
-    "on the field" : {
-
-    },
-    "pilot" : {
-
-    },
-    "stamped" : {
+    "Your logbook lives on this device and in your own device backups. Cardinal has no server and no analytics. Nothing from it leaves the device unless you export a file or turn on iCloud sync, which keeps your data in your own iCloud account." : {
 
     }
   },

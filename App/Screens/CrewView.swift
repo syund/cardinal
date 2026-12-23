@@ -8,7 +8,7 @@ import CardinalCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Everyone on this device. The filled circle marks whose device it is, as on the import screen.
+/// Everyone on this device. The "Me" badge marks whose device it is; "This Is Me" in a pilot's menu sets it.
 struct CrewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.palette) private var palette
@@ -18,6 +18,12 @@ struct CrewView: View {
     @State private var resetting: Pilot?
     @State private var importing = false
     @State private var exporting = false
+
+    /// A fresh install's lone pilot with nothing stamped takes the scan, as with a backup;
+    /// otherwise the scan is a new pilot.
+    private var scanDestination: ImportPlan.Destination {
+        model.pilots.count == 1 && model.pilots[0].isEmpty ? .merge(model.pilots[0].id) : .new
+    }
 
     var body: some View {
         NavigationStack {
@@ -32,34 +38,32 @@ struct CrewView: View {
                         Spacer()
                         Text("\(model.pilots.count)")
                     }
-                } footer: {
-                    if model.pilots.count > 1 {
-                        Label("Tap the circle by your name.", systemImage: "circle.inset.filled")
-                    }
                 }
                 Section {
                     Button {
                         newName = ""
                         adding = true
                     } label: {
-                        RowLabel(title: "Add pilot", icon: "person.badge.plus")
+                        RowLabel(title: "Add Pilot", icon: "person.badge.plus")
                     }
                     .accessibilityIdentifier("add-pilot")
+                    ScanPassportRow(title: "Scan a Paper Passport", identifier: "scan-passport") { scanDestination }
                     Button {
                         exporting = true
                     } label: {
-                        RowLabel(title: "Send or save pilots", icon: "square.and.arrow.up")
+                        RowLabel(title: "Send or Save Pilots", icon: "square.and.arrow.up")
                     }
                     .accessibilityIdentifier("crew-export")
                     Button {
                         importing = true
                     } label: {
-                        RowLabel(title: "Import from a backup file", icon: "square.and.arrow.down")
+                        RowLabel(title: "Import Backup", icon: "square.and.arrow.down")
                     }
                     .accessibilityIdentifier("crew-import")
                 }.themedRow()
             }
             .navigationTitle("Crew")
+            .toolbar { UndoMenu() }
             .sheet(isPresented: $exporting) { ExportSheet() }
             .fileImporter(isPresented: $importing, allowedContentTypes: UTType.importable) { result in
                 switch result {
@@ -67,7 +71,7 @@ struct CrewView: View {
                 case .failure(let e): model.importFailure = e.localizedDescription
                 }
             }
-            .alert("New pilot", isPresented: $adding) {
+            .alert("New Pilot", isPresented: $adding) {
                 TextField("Name", text: $newName).textInputAutocapitalization(.words)
                 Button("Add") { model.addPilot(named: newName) }
                 Button("Cancel", role: .cancel) {}
@@ -76,14 +80,14 @@ struct CrewView: View {
                 "Remove \(removing?.name ?? "")?", isPresented: Binding(whileSet: $removing), titleVisibility: .visible,
                 presenting: removing
             ) { pilot in
-                Button("Remove pilot and stamps", role: .destructive) { model.removePilot(pilot.id) }
+                Button("Remove Pilot and Stamps", role: .destructive) { model.removePilot(pilot.id) }
             }
             .confirmationDialog(
                 "Clear \(resetting?.name ?? "")'s name and stamps?", isPresented: Binding(whileSet: $resetting),
                 titleVisibility: .visible,
                 presenting: resetting
             ) { pilot in
-                Button("Clear name and stamps", role: .destructive) { model.resetPilot(pilot.id) }
+                Button("Clear Name and Stamps", role: .destructive) { model.resetPilot(pilot.id) }
             }
         }
     }
@@ -101,20 +105,18 @@ private struct CrewRow: View {
 
     var body: some View {
         let isMe = pilot.id == model.meID
-        // At accessibility text sizes the text gets the full width and the buttons go under it.
+        // At accessibility text sizes the text gets the full width and the menu goes under it.
         VStack(alignment: .leading, spacing: 8) {
             if typeSize.isAccessibilitySize {
                 details(isMe: isMe)
                 HStack {
-                    meButton(isMe: isMe)
                     Spacer()
-                    menu
+                    menu(isMe: isMe)
                 }
             } else {
                 HStack(alignment: .center, spacing: 12) {
-                    meButton(isMe: isMe)
                     details(isMe: isMe)
-                    menu
+                    menu(isMe: isMe)
                 }
             }
         }
@@ -122,19 +124,6 @@ private struct CrewRow: View {
         .onAppear { name = pilot.name }
         .onChange(of: pilot.name) { name = $1 }
         .onChange(of: editing) { if !$1 { commit() } }
-    }
-
-    private func meButton(isMe: Bool) -> some View {
-        Button {
-            model.setMe(pilot.id)
-        } label: {
-            Image(systemName: isMe ? "largecircle.fill.circle" : "circle").font(.title3).foregroundStyle(palette.accent)
-                .frame(minWidth: 44, minHeight: 44)
-                .contentShape(.rect)
-        }
-        .buttonStyle(.borderless)
-        .accessibilityLabel(isMe ? "\(pilot.name), you" : "Mark \(pilot.name) as you")
-        .accessibilityIdentifier("me-\(pilot.id)")
     }
 
     /// Return ends editing rather than starting a new line.
@@ -163,7 +152,7 @@ private struct CrewRow: View {
                 Text(name.isEmpty ? "Name" : name).font(.headline).hidden().overlay(alignment: .topLeading) {
                     nameField
                 }
-                if isMe { MeBadge() }
+                if isMe { MeBadge().accessibilityIdentifier("me-badge-\(pilot.id)") }
             }
             Group {
                 if let level = s.level {
@@ -179,19 +168,21 @@ private struct CrewRow: View {
             .font(.caption).foregroundStyle(palette.inkSecondary)
             if taken {
                 IconText("Name already used", icon: "exclamationmark.circle.fill")
-                    .font(.caption.weight(.semibold)).foregroundStyle(.red)
+                    .font(.caption.weight(.semibold)).foregroundStyle(palette.error)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var menu: some View {
+    private func menu(isMe: Bool) -> some View {
         Menu {
+            Button("This Is Me", systemImage: isMe ? "checkmark" : "person.crop.circle") { model.setMe(pilot.id) }
+                .accessibilityIdentifier("me-\(pilot.id)")
             Button("Rename", systemImage: "pencil") { editing = true }
             if model.pilots.count > 1 {
                 Button("Remove…", systemImage: "trash", role: .destructive) { onRemove(pilot) }
             } else {
-                Button("Clear name and stamps…", systemImage: "arrow.counterclockwise", role: .destructive) {
+                Button("Clear Name and Stamps…", systemImage: "arrow.counterclockwise", role: .destructive) {
                     onReset(pilot)
                 }
             }

@@ -8,7 +8,8 @@
 // a theme. The screenshot runs off the bottom edge, so the headline gets the room and the screen
 // stays large.
 //
-// Usage: xcrun swift Tools/store_image.swift --out OUT.png --device phone|tablet --theme THEME \
+// Usage: xcrun swift Tools/store_image.swift --out OUT.png --device phone|tablet|duo-outer|duo-inner \
+//          --theme THEME \
 //          --headline "Plan the flights to finish your passport" SHOT.png
 //
 
@@ -42,7 +43,9 @@ while let argument = arguments.popFirst() {
     }
 }
 guard let out, let shot, !headline.isEmpty else {
-    fail("usage: store_image.swift --out OUT.png --device phone|tablet --theme THEME --headline TEXT SHOT.png")
+    fail(
+        "usage: store_image.swift --out OUT.png --device phone|tablet|duo-outer|duo-inner "
+            + "--theme THEME --headline TEXT SHOT.png")
 }
 
 // MARK: Look
@@ -78,6 +81,8 @@ struct Layout {
     let screenShare: CGFloat
     /// The screen's corner radius as a share of its width.
     let cornerShare: CGFloat
+    /// The same for the left corners, where they differ.
+    var leftCornerShare: CGFloat?
     /// The bezel around the screen, as a share of the screen's width.
     let bezelShare: CGFloat
     /// Where the screen starts, from the top, as a share of the picture's height.
@@ -95,7 +100,19 @@ case "tablet":
     layout = Layout(
         size: CGSize(width: 2064, height: 2752), screenShare: 0.84, cornerShare: 0.032, bezelShare: 0.012,
         screenTop: 0.2, headlineSize: 146)
-default: fail("device must be phone or tablet")
+// The iPhone Duo's two screens, at the sizes App Store Connect takes: the cover screen, 1398 x 2034,
+// and the unfolded inner screen in landscape, 2853 x 2007. The corners are those of the simulator's
+// screen masks: the cover's are almost square on the left, along the hinge.
+case "duo-outer":
+    layout = Layout(
+        size: CGSize(width: 1398, height: 2034), screenShare: 0.8, cornerShare: 0.106, leftCornerShare: 0.0144,
+        bezelShare: 0.016,
+        screenTop: 0.225, headlineSize: 112)
+case "duo-inner":
+    layout = Layout(
+        size: CGSize(width: 2853, height: 2007), screenShare: 0.8, cornerShare: 0.047, bezelShare: 0.01,
+        screenTop: 0.175, headlineSize: 120)
+default: fail("device must be phone, tablet, duo-outer or duo-inner")
 }
 
 func load(_ url: URL) -> CGImage {
@@ -152,8 +169,17 @@ func draw(_ text: String, size: CGFloat, weight: NSFont.Weight, hex: UInt32, max
         if box.height <= maxHeight { break }
         fontSize -= 2
     } while fontSize > 20
+    // The narrowest column that keeps the same number of lines, so no line is left with one short word.
+    var column = maxWidth
+    while column > maxWidth / 2 {
+        let narrower = attributed.boundingRect(
+            with: CGSize(width: column - 10, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading])
+        guard narrower.height <= box.height, narrower.width <= column - 10 else { break }
+        column -= 10
+    }
     let rect = CGRect(
-        x: (layout.size.width - maxWidth) / 2, y: top(topEdge) - ceil(box.height), width: maxWidth,
+        x: (layout.size.width - column) / 2, y: top(topEdge) - ceil(box.height), width: column,
         height: ceil(box.height))
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
@@ -179,11 +205,27 @@ let screenTopEdge = layout.size.height * layout.screenTop
 let screen = CGRect(x: screenX, y: top(screenTopEdge) - screenHeight, width: screenWidth, height: screenHeight)
 let bezel = screenWidth * layout.bezelShare
 let radius = screenWidth * layout.cornerShare
+let leftRadius = screenWidth * (layout.leftCornerShare ?? layout.cornerShare)
+
+/// A rectangle whose left and right corners are rounded by different amounts.
+func outline(_ rect: CGRect, left: CGFloat, right: CGFloat) -> CGPath {
+    let path = CGMutablePath()
+    path.move(to: CGPoint(x: rect.midX, y: rect.maxY))
+    let corners = [
+        (CGPoint(x: rect.maxX, y: rect.maxY), right), (CGPoint(x: rect.maxX, y: rect.minY), right),
+        (CGPoint(x: rect.minX, y: rect.minY), left), (CGPoint(x: rect.minX, y: rect.maxY), left),
+    ]
+    for (index, (corner, radius)) in corners.enumerated() {
+        let next = index + 1 < corners.count ? corners[index + 1].0 : CGPoint(x: rect.midX, y: rect.maxY)
+        path.addArc(tangent1End: corner, tangent2End: next, radius: radius)
+    }
+    path.closeSubpath()
+    return path
+}
 
 // The shadow and the bezel.
 let frame = screen.insetBy(dx: -bezel, dy: -bezel)
-let frameShape = CGPath(
-    roundedRect: frame, cornerWidth: radius + bezel, cornerHeight: radius + bezel, transform: nil)
+let frameShape = outline(frame, left: leftRadius + bezel, right: radius + bezel)
 context.saveGState()
 context.setShadow(offset: CGSize(width: 0, height: -26), blur: 90, color: color(0x000000, alpha: 0.42))
 context.setFillColor(color(0x0B0B0D))
@@ -193,7 +235,7 @@ context.restoreGState()
 
 // The screen, with its rounded corners.
 context.saveGState()
-context.addPath(CGPath(roundedRect: screen, cornerWidth: radius, cornerHeight: radius, transform: nil))
+context.addPath(outline(screen, left: leftRadius, right: radius))
 context.clip()
 context.draw(image, in: screen)
 context.restoreGState()

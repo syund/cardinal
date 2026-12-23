@@ -284,6 +284,174 @@ struct SyncTests {
         #expect(r.plan.isEmpty)
     }
 
+    /// Each of two devices removed the pilot the other kept. Taking both removals would leave
+    /// neither device, nor iCloud, with anyone.
+    @Test func theOnlyPilotStaysWhenICloudSaysTheyWereRemoved() {
+        let told: [(inout SyncReplica) -> Void] = [
+            { $0.fetchedDeletion(.pilot("p1")) }, { $0.saveFoundDeleted(.pilot("p1")) },
+        ]
+        for tell in told {
+            var r = synced(book(riley()))
+            tell(&r)
+            #expect(r.logbook == book(riley()))
+            #expect(r.plan == SyncPlan(saves: [.pilot("p1")]), "and is offered to iCloud again")
+        }
+    }
+
+    @Test(arguments: [true, false])
+    func twoDevicesThatRemovedDifferentPilotsKeepBoth(aFirst: Bool) throws {
+        let s = Server()
+        let a = Device(book(riley(), dana()))
+        let b = Device(Logbook(pilots: []))
+        try a.sync(s)
+        try b.sync(s)
+        a.replica.logbook.pilots.removeAll { $0.id == "p1" }
+        b.replica.logbook.pilots.removeAll { $0.id == "p2" }
+        for d in aFirst ? [a, b, a, b, a] : [b, a, b, a, b] { try d.sync(s) }
+        #expect(!a.replica.logbook.pilots.isEmpty)
+        #expect(a.replica.logbook == b.replica.logbook)
+        #expect(a.replica.plan.isEmpty && b.replica.plan.isEmpty)
+    }
+
+    // MARK: a device on Cardinal 1.0
+
+    /// The settings as Cardinal 1.0 sends them on: without the options it doesn't know.
+    func asVersion1(_ payload: Data) throws -> Data {
+        var settings = try #require(try JSONSerialization.jsonObject(with: payload) as? [String: Any])
+        var plan = try #require(settings["plan"] as? [String: Any])
+        for key in ["avoidRestricted", "avoidMOAs", "eastAltitudeFeet", "westAltitudeFeet"] { plan[key] = nil }
+        settings["plan"] = plan
+        return try JSONSerialization.data(withJSONObject: settings, options: .sortedKeys)
+    }
+
+    func bookWithTripOptions() -> Logbook {
+        var b = book(riley())
+        b.settings.plan.avoidMOAs = false
+        b.settings.plan.eastAltitudeFeet = 5500
+        b.settings.plan.westAltitudeFeet = 4500
+        b.settings.updatedAt = at(20)
+        return b
+    }
+
+    @Test func settingsAnOlderVersionSentOnAreNotAnswered() throws {
+        let b = bookWithTripOptions()
+        var r = synced(b)
+        try r.fetched(.settings, payload: asVersion1(payload(b, .settings)))
+        #expect(r.logbook == b, "the options it doesn't know stand")
+        #expect(r.plan.isEmpty, "sending them again would go on without end")
+    }
+
+    @Test func anOlderVersionsEditKeepsTheOptionsItDoesNotKnow() throws {
+        let b = bookWithTripOptions()
+        var r = synced(b)
+        var theirs = b
+        theirs.settings.plan.tas = 140
+        theirs.settings.updatedAt = at(30)
+        try r.fetched(.settings, payload: asVersion1(payload(theirs, .settings)))
+        #expect(r.logbook == theirs)
+        #expect(r.plan.isEmpty)
+        r.logbook.settings.plan.eastAltitudeFeet = nil
+        r.logbook.settings.updatedAt = at(40)
+        #expect(r.plan.saves == [.settings], "an edit here is still sent")
+    }
+
+    /// This device ran Cardinal 1.0 until now, which kept the other device's settings without their
+    /// altitudes and switches.
+    @Test func anUpdatedDeviceTakesTheOptionsTheOldVersionDropped() {
+        let theirs = bookWithTripOptions()
+        var mine = theirs
+        mine.settings.plan = PlanOptions()
+        let r = SyncReplica(logbook: mine, shadow: theirs.syncPayloads())
+        #expect(r.logbook == theirs)
+        #expect(r.plan.isEmpty)
+    }
+
+    @Test func altitudesClearedBeforeARelaunchStayCleared() {
+        let theirs = bookWithTripOptions()
+        var mine = theirs
+        mine.settings.plan = PlanOptions()
+        mine.settings.updatedAt = at(30)
+        let r = SyncReplica(logbook: mine, shadow: theirs.syncPayloads())
+        #expect(r.logbook == mine)
+        #expect(r.plan.saves == [.settings])
+    }
+
+    @Test func anUpdatedDevicesEditSaysNothingAboutOptionsItNeverHad() throws {
+        var other = synced(bookWithTripOptions())
+        var mine = bookWithTripOptions()
+        mine.settings.plan = PlanOptions()
+        var shadow = mine.syncPayloads()
+        shadow[.settings] = try asVersion1(payload(mine, .settings))
+        var r = SyncReplica(logbook: mine, shadow: shadow)
+        #expect(r.plan.isEmpty)
+        r.logbook.settings.plan.tas = 140
+        r.logbook.settings.updatedAt = at(30)
+        #expect(r.plan.saves == [.settings])
+        try other.fetched(.settings, payload: #require(r.payloads[.settings]))
+        #expect(other.logbook.settings.plan.tas == 140)
+        #expect(other.logbook.settings.plan.eastAltitudeFeet == 5500)
+        #expect(other.logbook.settings.plan.avoidMOAs == false)
+
+        r.logbook.settings.plan.eastAltitudeFeet = 7500
+        r.logbook.settings.updatedAt = at(40)
+        try other.fetched(.settings, payload: #require(r.payloads[.settings]))
+        #expect(other.logbook.settings == r.logbook.settings, "options set here are sent")
+    }
+
+    /// The updated device changes its airspeed before it hears of the options the other one has set.
+    @Test(arguments: [false, true])
+    func anEditMadeBeforeTheOptionsArriveKeepsThem(asConflict: Bool) throws {
+        var other = synced(bookWithTripOptions())
+        var mine = bookWithTripOptions()
+        mine.settings.plan = PlanOptions()
+        mine.settings.updatedAt = at(10)
+        var shadow = mine.syncPayloads()
+        shadow[.settings] = try asVersion1(payload(mine, .settings))
+        var r = SyncReplica(logbook: mine, shadow: shadow)
+        r.logbook.settings.plan.tas = 140
+        r.logbook.settings.updatedAt = at(30)
+        let theirs = try #require(other.payloads[.settings])
+        if asConflict {
+            try r.saveConflict(.settings, serverPayload: theirs)
+        } else {
+            try r.fetched(.settings, payload: theirs)
+        }
+        #expect(r.logbook.settings.plan.tas == 140)
+        #expect(r.logbook.settings.plan.eastAltitudeFeet == 5500)
+        try other.fetched(.settings, payload: #require(r.payloads[.settings]))
+        #expect(other.logbook.settings == r.logbook.settings)
+        #expect(other.logbook.settings.plan.avoidMOAs == false)
+    }
+
+    /// One device set its options, version 1.0 on the other sent the settings back without them, and
+    /// then the other was updated.
+    @Test func optionsReachADeviceUpdatedAfterTheyWereSet() throws {
+        let set = bookWithTripOptions()
+        var shadow = set.syncPayloads()
+        shadow[.settings] = try asVersion1(payload(set, .settings))
+        var plain = set
+        plain.settings.plan = PlanOptions()
+        var first = SyncReplica(logbook: set, shadow: shadow)
+        var second = SyncReplica(logbook: plain, shadow: shadow)
+        #expect(first.plan.saves == [.settings])
+        #expect(second.plan.isEmpty)
+        let sent = try #require(first.payloads[.settings])
+        first.saved(.settings, payload: sent)
+        try second.fetched(.settings, payload: sent)
+        #expect(second.logbook == first.logbook)
+        #expect(first.plan.isEmpty && second.plan.isEmpty)
+        #expect(SyncReplica(logbook: first.logbook, shadow: first.shadow).plan.isEmpty, "offered only once")
+    }
+
+    @Test func anAltitudeClearedOnAnotherDeviceIsClearedHere() throws {
+        var r = synced(bookWithTripOptions())
+        var theirs = bookWithTripOptions()
+        theirs.settings.plan.eastAltitudeFeet = nil
+        theirs.settings.updatedAt = at(30)
+        try r.fetched(.settings, payload: payload(theirs, .settings))
+        #expect(r.logbook.settings.plan.eastAltitudeFeet == nil)
+    }
+
     // MARK: the starting pilot
 
     /// A fresh install starts with one untouched "Me".
@@ -356,13 +524,16 @@ struct SyncTests {
             let payloads = replica.logbook.syncPayloads()
             for r in plan.saves.sorted(by: { $0.name < $1.name }) {
                 let sent = payloads[r]!
-                if s.gone.contains(r) {
+                // Saving over a removed record fails once; the record can then be made anew.
+                if s.gone.contains(r), tags[r] != nil {
                     replica.saveFoundDeleted(r)
+                    tags[r] = nil
                 } else if let have = s.records[r], have.tag != tags[r] {
                     try replica.saveConflict(r, serverPayload: have.payload)
                     tags[r] = have.tag
                 } else {
                     s.tag += 1
+                    s.gone.remove(r)
                     s.records[r] = (sent, s.tag)
                     s.events.append(.changed(r, sent))
                     tags[r] = s.tag
@@ -385,6 +556,7 @@ struct SyncTests {
                     tags[r] = s.records[r]?.tag
                 case .deleted(let r):
                     replica.fetchedDeletion(r)
+                    tags[r] = nil
                 }
             }
             cursor = s.events.count

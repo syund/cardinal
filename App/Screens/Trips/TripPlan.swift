@@ -12,6 +12,8 @@ struct TripPlan: View {
     @Environment(AppModel.self) private var model
     let onScreen: OnScreenRows<String>
     let hasForeFlight: Bool
+    @Binding var legsShown: Set<Int>
+    @Binding var mapDay: MapDay?
 
     var body: some View {
         if model.flying.isEmpty {
@@ -20,13 +22,54 @@ struct TripPlan: View {
             }.themedRow()
         } else if let report = model.planReport {
             if report.days.isEmpty {
-                Section("Plan") { PlanEmptyState(report: report) }.themedRow()
+                Section {
+                    PlanEmptyState(report: report)
+                } header: {
+                    PlanHeader()
+                }.themedRow()
             } else {
-                Section("Plan") { PlanSummary(report: report).tracked("summary", in: onScreen) }.themedRow()
+                Section {
+                    PlanSummary(report: report).tracked("summary", in: onScreen)
+                } header: {
+                    PlanHeader()
+                }.themedRow()
                 ForEach(report.days, id: \.number) {
-                    DayPlanSection(day: $0, hasForeFlight: hasForeFlight, onScreen: onScreen)
+                    DayPlanSection(
+                        day: $0, hasForeFlight: hasForeFlight, onScreen: onScreen, legsShown: $legsShown,
+                        mapDay: $mapDay)
                 }
             }
+        } else {
+            Section("Plan") {
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text("Planning your trip…")
+                }
+            }.themedRow()
+        }
+    }
+}
+
+/// The plan's title. When a new plan takes longer than a moment to make, it says that the one below
+/// is about to change.
+private struct PlanHeader: View {
+    @Environment(AppModel.self) private var model
+    @State private var isSlow = false
+
+    var body: some View {
+        HStack {
+            Text("Plan")
+            Spacer()
+            if isSlow, model.isPlanning {
+                ProgressView().controlSize(.small)
+                Text("Updating…")
+            }
+        }
+        .task(id: model.isPlanning) {
+            isSlow = false
+            guard model.isPlanning else { return }
+            try? await Task.sleep(for: .milliseconds(500))
+            if !Task.isCancelled { isSlow = true }
         }
     }
 }

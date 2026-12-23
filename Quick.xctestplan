@@ -1,0 +1,39 @@
+{
+  "configurations" : [
+    {
+      "id" : "A94E1B70-6C5F-4D83-9E27-1F3D80B6C5D4",
+      "name" : "Quick",
+      "options" : {}
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Cardinal.xcodeproj",
+      "identifier" : "EE9446BBE0C590BF29F60246",
+      "name" : "Cardinal"
+    },
+    "testExecutionOrdering" : "random",
+    "codeCoverage" : false
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Cardinal.xcodeproj",
+        "identifier" : "E3A625D36C2E35BE30A18153",
+        "name" : "CardinalTests"
+      }
+    },
+    {
+      "selectedTests" : [
+        "PassportUITests",
+        "AirspaceUITests\/testUnitsChangeWhatEveryScreenShows()"
+      ],
+      "target" : {
+        "containerPath" : "container:Cardinal.xcodeproj",
+        "identifier" : "0A63C8B6EFC9998A6EB82B5B",
+        "name" : "CardinalUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

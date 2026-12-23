@@ -58,6 +58,35 @@ extension Logbook {
         return out
     }
 
+    /// The settings in a payload. Cardinal 1.0 drops the airspace switches and the cruising
+    /// altitudes it doesn't know when it sends the settings on, so a payload without them says
+    /// nothing about them, and `local`'s stand. An altitude left blank is missing too; the switches
+    /// are always written, so they tell the two apart.
+    static func settings(from payload: Data, keeping local: PlanOptions) throws -> Settings {
+        var settings = try syncDecoder().decode(Settings.self, from: payload)
+        if !hasAirspaceOptions(payload) { settings.plan.takeAirspaceOptions(from: local) }
+        return settings
+    }
+
+    /// Settings to send without the options Cardinal 1.0 doesn't know, so they say nothing about them.
+    static func withoutAirspaceOptions(_ payload: Data) -> Data {
+        guard var settings = (try? JSONSerialization.jsonObject(with: payload)) as? [String: Any],
+            var plan = settings["plan"] as? [String: Any]
+        else { return payload }
+        for key in ["avoidRestricted", "avoidMOAs", "eastAltitudeFeet", "westAltitudeFeet"] { plan[key] = nil }
+        settings["plan"] = plan
+        return (try? JSONSerialization.data(withJSONObject: settings, options: .sortedKeys)) ?? payload
+    }
+
+    /// Whether these settings have the airspace switches and cruising altitudes. Cardinal 1.0's don't.
+    static func hasAirspaceOptions(_ payload: Data) -> Bool {
+        struct Known: Decodable {
+            struct Plan: Decodable { let avoidRestricted: Bool? }
+            let plan: Plan
+        }
+        return (try? syncDecoder().decode(Known.self, from: payload))?.plan.avoidRestricted != nil
+    }
+
     /// A record from the server. A pilot merges into the local pilot, or joins in `createdAt`
     /// order. Settings merge with the local settings. On a throw the logbook is unchanged.
     public mutating func applyRemote(_ record: SyncRecord, payload: Data, catalog: Catalog = .standard) throws {
@@ -66,7 +95,7 @@ extension Logbook {
             switch record {
             case .settings:
                 next.settings = next.settings.merged(
-                    with: try Logbook.syncDecoder().decode(Settings.self, from: payload))
+                    with: try Logbook.settings(from: payload, keeping: next.settings.plan))
             case .pilot(let id):
                 let remote = try Logbook.syncDecoder().decode(Pilot.self, from: payload)
                 guard remote.id == id else { throw SyncError.invalidPayload("record and pilot id differ") }
@@ -89,9 +118,12 @@ extension Logbook {
     }
 
     /// The server deleted the record. Deletion wins: the pilot goes, whatever was edited here.
-    /// The settings are never removed.
+    /// The only pilot stays, since two devices that each removed the other's last pilot would
+    /// otherwise lose both. The settings are never removed.
     public mutating func applyRemoteDeletion(_ record: SyncRecord) {
-        if case .pilot(let id) = record { pilots.removeAll { $0.id == id } }
+        if case .pilot(let id) = record, pilots.contains(where: { $0.id != id }) {
+            pilots.removeAll { $0.id == id }
+        }
     }
 }
 
@@ -125,19 +157,73 @@ public struct SyncReplica: Equatable, Sendable {
     public init(logbook: Logbook, shadow: [SyncRecord: Data] = [:]) {
         self.logbook = logbook
         self.shadow = shadow
+        takeOptionsAnOlderVersionDropped()
+        offerOptionsAnOlderVersionDropped()
+    }
+
+    /// Cardinal 1.0 kept iCloud's settings on this device without the options it doesn't know. An
+    /// edit always moves `updatedAt`, so settings as old as iCloud's that lack its options never had
+    /// them, and take them now instead of clearing them on every device.
+    private mutating func takeOptionsAnOlderVersionDropped() {
+        guard logbook.settings.plan.hasStartingAirspaceOptions, let payload = shadow[.settings],
+            let theirs = try? Logbook.settings(from: payload, keeping: logbook.settings.plan),
+            theirs.updatedAt == logbook.settings.updatedAt
+        else { return }
+        logbook.settings.plan.takeAirspaceOptions(from: theirs.plan)
+    }
+
+    /// iCloud's settings came from Cardinal 1.0 without the options set here. They are offered again
+    /// once, when this device starts to sync, for a device that has been updated since.
+    private mutating func offerOptionsAnOlderVersionDropped() {
+        guard !logbook.settings.plan.hasStartingAirspaceOptions, let theirs = shadow[.settings],
+            !Logbook.hasAirspaceOptions(theirs)
+        else { return }
+        shadow[.settings] = nil
+    }
+
+    /// Takes the options from iCloud's settings when nobody has set them here and iCloud's copy never
+    /// had them before. The settings here can be newer for another reason, such as a new airspeed,
+    /// and sending them whole would clear the options on every device.
+    private mutating func takeOptionsNewToThisDevice(from payload: Data) {
+        guard logbook.settings.plan.hasStartingAirspaceOptions, Logbook.hasAirspaceOptions(payload),
+            shadow[.settings].map(Logbook.hasAirspaceOptions) != true,
+            let theirs = try? Logbook.settings(from: payload, keeping: logbook.settings.plan)
+        else { return }
+        logbook.settings.plan.takeAirspaceOptions(from: theirs.plan)
     }
 
     /// Everything still to send. Make the engine's pending list equal to this after each change.
-    public var plan: SyncPlan { syncPlan(payloads: payloads, shadow: shadow) }
+    public var plan: SyncPlan {
+        var plan = syncPlan(payloads: payloads, shadow: shadow)
+        if plan.saves.contains(.settings), sharesSettings { plan.saves.remove(.settings) }
+        return plan
+    }
+
+    /// Whether iCloud's settings say all that these do, though Cardinal 1.0 wrote them without the
+    /// options it doesn't know. Sending those again would have the two devices answer each other
+    /// without end.
+    private var sharesSettings: Bool {
+        guard let theirs = shadow[.settings] else { return false }
+        return (try? Logbook.settings(from: theirs, keeping: logbook.settings.plan)) == logbook.settings
+    }
 
     /// The records this device offers iCloud. A fresh install's untouched starting pilot stays on
     /// the device until someone edits it, so joining an account doesn't add an empty "Me" to it.
     /// One iCloud already has syncs as usual, so leaving it out can never delete it.
+    ///
+    /// While iCloud's settings come from Cardinal 1.0, options nobody has set here are left out of
+    /// them: this device may have been updated last, and another may have set them.
     public var payloads: [SyncRecord: Data] {
-        logbook.syncPayloads().filter { record, _ in
+        var out = logbook.syncPayloads().filter { record, _ in
             guard case .pilot(let id) = record else { return true }
             return shadow[record] != nil || logbook.pilots.first { $0.id == id }?.isUntouched != true
         }
+        if logbook.settings.plan.hasStartingAirspaceOptions, let theirs = shadow[.settings],
+            !Logbook.hasAirspaceOptions(theirs)
+        {
+            out[.settings] = out[.settings].map(Logbook.withoutAirspaceOptions)
+        }
+        return out
     }
 
     /// Pilots arrived from iCloud, so an untouched starting pilot it never had is not needed.
@@ -153,11 +239,13 @@ public struct SyncReplica: Equatable, Sendable {
     public mutating func fetched(_ record: SyncRecord, payload: Data) throws {
         guard !plan.deletes.contains(record) else { return }
         try logbook.applyRemote(record, payload: payload)
+        if record == .settings { takeOptionsNewToThisDevice(from: payload) }
         shadow[record] = payload
         dropStandIns()
     }
 
-    /// A fetched deletion. The pilot goes and the shadow forgets it.
+    /// A fetched deletion. The pilot goes and the shadow forgets it. The only pilot stays and is
+    /// offered to iCloud again.
     public mutating func fetchedDeletion(_ record: SyncRecord) {
         logbook.applyRemoteDeletion(record)
         shadow[record] = nil
@@ -171,6 +259,7 @@ public struct SyncReplica: Equatable, Sendable {
             return
         }
         try logbook.applyRemote(record, payload: serverPayload)
+        if record == .settings { takeOptionsNewToThisDevice(from: serverPayload) }
         shadow[record] = serverPayload
         dropStandIns()
     }
@@ -187,4 +276,20 @@ public struct SyncReplica: Equatable, Sendable {
 
     /// A delete succeeded, or the server already had no such record.
     public mutating func deleted(_ record: SyncRecord) { shadow[record] = nil }
+}
+
+/// The trip options Cardinal 1.0 doesn't know.
+extension PlanOptions {
+    var hasStartingAirspaceOptions: Bool {
+        var start = self
+        start.takeAirspaceOptions(from: PlanOptions())
+        return start == self
+    }
+
+    mutating func takeAirspaceOptions(from other: PlanOptions) {
+        avoidRestricted = other.avoidRestricted
+        avoidMOAs = other.avoidMOAs
+        eastAltitudeFeet = other.eastAltitudeFeet
+        westAltitudeFeet = other.westAltitudeFeet
+    }
 }

@@ -42,8 +42,13 @@ struct SaveFailureTests {
         #expect(answer(.quotaExceeded) == .stop("Your iCloud storage is full."))
     }
 
-    @Test func anyOtherErrorStopsAndShowsItsDescription() {
-        let error = CKError(.permissionFailure)
-        #expect(SaveFailure(error) == .stop(error.localizedDescription))
+    @Test func anyOtherErrorStopsAndNamesItsNumber() {
+        #expect(
+            answer(.permissionFailure) == .stop("iCloud refused a change (error 10). Your next change tries again."))
+    }
+
+    @Test func aChangeNotSentYetIsNotCalledSynced() {
+        #expect(SaveFailure.engineRetries.message != nil)
+        #expect(SaveFailure.conflict.message == nil, "merged and sent again at once")
     }
 }

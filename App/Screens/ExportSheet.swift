@@ -13,7 +13,8 @@ struct ExportSheet: View {
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
     @State private var chosen: Set<String> = []
-    @State private var saving = false
+    /// The file being saved to Files, while its picker is open.
+    @State private var saving: ExportFile?
 
     var body: some View {
         let name = model.exportFilename(pilots: chosen)
@@ -39,7 +40,9 @@ struct ExportSheet: View {
                             .disabled(true)
                     }
                     Button {
-                        saving = true
+                        do {
+                            saving = ExportFile(data: try model.exportData(pilots: chosen))
+                        } catch { model.exportFailure = error.localizedDescription }
                     } label: {
                         RowLabel(title: "Save to Files", icon: "folder")
                     }
@@ -55,14 +58,15 @@ struct ExportSheet: View {
                 }
                 .themedRow()
             }
-            .navigationTitle("Send or save pilots")
+            .navigationTitle("Send or Save Pilots")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
             .fileExporter(
-                isPresented: $saving,
-                document: saving ? (try? model.exportData(pilots: chosen)).map(ExportFile.init) : nil,
+                isPresented: Binding(whileSet: $saving), document: saving,
                 contentType: .cardinalBackup, defaultFilename: name
-            ) { _ in }
+            ) { result in
+                if case .failure(let e) = result { model.exportFailure = e.localizedDescription }
+            }
         }
         .presentationDetents([.large])
         .onAppear { chosen = [model.meID] }

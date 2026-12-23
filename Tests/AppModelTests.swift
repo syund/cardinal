@@ -92,6 +92,45 @@ struct AppModelTests {
         #expect(kept.contains { $0.hasPrefix("logbook-damaged-") })
     }
 
+    /// Sync takes a pilot it knew and no longer finds here for one the user removed, and removes them
+    /// from iCloud. A logbook that starts over must not carry that knowledge along.
+    @Test(arguments: [nil, "not json"])
+    func aNewLogbookForgetsWhatSyncKnew(file: String?) throws {
+        let store = tempStore()
+        try FileManager.default.createDirectory(
+            at: store.url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try file.map { try Data($0.utf8).write(to: store.url) }
+        let state = store.url.deletingLastPathComponent().appending(path: "sync-state.json")
+        try Data("{}".utf8).write(to: state)
+        let m = model(store)
+        #expect(m.syncStateURL == state)
+        #expect(!FileManager.default.fileExists(atPath: state.path))
+        try Data("{}".utf8).write(to: state)
+        _ = model(store)
+        #expect(FileManager.default.fileExists(atPath: state.path), "a logbook that opens keeps it")
+    }
+
+    /// Sync writes its state only once the logbook it matches is on disk.
+    @Test func aSaveThatFailedIsTriedAgainAndSyncWaitsForIt() throws {
+        let store = tempStore()
+        let m = model(store)
+        let folder = store.url.deletingLastPathComponent()
+        let fm = FileManager.default
+        defer { try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path) }
+        try fm.setAttributes([.posixPermissions: 0o500], ofItemAtPath: folder.path)
+        var remote = m.logbook
+        remote.pilots.append(Pilot(name: "Dana", at: Date(timeIntervalSince1970: 1_800_000_000)))
+        #expect(m.adoptRemote(remote) == false)
+        #expect(m.notice?.title == "Couldn't Save")
+        m.notice = nil
+        #expect(m.adoptRemote(remote) == false, "still not saved")
+        #expect(m.notice == nil, "said once")
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path)
+        m.retryFile()
+        #expect(m.adoptRemote(remote))
+        #expect(model(store).pilots.map(\.name) == ["Me", "Dana"])
+    }
+
     /// Before the first unlock after a restart, iOS can launch the app in the background with the
     /// file still locked. Cardinal must not mistake that for a first run and save over the file.
     @Test func unreadableFileIsLeftAloneAndOpenedLater() throws {
@@ -109,7 +148,7 @@ struct AppModelTests {
         try fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: store.url.path)
         #expect(try Data(contentsOf: store.url) == saved, "the locked file was not written")
 
-        b.reopenIfUnread()
+        b.retryFile()
         #expect(b.selected.has(.airport, "KRIC"))
         #expect(b.selected.has(.airport, "KHEF") == false)
         #expect(b.notice == nil)
@@ -217,13 +256,18 @@ struct ExportImportTests {
         #expect(a.exportFilename(pilots: Set(a.pilots.map(\.id))) == a.exportFilename)
     }
 
-    @Test func damagedFileIsRejectedAndChangesNothing() throws {
+    enum Damage { case cutShort, otherJSON }
+
+    @Test(arguments: [Damage.cutShort, .otherJSON])
+    func damagedFileIsRejectedAndChangesNothing(_ damage: Damage) throws {
         let b = source()
         let before = b.logbook
-        var data = try b.exportData()
-        data.removeLast(40)
+        let data =
+            switch damage {
+            case .cutShort: try b.exportData().dropLast(40)
+            case .otherJSON: Data("{}".utf8)
+            }
         expectNotABackup(data, in: b)
-        expectNotABackup(Data("{}".utf8), in: b)
         #expect(b.logbook == before)
     }
 
@@ -241,6 +285,32 @@ struct ExportImportTests {
         #expect(b.pilots.map(\.name) == ["Riley", "Dana"])
         #expect(b.selected.name == "Riley", "me follows the combined pilot")
         #expect(b.selected.has(.airport, "KROA") && b.selected.has(.airport, "KRIC"))
+    }
+
+    @Test func aBackupOnlyANewerCardinalCanOpenAsksForAnUpdate() throws {
+        let b = model(tempStore())
+        let version = try #require(Bundle.main.shortVersion)
+        let newer = String(decoding: try source().exportData(), as: UTF8.self)
+            .replacingOccurrences(of: "\"appVersion\" : \"\(version)\"", with: "\"appVersion\" : \"99.0.0\"")
+        #expect(try b.prepareImport(data: Data(newer.utf8)).plan.incoming.pilots.isEmpty == false, "it opens if it can")
+        let unknown = newer.replacingOccurrences(of: "\"KRIC\"", with: "\"KZZZ\"")
+        let error = #expect(throws: ImportFailure.self) { try b.prepareImport(data: Data(unknown.utf8)) }
+        #expect(
+            error?.localizedDescription
+                == "This backup came from a newer version of Cardinal. Update Cardinal to open it.")
+    }
+
+    @Test func stampsThatArriveWhileTheImportSheetIsOpenAreKept() throws {
+        let b = model(tempStore())
+        b.toggleStamp(.airport, "KLYH")
+        let plan = try b.prepareImport(data: try source().exportData()).plan
+        var synced = b.logbook
+        synced.pilots[0].setStamp(.airport, "KROA", stamped: true, at: .now)
+        synced.pilots.append(Pilot(name: "Alex", at: .now))
+        #expect(b.adoptRemote(synced))
+        b.applyImport(plan)
+        #expect(b.selected.has(.airport, "KROA") && b.selected.has(.airport, "KRIC"))
+        #expect(b.pilots.contains { $0.name == "Alex" })
     }
 }
 

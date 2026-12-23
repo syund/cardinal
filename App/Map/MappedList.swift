@@ -59,27 +59,31 @@ struct MappedList<Rows: View, MapView: View, Callout: View>: View {
                         rows
                     }
                     .frame(width: arrangement == .sideBySide ? Metrics.column : nil)
+                    // Beside the map the bar stays still, so it wouldn't fade rows passing under
+                    // it. The list starts level with the map instead, below the bar.
+                    // Under the map or level with it, rows fade out as they reach the top
+                    // instead of being cut off at a hard line.
+                    .fadesAtTop(arrangement != .single)
+                    .padding(.top, arrangement == .sideBySide ? Metrics.gutter : 0)
+                    .barFollows(arrangement == .single)
                     if arrangement == .sideBySide {
                         card.padding(.vertical, Metrics.gutter).modifier(EdgeMargin())
                     }
                 }
             }
             .themedBackdrop()
+            // The map is pinned under the bar, so the title and search field stay where they are
+            // rather than follow the list and slide over the map.
+            .barStaysStill(arrangement != .single)
+            // The screen's shape, bars and keyboard included: the keyboard and an active search
+            // field only add to the insets. Without them, an upright iPad looks wide while
+            // searching, and the map would jump beside the list.
             .onGeometryChange(for: CGSize.self) {
-                $0.size
-            } action: { new in
-                size = new
-                let next = MapArrangement(new)
-                guard next != arrangement else { return }
-                // Unfolding with the map sheet open: the map moves onto the screen, on what you
-                // had picked. Otherwise keep the row you were reading at the top.
-                if next != .single && showMap, let p = picked {
-                    landing = (p, .center)
-                } else if let top = onScreen.leading(in: order) {
-                    landing = (top, .top)
-                }
-                if next != .single { showMap = false }
-                arrangement = next
+                CGSize(
+                    width: $0.size.width,
+                    height: $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom)
+            } action: {
+                arrange(for: $0)
             }
             .task(id: arrangement) {
                 guard let l = landing else { return }
@@ -104,14 +108,29 @@ struct MappedList<Rows: View, MapView: View, Callout: View>: View {
         }
     }
 
+    private func arrange(for new: CGSize) {
+        size = new
+        let next = MapArrangement(new)
+        guard next != arrangement else { return }
+        // Unfolding with the map sheet open: the map moves onto the screen, on what you had
+        // picked. Otherwise keep the row you were reading at the top.
+        if next != .single && showMap, let p = picked {
+            landing = (p, .center)
+        } else if let top = onScreen.leading(in: order) {
+            landing = (top, .top)
+        }
+        if next != .single { showMap = false }
+        arrangement = next
+    }
+
     private var card: some View {
         map.clipShape(.rect(cornerRadius: 16))
     }
 
-    /// Virginia's shape, but never more than 40% of the screen.
+    /// Virginia's shape, but never more than a third of the screen.
     private var bandHeight: CGFloat {
         let width = min(size.width - 2 * Metrics.gutter, Metrics.readableWidth)
-        return min(width / StampMap.virginiaAspect, size.height * 0.4)
+        return min(width / StampMap.virginiaAspect, size.height / 3)
     }
 }
 
@@ -136,6 +155,7 @@ private struct StampMapSheet<MapView: View, Callout: View>: View {
                             .padding(.horizontal, 16).padding(.bottom, 8)
                     }
                 }
+                .themedBar()
                 .navigationTitle(title)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }

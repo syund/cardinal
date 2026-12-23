@@ -14,28 +14,35 @@ struct ImportDestinationMenu: View {
     let plan: ImportPlan
 
     var body: some View {
-        let c = choice
-        let skip = c.destination == .skip
+        let skip = choice.destination == .skip
         // Every menu is as wide as the longest choice in any row, so picking another doesn't
         // resize it and the menus line up. The sizing sits outside the Menu, which flattens its label.
-        ZStack {
-            ForEach(plan.allTitles, id: \.self) { DestinationMenuLabel(text: $0, icon: "plus") }.hidden()
-            Menu {
-                Picker("Goes to", selection: $choice.destination) {
-                    ForEach(plan.destinations(for: c.id), id: \.self) { d in
-                        Label(plan.title(d), systemImage: ImportPlan.icon(d)).tag(d)
-                    }
-                }
-            } label: {
-                DestinationMenuLabel(text: plan.title(c.destination), icon: ImportPlan.icon(c.destination))
+        // Where that is wider than the row, as at large text sizes, the choice wraps instead.
+        ViewThatFits(in: .horizontal) {
+            ZStack {
+                ForEach(plan.allTitles, id: \.self) { DestinationMenuLabel(text: $0, icon: "plus") }.hidden()
+                menu.frame(maxWidth: .infinity)
             }
-            .frame(maxWidth: .infinity)
-            .accessibilityLabel("\(c.pilot.name): \(plan.title(c.destination))")
-            .accessibilityIdentifier("import-dest-\(c.id)")
+            .fixedSize()
+            menu
         }
-        .fixedSize()
         .foregroundStyle(skip ? palette.inkSecondary : palette.accent)
-        .background(Capsule().fill((skip ? palette.inkSecondary : palette.accent).opacity(0.14)))
+        .background(
+            RoundedRectangle(cornerRadius: 16).fill((skip ? palette.inkSecondary : palette.accent).opacity(0.14)))
+    }
+
+    private var menu: some View {
+        Menu {
+            Picker("Goes to", selection: $choice.destination) {
+                ForEach(plan.destinations(for: choice.id), id: \.self) { d in
+                    Label(plan.title(d), systemImage: ImportPlan.icon(d)).tag(d)
+                }
+            }
+        } label: {
+            DestinationMenuLabel(text: plan.title(choice.destination), icon: ImportPlan.icon(choice.destination))
+        }
+        .accessibilityLabel("\(choice.pilot.name): \(plan.title(choice.destination))")
+        .accessibilityIdentifier("import-dest-\(choice.id)")
     }
 }
 
@@ -46,7 +53,7 @@ private struct DestinationMenuLabel: View {
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: icon).font(.caption).bold().frame(width: 14)
-            Text(text).lineLimit(1)
+            Text(text).multilineTextAlignment(.leading)
             Spacer(minLength: 0)
             Image(systemName: "chevron.up.chevron.down").font(.caption2).bold()
         }

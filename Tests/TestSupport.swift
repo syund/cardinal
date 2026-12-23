@@ -6,6 +6,30 @@
 
 import Foundation
 
+/// Holds back whatever waits at it until the test opens it, so a test sets the order things happen
+/// in without sleeping.
+actor Gate {
+    private var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func pass() async {
+        if isOpen { return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+
+    func open() {
+        isOpen = true
+        for waiter in waiting { waiter.resume() }
+        waiting = []
+    }
+}
+
+/// Lets other work run until `condition` holds. Give the test a time limit.
+@MainActor
+func until(_ condition: () -> Bool) async throws {
+    while !condition() { try await Task.sleep(for: .milliseconds(5)) }
+}
+
 /// Settings storage and folders of a test's own, deleted when it goes away. A suite holds one,
 /// so each test gets a fresh one. Tests never use the standard settings storage, which belongs
 /// to the app they run in.

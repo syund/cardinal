@@ -6,10 +6,12 @@
 
 import SwiftUI
 
-/// What Cardinal is not. Shown full screen until accepted once, then kept in About.
+/// What Cardinal is not. Shown full screen until accepted once, then kept in About. The button is
+/// the list's last row, so a pilot reaches it only by scrolling past every point.
 struct UseNotice: View {
-    static let acknowledgedKey = "acknowledgedUseNotice.v1"
-    static let title: LocalizedStringKey = "Not for flight planning"
+    /// The number goes up when the notice says something new, so every pilot sees it once more.
+    static let acknowledgedKey = "acknowledgedUseNotice.v2"
+    static let title: LocalizedStringKey = "Not for Flight Planning"
 
     var onAcknowledge: () -> Void
     @Environment(\.palette) private var palette
@@ -17,19 +19,17 @@ struct UseNotice: View {
     var body: some View {
         ThemedList {
             Section { UseNoticePoints() }.themedRow()
-        }
-        // The page color sits behind the button, so the notice never shows through under it.
-        .safeAreaInset(edge: .bottom) {
-            Button(action: onAcknowledge) {
-                Text("I understand").font(.headline).frame(maxWidth: Metrics.readableWidth).padding(.vertical, 8)
+            Section {
+                Button(action: onAcknowledge) {
+                    Text("I Understand").font(.headline).frame(maxWidth: Metrics.readableWidth).padding(.vertical, 8)
+                }
+                .buttonStyle(.borderedProminent)
+                .foregroundStyle(palette.onAccent)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("acknowledge-use-notice")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
-            .buttonStyle(.borderedProminent)
-            .foregroundStyle(palette.onAccent)
-            .padding(.horizontal, Metrics.gutter)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity)
-            .background(palette.background)
-            .accessibilityIdentifier("acknowledge-use-notice")
         }
         .navigationTitle(Self.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -44,17 +44,20 @@ struct UseNoticePoints: View {
     private let points: [(icon: String, text: LocalizedStringKey)] = [
         (
             "map",
-            "Cardinal is not a flight planning tool. Routes, distances, and times are rough guides for choosing stamps. They assume still air, with no taxi time or reserves."
+            "Cardinal is not a flight planning tool. Plans are rough guides for choosing stamps. Routes, distances, times, fuel, and winds are estimates, and they leave out taxi time and reserves."
         ),
         (
             "location.slash",
-            "Cardinal is not an official source of navigational data. Airport positions and details are approximate and can be out of date."
+            "Cardinal is not an official source of navigational data. Airport positions, airspace, and other details are approximate and can be out of date, and Cardinal does not show NOTAMs or TFRs."
         ),
         (
             "building.columns",
             "Cardinal is not endorsed by or associated with the Virginia Aviation Ambassadors Program or the Virginia Department of Aviation. Your printed passport is the program's record, not this app."
         ),
-        ("checkmark.seal", "Before you fly, check everything against the chart supplement and other approved sources."),
+        (
+            "checkmark.seal",
+            "Plan every flight with the chart supplement or other approved sources."
+        ),
     ]
 
     var body: some View {
@@ -66,6 +69,7 @@ struct UseNoticePoints: View {
         ForEach(points.indices, id: \.self) { i in
             layout {
                 Image(systemName: points[i].icon).font(.title3).foregroundStyle(palette.accent).frame(minWidth: 28)
+                    .accessibilityHidden(true)
                 Text(points[i].text).foregroundStyle(palette.ink).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 4)

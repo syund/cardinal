@@ -1,0 +1,40 @@
+{
+  "configurations" : [
+    {
+      "id" : "5D0A7C34-91BE-4F2A-B6D8-0E4C7A18F3B1",
+      "name" : "Upright",
+      "options" : {}
+    },
+    {
+      "id" : "C27F61E8-3A4D-4B95-8D10-6B9E25F7A0C2",
+      "name" : "Landscape",
+      "options" : {
+        "environmentVariableEntries" : [
+          {
+            "key" : "UI_ORIENTATION",
+            "value" : "landscape"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Cardinal.xcodeproj",
+      "identifier" : "EE9446BBE0C590BF29F60246",
+      "name" : "Cardinal"
+    },
+    "testExecutionOrdering" : "random",
+    "codeCoverage" : false
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Cardinal.xcodeproj",
+        "identifier" : "0A63C8B6EFC9998A6EB82B5B",
+        "name" : "CardinalUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

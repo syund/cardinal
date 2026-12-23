@@ -19,28 +19,35 @@ struct BackupSection: View {
                 item: BackupFile(archive: model.backup(), name: model.exportFilename),
                 preview: SharePreview("\(model.exportFilename).cardinal")
             ) {
-                RowLabel(title: "Send backup", detail: "AirDrop, Messages, or Mail", icon: "square.and.arrow.up")
+                RowLabel(title: "Send Backup", detail: "AirDrop, Messages, or Mail", icon: "square.and.arrow.up")
             }
             Button(action: saveBackup) {
-                RowLabel(title: "Save backup to Files", icon: "folder")
+                RowLabel(title: "Save Backup to Files", icon: "folder")
             }
             .accessibilityIdentifier("export-json")
             Button(action: openBackup) {
-                RowLabel(title: "Import backup", detail: "Open a backup file", icon: "square.and.arrow.down")
+                RowLabel(title: "Import Backup", detail: "Open a backup file", icon: "square.and.arrow.down")
             }
             .accessibilityIdentifier("import")
             Button(action: exportStamps) {
-                RowLabel(title: "Export stamps as CSV", detail: "For Numbers or Excel", icon: "tablecells")
+                RowLabel(title: "Export Stamps as CSV", detail: "For Numbers or Excel", icon: "tablecells")
             }
         } header: {
             Text("Backup")
         } footer: {
-            Text("Backups contain all pilots, stamps, and settings.")
+            Text("A backup holds every pilot and stamp, your home field, and your trip settings.")
         }
         .themedRow()
     }
 
-    private func saveBackup() { exporting = .backup }
+    private func saveBackup() {
+        do {
+            exporting = SettingsExport(file: ExportFile(data: try model.exportData()), contentType: .cardinalBackup)
+        } catch { model.exportFailure = error.localizedDescription }
+    }
     private func openBackup() { importing = true }
-    private func exportStamps() { exporting = .stamps }
+    private func exportStamps() {
+        exporting = SettingsExport(
+            file: ExportFile(data: Data(model.exportCSV().utf8)), contentType: .commaSeparatedText)
+    }
 }

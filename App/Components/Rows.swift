@@ -18,14 +18,18 @@ private struct ThemedRow: ViewModifier {
 }
 
 /// An action row's label: an accent icon, the title in ink, and an optional detail line.
-/// Every tappable list row uses it, so icons are the same color everywhere.
+/// Every tappable list row uses it, so icons are the same color everywhere. A disabled row fades,
+/// except its note, which says why it is disabled and stays readable.
 struct RowLabel: View {
     @Environment(\.palette) private var palette
     @Environment(\.isEnabled) private var enabled
     @Environment(\.dynamicTypeSize) private var typeSize
     let title: LocalizedStringKey
     var detail: LocalizedStringKey? = nil
+    var note: LocalizedStringKey? = nil
     let icon: String
+
+    private var fade: Double { enabled ? 1 : 0.4 }
 
     var body: some View {
         Group {
@@ -43,15 +47,15 @@ struct RowLabel: View {
                 }
             }
         }
-        .opacity(enabled ? 1 : 0.4)
     }
 
-    private var image: some View { Image(systemName: icon).foregroundStyle(palette.accent) }
+    private var image: some View { Image(systemName: icon).foregroundStyle(palette.accent).opacity(fade) }
 
     private var text: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).foregroundStyle(palette.ink)
-            if let detail { Text(detail).font(.caption).foregroundStyle(palette.inkSecondary) }
+            Text(title).foregroundStyle(palette.ink).opacity(fade)
+            if let detail { Text(detail).font(.caption).foregroundStyle(palette.inkSecondary).opacity(fade) }
+            if let note { Text(note).font(.caption).foregroundStyle(palette.inkSecondary) }
         }
     }
 }
@@ -69,6 +73,29 @@ struct IconText: View {
             Image(systemName: icon).imageScale(.small)
             Text(text)
         }
+    }
+}
+
+/// Something a pilot has that an import or a scan takes away, shown before it does.
+struct LossRow: View {
+    @Environment(\.palette) private var palette
+    let title: String
+    var detail: String?
+    var note: LocalizedStringKey?
+    /// Only the stamp's date changes; the stamp stays.
+    var keepsStamp = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: keepsStamp ? "calendar" : "minus.circle.fill")
+                .foregroundStyle(keepsStamp ? palette.warning : palette.error)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).foregroundStyle(palette.ink)
+                if let detail { Text(detail).font(.subheadline).foregroundStyle(palette.inkSecondary) }
+                if let note { Text(note).font(.caption).foregroundStyle(palette.warning) }
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -14,6 +14,10 @@ struct Palette: Equatable {
     let inkSecondary: Color
     let accent: Color
     let secondary: Color
+    /// A caution the pilot should read before relying on a plan. Text, so it meets the same contrast as `ink`.
+    let warning: Color
+    /// Something that blocks the pilot from going on, such as a name already used. Text.
+    let error: Color
     let onAccent: Color
     /// Dividers only. Too faint for anything a person has to see.
     let hairline: Color
@@ -68,28 +72,36 @@ enum AppTheme: String, CaseIterable, Identifiable {
             Palette(
                 background: Color(hex: 0xFAF7F5), card: .white, ink: Color(hex: 0x1B1B1B),
                 inkSecondary: Color(hex: 0x5E5A57), accent: Color(hex: 0xB3122E),
-                secondary: Color(hex: 0x1F4D36), onAccent: .white, hairline: Color(hex: 0xE6DFDA),
+                secondary: Color(hex: 0x1F4D36),
+                warning: Color(hex: 0xAA5D04), error: Color(hex: 0xCD3D11),
+                onAccent: .white, hairline: Color(hex: 0xE6DFDA),
                 outline: Color(hex: 0x8F8884),
                 bronze: Color(hex: 0xA0613A), silver: Color(hex: 0x7D8791), gold: Color(hex: 0xA97F12))
         case .chesapeakeNight:
             Palette(
                 background: Color(hex: 0x0E2433), card: Color(hex: 0x16344A), ink: Color(hex: 0xEAF1F5),
                 inkSecondary: Color(hex: 0x9DB4C3), accent: Color(hex: 0xD4AF6A),
-                secondary: Color(hex: 0x52B8B0), onAccent: Color(hex: 0x0E2433), hairline: Color(hex: 0x24465F),
+                secondary: Color(hex: 0x52B8B0),
+                warning: Color(hex: 0xEF7A37), error: Color(hex: 0xFB6D69),
+                onAccent: Color(hex: 0x0E2433), hairline: Color(hex: 0x24465F),
                 outline: Color(hex: 0x6F8CA0),
                 bronze: Color(hex: 0xD08F5E), silver: Color(hex: 0xC4D0D8), gold: Color(hex: 0xE3BE62))
         case .blueRidgeDusk:
             Palette(
                 background: Color(hex: 0x14213A), card: Color(hex: 0x1D2E50), ink: Color(hex: 0xF4ECE3),
                 inkSecondary: Color(hex: 0xB5B8CC), accent: Color(hex: 0xF4B26A),
-                secondary: Color(hex: 0x8E9BD1), onAccent: Color(hex: 0x14213A), hairline: Color(hex: 0x2C4068),
+                secondary: Color(hex: 0x8E9BD1),
+                warning: Color(hex: 0xEA7644), error: Color(hex: 0xF76874),
+                onAccent: Color(hex: 0x14213A), hairline: Color(hex: 0x2C4068),
                 outline: Color(hex: 0x7D86AD),
                 bronze: Color(hex: 0xD9946A), silver: Color(hex: 0xCDCFDF), gold: Color(hex: 0xEDCB6A))
         case .sectional:
             Palette(
                 background: Color(hex: 0xF2ECD9), card: Color(hex: 0xFBF7EA), ink: Color(hex: 0x22252B),
                 inkSecondary: Color(hex: 0x5D5A4C), accent: Color(hex: 0xA3166F),
-                secondary: Color(hex: 0x1F5FA8), onAccent: .white, hairline: Color(hex: 0xD9D0B4),
+                secondary: Color(hex: 0x1F5FA8),
+                warning: Color(hex: 0xA45404), error: Color(hex: 0xCD2317),
+                onAccent: .white, hairline: Color(hex: 0xD9D0B4),
                 outline: Color(hex: 0x8C8670),
                 bronze: Color(hex: 0x95582F), silver: Color(hex: 0x717983), gold: Color(hex: 0x9C7612))
         }
@@ -104,28 +116,36 @@ enum AppTheme: String, CaseIterable, Identifiable {
             Palette(
                 background: Color(hex: 0xFAF7F5), card: .white, ink: Color(hex: 0x1B1B1B),
                 inkSecondary: Color(hex: 0x585451), accent: Color(hex: 0xA9112B),
-                secondary: Color(hex: 0x1F4D36), onAccent: .white, hairline: Color(hex: 0x999491),
+                secondary: Color(hex: 0x1F4D36),
+                warning: Color(hex: 0x7F4503), error: Color(hex: 0x9A2E0D),
+                onAccent: .white, hairline: Color(hex: 0x999491),
                 outline: Color(hex: 0x7B7572),
                 bronze: Color(hex: 0xA0613A), silver: Color(hex: 0x6F7780), gold: Color(hex: 0x967110))
         case .chesapeakeNight:
             Palette(
                 background: Color(hex: 0x0E2433), card: Color(hex: 0x16344A), ink: Color(hex: 0xEAF1F5),
                 inkSecondary: Color(hex: 0xAFC2CE), accent: Color(hex: 0xDABB80),
-                secondary: Color(hex: 0x82CCC6), onAccent: Color(hex: 0x0E2433), hairline: Color(hex: 0x657D8E),
+                secondary: Color(hex: 0x82CCC6),
+                warning: Color(hex: 0xF5B189), error: Color(hex: 0xFDABA8),
+                onAccent: Color(hex: 0x0E2433), hairline: Color(hex: 0x657D8E),
                 outline: Color(hex: 0x839CAD),
                 bronze: Color(hex: 0xD08F5E), silver: Color(hex: 0xC4D0D8), gold: Color(hex: 0xE3BE62))
         case .blueRidgeDusk:
             Palette(
                 background: Color(hex: 0x14213A), card: Color(hex: 0x1D2E50), ink: Color(hex: 0xF4ECE3),
                 inkSecondary: Color(hex: 0xB7BACD), accent: Color(hex: 0xF4B26A),
-                secondary: Color(hex: 0xB0BADF), onAccent: Color(hex: 0x14213A), hairline: Color(hex: 0x6A7895),
+                secondary: Color(hex: 0xB0BADF),
+                warning: Color(hex: 0xF3AD8F), error: Color(hex: 0xFAA7AE),
+                onAccent: Color(hex: 0x14213A), hairline: Color(hex: 0x6A7895),
                 outline: Color(hex: 0x8C94B6),
                 bronze: Color(hex: 0xD9946A), silver: Color(hex: 0xCDCFDF), gold: Color(hex: 0xEDCB6A))
         case .sectional:
             Palette(
                 background: Color(hex: 0xF2ECD9), card: Color(hex: 0xFBF7EA), ink: Color(hex: 0x22252B),
                 inkSecondary: Color(hex: 0x514E42), accent: Color(hex: 0x931464),
-                secondary: Color(hex: 0x1A4F8B), onAccent: .white, hairline: Color(hex: 0x958E7B),
+                secondary: Color(hex: 0x1A4F8B),
+                warning: Color(hex: 0x793E03), error: Color(hex: 0x971A11),
+                onAccent: .white, hairline: Color(hex: 0x958E7B),
                 outline: Color(hex: 0x76715F),
                 bronze: Color(hex: 0x95582F), silver: Color(hex: 0x6B727C), gold: Color(hex: 0x8F6C10))
         }

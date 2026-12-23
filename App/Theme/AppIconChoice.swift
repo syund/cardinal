@@ -44,8 +44,19 @@ enum AppIconChoice: Hashable {
         guard UIApplication.shared.supportsAlternateIcons else { return }
         let name = iconName(current, themes)
         guard name != UIApplication.shared.alternateIconName else { return }
-        UIApplication.shared.setAlternateIconName(name) { _ in }
+        // iOS refuses a change while it is still making the last one, so changes go one at a time and
+        // the newest choice is looked at again after each.
+        guard !isChanging else { return }
+        isChanging = true
+        UIApplication.shared.setAlternateIconName(name) { error in
+            Task { @MainActor in
+                isChanging = false
+                if error == nil { apply(themes) }
+            }
+        }
     }
+
+    @MainActor private static var isChanging = false
 
     @MainActor
     private static func iconName(_ choice: AppIconChoice, _ themes: ThemeSettings) -> String? {

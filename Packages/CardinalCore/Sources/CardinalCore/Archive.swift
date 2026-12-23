@@ -14,19 +14,23 @@ public struct Archive: Codable, Equatable, Sendable {
     public let format: String
     public let version: Int
     public let exportedAt: Date
+    /// The version of Cardinal that wrote the file, such as "1.1.0". Files from before 1.1.0 lack it.
+    public let appVersion: String?
     public let logbook: Logbook
 
-    public init(logbook: Logbook, exportedAt: Date) {
+    public init(logbook: Logbook, exportedAt: Date, appVersion: String? = nil) {
         self.format = Archive.format
         self.version = Archive.currentVersion
         self.exportedAt = exportedAt
+        self.appVersion = appVersion
         self.logbook = logbook
     }
 }
 
 public enum ArchiveError: Error, Equatable, Sendable {
     case notAnArchive
-    case newerVersion(Int)
+    /// A newer version of Cardinal wrote the file, and this one can't open it.
+    case newerVersion
     case unsupportedVersion(Int)
     case invalid(String)
 }
@@ -50,25 +54,36 @@ public enum ArchiveCodec {
     }
 
     /// Read a backup. Nothing is returned unless the whole file checks out, so a damaged or
-    /// foreign file can be rejected before anything changes.
-    public static func decode(_ data: Data, catalog: Catalog = .standard) throws -> Archive {
+    /// foreign file can be rejected before anything changes. A file that doesn't check out and came
+    /// from a newer version than `appVersion`, the one reading it, is not called damaged: it can
+    /// name an airport, say, that only the newer version knows.
+    public static func decode(
+        _ data: Data, catalog: Catalog = .standard, appVersion: String? = nil
+    ) throws -> Archive {
         struct Header: Decodable {
             let format: String
             let version: Int
+            let appVersion: String?
         }
         guard let header = try? makeDecoder().decode(Header.self, from: data),
             header.format == Archive.format
         else { throw ArchiveError.notAnArchive }
-        guard header.version <= Archive.currentVersion else { throw ArchiveError.newerVersion(header.version) }
+        guard header.version <= Archive.currentVersion else { throw ArchiveError.newerVersion }
         guard header.version >= 1 else { throw ArchiveError.unsupportedVersion(header.version) }
 
-        var archive: Archive
         do {
-            archive = try makeDecoder().decode(Archive.self, from: data)
+            var archive = try makeDecoder().decode(Archive.self, from: data)
             if header.version == 1 { archive = try dropRemovedPilots(from: archive, data) }
-        } catch { throw ArchiveError.invalid(String(describing: error)) }
-        try validate(archive.logbook, catalog: catalog)
-        return archive
+            try validate(archive.logbook, catalog: catalog)
+            return archive
+        } catch {
+            if let appVersion, let writer = header.appVersion,
+                writer.compare(appVersion, options: .numeric) == .orderedDescending
+            {
+                throw ArchiveError.newerVersion
+            }
+            throw error as? ArchiveError ?? .invalid(String(describing: error))
+        }
     }
 
     /// Version 1 kept a removed pilot with `removed: true`. Version 2 has no such pilots, so they
@@ -100,7 +115,7 @@ public enum ArchiveCodec {
             for k in p.museums.keys where catalog.museum(k) == nil { throw ArchiveError.invalid("unknown museum \(k)") }
             guard p.seminar.value >= 0, p.flyIn.value >= 0 else { throw ArchiveError.invalid("negative count") }
         }
-        guard catalog.airport(book.settings.home) != nil else { throw ArchiveError.invalid("unknown home field") }
+        guard catalog.homeField(book.settings.home) != nil else { throw ArchiveError.invalid("unknown home field") }
     }
 }
 
@@ -130,12 +145,13 @@ public enum CSVExport {
         [pilot, kind, id, name, day?.rawValue ?? count.map { "x\($0)" } ?? ""].map(escape).joined(separator: ",")
     }
 
-    /// Quote fields with commas, quotes or line breaks. A leading =, +, - or @ is prefixed with an
-    /// apostrophe so a spreadsheet never runs a pilot's name as a formula.
+    /// Quote fields with commas, quotes or line breaks, looking at scalars since Swift reads CR LF
+    /// as one character. A leading =, +, -, @, tab or line break is prefixed with an apostrophe so
+    /// a spreadsheet never runs a pilot's name as a formula.
     static func escape(_ field: String) -> String {
         var f = field
-        if let first = f.first, "=+-@".contains(first) { f = "'" + f }
-        guard f.contains(where: { ",\"\n\r".contains($0) }) else { return f }
+        if let first = f.unicodeScalars.first, "=+-@\t\n\r".unicodeScalars.contains(first) { f = "'" + f }
+        guard f.unicodeScalars.contains(where: { ",\"\n\r".unicodeScalars.contains($0) }) else { return f }
         return "\"" + f.replacingOccurrences(of: "\"", with: "\"\"") + "\""
     }
 }

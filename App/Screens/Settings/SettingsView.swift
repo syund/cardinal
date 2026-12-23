@@ -24,6 +24,7 @@ struct SettingsView: View {
                 Section("Home field") {
                     HomeFieldPicker()
                 }.themedRow()
+                UnitsSection()
                 GroundVisitSection()
                 ICloudSection(account: account)
                 BackupSection(exporting: $exporting, importing: $importing)
@@ -41,27 +42,20 @@ struct SettingsView: View {
             }
             .task { await account.watch() }
             .task { await tips.load() }
-            // One exporter for both files: on iOS 26 a view's second .fileExporter never opens. The
-            // file is made only while the exporter is open, not every time Settings redraws.
+            // One exporter for both files: on iOS 26 a view's second .fileExporter never opens.
             .fileExporter(
-                isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
-                document: exportFile, contentType: exporting?.contentType ?? .cardinalBackup,
+                isPresented: Binding(whileSet: $exporting),
+                document: exporting?.file, contentType: exporting?.contentType ?? .cardinalBackup,
                 defaultFilename: model.exportFilename
-            ) { _ in }
+            ) { result in
+                if case .failure(let e) = result { model.exportFailure = e.localizedDescription }
+            }
             .fileImporter(isPresented: $importing, allowedContentTypes: UTType.importable) { result in
                 switch result {
                 case .success(let url): model.startImport(from: url)
                 case .failure(let e): model.importFailure = e.localizedDescription
                 }
             }
-        }
-    }
-
-    private var exportFile: ExportFile? {
-        switch exporting {
-        case .backup: (try? model.exportData()).map(ExportFile.init)
-        case .stamps: ExportFile(data: Data(model.exportCSV().utf8))
-        case nil: nil
         }
     }
 }

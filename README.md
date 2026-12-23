@@ -8,9 +8,9 @@ Bronze, Silver and Gold.
 iPhone and iPad.
 
 <p align="center">
-  <img src="docs/images/plan.png" width="250" alt="A Trips plan to reach Silver, with the settings above it and the first day's route below">
-  <img src="docs/images/crew.png" width="250" alt="One trip for three pilots, where each stop shows whose passport it counts for">
-  <img src="docs/images/levels.png" width="250" alt="The Passport with 44 of 66 airports stamped, Bronze reached, and what Silver and Gold take">
+  <img src="docs/images/plan.png" width="250" alt="A Trips plan of five flying days and 31 stops, with what each pilot gains, the first day's route on a map, and buttons to open it in ForeFlight or copy it">
+  <img src="docs/images/crew.png" width="250" alt="Trips with three pilots flying, their home field, and a plan for every field any of them needs">
+  <img src="docs/images/levels.png" width="250" alt="The Passport with 44 of 66 airports stamped, Bronze reached, what Silver and Gold take, and an offer to scan a paper passport">
 </p>
 
 Cardinal is not affiliated with or endorsed by the Virginia Department of Aviation. Your
@@ -20,15 +20,27 @@ printed passport is the official record, and Cardinal is not a flight planning t
 
 - **Plan your stamp flights.** Pick your home field and who's flying. Cardinal finds the fields
   you still need and plans day trips that end at home, or an overnight tour split into days.
-  Plan every field you have left, or just enough for your next level. Each day lists its legs,
-  flying time and fuel, and opens in ForeFlight or copies its route.
+  Plan every field you have left, or just enough for your next level. Each day shows its
+  fields on a map that opens full screen, with its flying time and fuel, its legs a tap away,
+  and opens in ForeFlight or copies its route.
+- **Plan around airspace and wind.** Routes go around prohibited and restricted areas, MOAs and the
+  Washington FRZ. Add your eastbound and westbound altitudes to avoid only the areas between them,
+  and a departure to plan with the forecast wind. Start from any public-use airport in the US.
+  Every figure is an estimate and a plan is a rough guide for choosing stamps: plan the flight
+  itself with the chart supplement or other approved sources.
 - **Fly with friends.** Add each pilot you fly with, and mark one as you. Plan only the fields
   none of you has yet, or every field any of you needs. Each stop shows whose passport it counts
   for.
 - **Track your progress.** See where each pilot stands on Bronze, Silver and Gold: airports, four
   museums, the safety seminar and the fly-in.
-- **Keep the passport.** Log all 66 airports and 9 museums with the date of each stamp, and see
-  them all on a map.
+- **Keep the passport.** Tap the circle beside an airport or museum to stamp it, then tap the
+  stamp to change its date. Log all 66 airports and 9 museums with the date of each stamp, and see
+  them all on a map. Undo a stamp, a date, a count, a scan, or a pilot you added, renamed or
+  removed with the Undo button, or shake the device. An import can't be undone.
+- **Scan your paper passport.** Photograph each open spread, and Cardinal reads the stamps and
+  their handwritten dates on your device, then shows each box beside its photo to check. Add them
+  as a new pilot, or merge them into or over a pilot already here, with every change shown first.
+  Scanning needs an iPhone or iPad with Apple Intelligence turned on, and iOS 27 or later.
 - **Back up.** Save your logbook as a `.cardinal` file to send, keep or import, or export every
   stamp to a CSV.
 - **Sync.** Turn on iCloud sync to use your logbook on all your devices. It's off until you do.
@@ -37,7 +49,10 @@ printed passport is the official record, and Cardinal is not a flight planning t
 ## Privacy
 
 Cardinal has no account, no server, no ads, no analytics and no tracking. Your logbook stays on
-your device, or in your own iCloud if you turn on sync. Details are in [PRIVACY.md](PRIVACY.md).
+your device, or in your own iCloud if you turn on sync. Setting a departure and an altitude asks a
+public weather service for the forecast wind; the request holds an area, altitudes and hours, and no
+pilot or stamp. A scanned passport is read on your device, and its photos are not kept. Details are in
+[PRIVACY.md](PRIVACY.md).
 
 ## About this project
 
@@ -104,4 +119,5 @@ distribute it or part of it, the source of the files you used or changed must be
 under the same terms. You may not sell it or a product built from it. Because of that
 condition, this is a source-available license, not an OSI-approved open source one.
 
-Airport data comes from the FAA and is in the public domain. NOTICE.md has the details.
+Airport and airspace data comes from the FAA and is in the public domain. Forecast winds come from
+Open-Meteo.com (CC BY 4.0). NOTICE.md has the details.

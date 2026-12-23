@@ -57,6 +57,8 @@ struct LevelRail: View {
             }
             .font(detail)
         }
+        // The list starts a row's divider at its last text, here at the far end of a line of marks.
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("level-rail")
     }
@@ -74,6 +76,7 @@ struct LevelRail: View {
                         Image(systemName: status.reached(level) ? "checkmark.seal.fill" : "seal")
                             .foregroundStyle(palette.medal(level))
                             .frame(width: iconSide, height: iconSide)
+                            .accessibilityLabel(status.reached(level) ? "Reached" : "Not reached")
                         Text(level.title).fontWeight(.semibold)
                     }
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
@@ -98,6 +101,7 @@ struct LevelRail: View {
             Image(systemName: done ? "checkmark.circle.fill" : "circle")
                 .foregroundStyle(done ? palette.accent : palette.outline)
                 .frame(width: iconSide, height: iconSide)
+                .accessibilityLabel(done ? "Done" : "Not done")
             Text(text).foregroundStyle(done ? palette.ink : palette.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

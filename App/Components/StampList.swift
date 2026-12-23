@@ -11,7 +11,7 @@ import Observation
 @Observable
 @MainActor
 final class StampList<Place: StampPlace> {
-    /// The place last tapped on the map, or in the list beside it. Its row is tinted and its pin
+    /// The place last tapped on the map, or in the list beside it. Its row is marked and its pin
     /// ringed, and it's where the list lands after the map closes or the Duo folds.
     var picked: String?
     /// The stamped place whose date is open.

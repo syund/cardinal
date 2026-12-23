@@ -144,6 +144,21 @@ struct PlannerTests {
         #expect(planner.plan().isEmpty)
     }
 
+    @Test(arguments: [
+        (Coordinate(lat: 37.05, lon: -77.9), "37.0500N/077.9000W"),
+        (Coordinate(lat: 8.5, lon: -122.45678), "08.5000N/122.4568W"),
+        (Coordinate(lat: -33.9, lon: 151.2), "33.9000S/151.2000E"),
+    ])
+    func foreFlightWaypoint(_ c: Coordinate, _ text: String) {
+        #expect(ForeFlight.waypoint(c) == text)
+    }
+
+    @Test func foreFlightURLKeepsWaypointsReadable() {
+        #expect(
+            ForeFlight.url(route: ["KHEF", "37.0500N/077.9000W", "KRIC"])?.absoluteString
+                == "foreflightmobile://maps/search?q=KHEF+37.0500N/077.9000W+KRIC")
+    }
+
     @Test func foreFlightURL() {
         #expect(
             ForeFlight.url(route: ["KHEF", "8W2", "KRIC"])?.absoluteString
@@ -167,5 +182,33 @@ struct PlanReportTests {
         #expect(r.gains[0].airportsAfter == 66)
         #expect(r.days.last?.legs.last?.isReturn == true)
         #expect(r.days.flatMap(\.legs).compactMap(\.newStampNumber).last == 66)
+    }
+
+    struct Numbers: Sendable, CustomTestStringConvertible {
+        let typed: [Double]
+        let used: [Double]
+        var testDescription: String { "\(typed)" }
+    }
+
+    /// Airspeed, fuel burn, minutes per stop, hours a day and altitude, as typed and as planned with.
+    @Test(arguments: [
+        Numbers(typed: [110, 9.5, 25, 5, 6500], used: [110, 9.5, 25, 5, 6500]),
+        Numbers(typed: [0, 0, 0, 0, 0], used: [110, 0, 25, 5, 0]),
+        Numbers(typed: [-1, -1, -1, -1, -1], used: [40, 0, 25, 1, 0]),
+        Numbers(
+            typed: [.infinity, .infinity, .infinity, .infinity, .infinity], used: [1_000, 10_000, 1_440, 24, 60_000]),
+        Numbers(typed: [.nan, .nan, .nan, .nan, .nan], used: [110, 0, 25, 5, 0]),
+    ])
+    func aPlanUsesOnlyNumbersItCanFly(_ n: Numbers) throws {
+        var o = PlanOptions()
+        (o.tas, o.gph, o.groundMinutes) = (n.typed[0], n.typed[1], n.typed[2])
+        (o.budgetHours, o.eastAltitudeFeet) = (n.typed[3], n.typed[4])
+        let u = o.usable
+        #expect([u.tas, u.gph, u.groundMinutes, u.budgetHours, u.eastAltitudeFeet] == n.used)
+        #expect(u.usable == u)
+        let planner = try #require(
+            Planner(catalog: .standard, crew: [Pilot(name: "Riley", at: t0)], home: "0V4", options: o))
+        #expect(planner.options == u)
+        #expect(planner.report().airborneMinutes.isFinite)
     }
 }

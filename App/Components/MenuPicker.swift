@@ -48,17 +48,3 @@ struct MenuPicker<Value: Hashable, Options: View>: View {
         }
     }
 }
-
-/// The home field, used by Trips and Settings.
-struct HomeFieldPicker: View {
-    @Environment(AppModel.self) private var model
-
-    var body: some View {
-        @Bindable var model = model
-        MenuPicker("Home field", selection: $model.homeID, value: Text(Self.label(model.home))) {
-            ForEach(model.catalog.airportsAToZ) { Text(Self.label($0)).tag($0.id) }
-        }
-    }
-
-    private static func label(_ a: Airport) -> String { "\(a.id) — \(a.name)" }
-}

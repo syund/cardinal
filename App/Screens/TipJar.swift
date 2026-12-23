@@ -78,6 +78,8 @@ final class TipStore {
             case .pending: outcome = .waitingForApproval
             case .cancelled: break
             }
+        } catch StoreKitError.userCancelled {
+            // Closing a sign-in or payment sheet can arrive as an error.
         } catch {
             outcome = .failed
         }
@@ -112,6 +114,7 @@ final class TipStore {
 struct TipJarSection: View {
     @Environment(\.palette) private var palette
     @Environment(\.purchase) private var purchase
+    @Environment(\.dynamicTypeSize) private var typeSize
     let store: TipStore
 
     var body: some View {
@@ -127,7 +130,11 @@ struct TipJarSection: View {
                         "Cardinal is free. A tip is optional and helps cover the yearly cost of keeping it on the App Store. Tips unlock nothing."
                     )
                     .font(.footnote).foregroundStyle(palette.inkSecondary)
-                    HStack(spacing: 8) {
+                    // At accessibility text sizes the prices stack, so none breaks across lines.
+                    let layout =
+                        typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+                    layout {
                         ForEach(store.offers) { offer in
                             Button {
                                 Task {
@@ -151,7 +158,7 @@ struct TipJarSection: View {
                     case .waitingForApproval:
                         Text("Waiting for approval.").font(.footnote).foregroundStyle(palette.inkSecondary)
                     case .failed:
-                        Text("The tip didn't go through. You weren't charged.")
+                        Text("The App Store couldn't finish the tip.")
                             .font(.footnote).foregroundStyle(palette.inkSecondary)
                     case nil: EmptyView()
                     }

@@ -42,6 +42,16 @@ Aviation Administration's airport data, which is a work of the US government and
 public domain. The list of airports and museums in the program follows the Virginia
 Department of Aviation's published Aviation Ambassadors Program materials.
 
+In the same folder, `homes.json` (public-use airports) and `airspace.json` (MOAs, restricted and
+prohibited areas) come from the Federal Aviation Administration's data, `frz.json` (the Washington
+FRZ and SFRA) from Title 14 of the Code of Federal Regulations and FAA notices, and
+`virginia.json` (the outline of Virginia) from the US Census Bureau. They too are works of the US
+government and in the public domain.
+
+The forecast winds the app downloads are NOAA's, provided by
+[Open-Meteo.com](https://open-meteo.com/) under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). None are in this repository.
+
 ## Trademarks
 
 Cardinal is not affiliated with or endorsed by the Virginia Department of Aviation.

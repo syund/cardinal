@@ -17,6 +17,12 @@ enum Metrics {
     static let gutter: CGFloat = 20
     /// The leading column when a screen shows two side by side.
     static let column: CGFloat = 380
+    /// How far below the title two scrolling columns start.
+    static let columnTop: CGFloat = 8
+    /// How far above the bottom the scroll bars of two columns end. iOS keeps a bar at the screen's
+    /// edge clear of its rounded corner and lets the other run on to the bottom, so both end here,
+    /// above any corner.
+    static let barEnd: CGFloat = 60
     /// Two columns need this much width: an iPad, or the iPhone Duo unfolded. Below it, one list.
     static func fitsTwoColumns(_ width: CGFloat) -> Bool { width >= 700 }
 }
@@ -90,7 +96,8 @@ extension View {
         if #available(iOS 26, *) { scrollEdgeEffectStyle(.soft, for: .top) } else { self }
     }
 
-    /// The page color, with the theme's scenery in the band under the title.
+    /// The page color, with the theme's scenery in the band under the title, and the bar in the
+    /// theme's light or dark mode.
     func themedBackdrop() -> some View { modifier(ThemedBackdrop()) }
 }
 
@@ -121,6 +128,7 @@ private struct ThemedBackdrop: ViewModifier {
                 }
                 .ignoresSafeArea()
             }
+            .themedBar()
     }
 }
 

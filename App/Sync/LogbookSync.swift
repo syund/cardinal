@@ -39,8 +39,10 @@ final class LogbookSync: CKSyncEngineDelegate {
     @ObservationIgnored private var saved: Saved
     @ObservationIgnored private var replica: SyncReplica
     @ObservationIgnored private var engine: CKSyncEngine!
-    /// Called with the merged logbook after a change from iCloud.
-    @ObservationIgnored private let adopt: (Logbook) -> Void
+    /// Called with the merged logbook after every event, and returns whether the device has it
+    /// saved. While it doesn't, the sync state isn't written either, so a relaunch fetches and
+    /// merges the same changes again.
+    @ObservationIgnored private let adopt: (Logbook) -> Bool
     /// Called when the user deleted Cardinal's iCloud data.
     @ObservationIgnored private let dataWasDeleted: () -> Void
     /// Called when iCloud signed out or another Apple Account signed in. This sync is then done.
@@ -51,7 +53,7 @@ final class LogbookSync: CKSyncEngineDelegate {
     @ObservationIgnored private var stopped = false
 
     init(
-        logbook: Logbook, stateURL: URL, adopt: @escaping (Logbook) -> Void, dataWasDeleted: @escaping () -> Void,
+        logbook: Logbook, stateURL: URL, adopt: @escaping (Logbook) -> Bool, dataWasDeleted: @escaping () -> Void,
         accountChanged: @escaping () -> Void
     ) {
         self.stateURL = stateURL
@@ -62,6 +64,8 @@ final class LogbookSync: CKSyncEngineDelegate {
             (try? Data(contentsOf: stateURL)).flatMap { try? JSONDecoder().decode(Saved.self, from: $0) } ?? Saved()
         saved = loaded
         replica = SyncReplica(logbook: logbook, shadow: Self.shadow(loaded.shadow))
+        // The replica may have taken in what the file lacks.
+        if replica.logbook != logbook { writeState() }
         start()
     }
 
@@ -88,7 +92,11 @@ final class LogbookSync: CKSyncEngineDelegate {
             database: database, stateSerialization: saved.engineState,
             delegate: self)
         engine = CKSyncEngine(config)
-        engine.state.add(pendingDatabaseChanges: [.saveZone(CKRecordZone(zoneID: zoneID))])
+        // Only a first sync makes the zone. Making it at every launch would bring back one the user
+        // deleted in iCloud settings, and with it everything they deleted.
+        if saved.engineState == nil {
+            engine.state.add(pendingDatabaseChanges: [.saveZone(CKRecordZone(zoneID: zoneID))])
+        }
         reconcile()
     }
 
@@ -111,21 +119,21 @@ final class LogbookSync: CKSyncEngineDelegate {
         engine.state.add(pendingRecordZoneChanges: Array(want.subtracting(have)))
     }
 
-    /// Writes what the engine and the replica know, after the logbook itself is saved.
     private func commit() {
-        adopt(replica.logbook)
         writeState()
         reconcile()
     }
 
+    /// Writes what the engine and the replica know, after the logbook itself is saved.
     private func writeState() {
+        guard adopt(replica.logbook) else { return }
         saved.shadow = Dictionary(uniqueKeysWithValues: replica.shadow.map { ($0.key.name, $0.value) })
         do {
             try FileManager.default.createDirectory(
                 at: stateURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try JSONEncoder().encode(saved).write(to: stateURL, options: .atomic)
         } catch {
-            status = .failed(String(localized: "Couldn't save sync state: \(error.localizedDescription)"))
+            status = .failed(String(localized: "Couldn't save what was synced. \(error.localizedDescription)"))
         }
     }
 
@@ -213,6 +221,8 @@ final class LogbookSync: CKSyncEngineDelegate {
             }
         case .fetchedRecordZoneChanges(let e):
             fetched(e)
+        case .didFetchRecordZoneChanges(let e):
+            if let error = e.error { failure = SaveFailure(error).message }
         case .sentRecordZoneChanges(let e):
             sent(e)
         case .willFetchChanges, .willSendChanges:
@@ -276,7 +286,7 @@ final class LogbookSync: CKSyncEngineDelegate {
             case .zoneDeletedByUser:
                 zoneDeletedByUser = true
             case .engineRetries:
-                break
+                failure = SaveFailure.engineRetries.message
             case .stop(let message):
                 failure = message
                 retry = false
@@ -303,7 +313,6 @@ final class LogbookSync: CKSyncEngineDelegate {
         if retry {
             commit()
         } else {
-            adopt(replica.logbook)
             writeState()  // Nothing is re-queued, so a failing record cannot loop. The next edit retries.
         }
     }
@@ -324,6 +333,15 @@ enum SaveFailure: Equatable {
     /// Show this in Settings and stop sending until the next edit, so a failing record can't loop.
     case stop(String)
 
+    /// What Settings says while the problem lasts. Nil for one that Cardinal settles by itself.
+    var message: String? {
+        switch self {
+        case .conflict, .deletedOnServer, .zoneLost, .zoneDeletedByUser: nil
+        case .engineRetries: String(localized: "Couldn't reach iCloud. Cardinal will try again.")
+        case .stop(let message): message
+        }
+    }
+
     static let mergeFailed = String(
         localized: "Couldn't merge a change from iCloud. Update Cardinal on your other devices.")
 
@@ -337,7 +355,9 @@ enum SaveFailure: Equatable {
             .operationCancelled:
             self = .engineRetries
         case .quotaExceeded: self = .stop(String(localized: "Your iCloud storage is full."))
-        default: self = .stop(error.localizedDescription)
+        default:
+            self = .stop(
+                String(localized: "iCloud refused a change (error \(error.errorCode)). Your next change tries again."))
         }
     }
 }

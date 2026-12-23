@@ -11,6 +11,7 @@ import SwiftUI
 /// pilot can be marked as the one this device belongs to.
 struct ImportRosterRow: View {
     @Environment(\.palette) private var palette
+    @Environment(\.dynamicTypeSize) private var typeSize
     let line: ImportPlan.Line
     @Binding var plan: ImportPlan
     var focusedName: FocusState<String?>.Binding
@@ -39,7 +40,7 @@ struct ImportRosterRow: View {
                             .submitLabel(.done)
                             .focused(focusedName, equals: id)
                             .accessibilityIdentifier("import-name-\(id)")
-                            .fixedSize()
+                            .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
                         Image(systemName: "pencil").font(.caption).foregroundStyle(.secondary)
                             .onTapGesture { focusedName.wrappedValue = id }
                             .accessibilityHidden(true)
@@ -48,7 +49,9 @@ struct ImportRosterRow: View {
                     }
                     if isMe { MeBadge() }
                 }
-                Text(plan.caption(line)).font(.caption).foregroundStyle(.secondary)
+                let removes = line.airportsRemoved + line.museumsRemoved > 0
+                Text(plan.caption(line)).font(.caption)
+                    .foregroundStyle(removes ? palette.warning : palette.inkSecondary)
                 if clash { ImportProblem(text: "Name already used") }
                 if line.name.isEmpty { ImportProblem(text: "Needs a name") }
             }
@@ -68,12 +71,13 @@ struct ImportRosterRow: View {
 /// Why the import can't go ahead yet, under the row it concerns.
 private struct ImportProblem: View {
     let text: LocalizedStringKey
+    @Environment(\.palette) private var palette
 
     var body: some View {
         HStack(spacing: 4) {
             Image(systemName: "exclamationmark.circle.fill")
             Text(text)
         }
-        .font(.caption.weight(.semibold)).foregroundStyle(.red)
+        .font(.caption.weight(.semibold)).foregroundStyle(palette.error)
     }
 }

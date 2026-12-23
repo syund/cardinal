@@ -67,7 +67,7 @@ struct StampMap: View {
                 }
                 ForEach(pins) { p in
                     Annotation(p.label, coordinate: p.coordinate) {
-                        mark(p, isPicked: picked == p.id)
+                        PinMark(stamped: p.stamped, symbol: p.symbol, isPicked: picked == p.id)
                             .opacity(faded.contains(p.id) && picked != p.id ? 0.3 : 1)
                             .animation(.snappy, value: picked == p.id)
                             // Taps go to the map, which picks the nearest pin; see below.
@@ -104,15 +104,24 @@ struct StampMap: View {
                 })
         }
     }
+}
 
-    @ViewBuilder private func mark(_ p: StampPin, isPicked: Bool) -> some View {
-        let size: CGFloat = p.symbol == nil ? (isPicked ? 22 : 14) : (isPicked ? 34 : 26)
+/// The pin every map draws: an airport's dot or a museum's badge, filled once it's stamped.
+struct PinMark: View {
+    @Environment(\.palette) private var palette
+    let stamped: Bool
+    /// A museum shows its building; an airport is a plain dot.
+    var symbol: String?
+    var isPicked = false
+
+    var body: some View {
+        let size: CGFloat = symbol == nil ? (isPicked ? 22 : 14) : (isPicked ? 34 : 26)
         ZStack {
-            Circle().fill(p.stamped ? palette.accent : palette.card)
+            Circle().fill(stamped ? palette.accent : palette.card)
             Circle().stroke(isPicked ? palette.ink : palette.accent, lineWidth: isPicked ? 3 : 2)
-            if let s = p.symbol {
-                Image(systemName: s).font(.system(size: size * 0.45, weight: .bold))
-                    .foregroundStyle(p.stamped ? palette.onAccent : palette.accent)
+            if let symbol {
+                Image(systemName: symbol).font(.system(size: size * 0.45, weight: .bold))
+                    .foregroundStyle(stamped ? palette.onAccent : palette.accent)
             }
         }
         .frame(width: size, height: size)

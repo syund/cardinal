@@ -34,12 +34,15 @@ struct SchemaTests {
         var b = Logbook(pilots: [a])
         var plan = PlanOptions()
         plan.sittingOut = ["p1"]
+        plan.avoidMOAs = false
+        plan.eastAltitudeFeet = 5500
+        plan.westAltitudeFeet = 6500
         b.settings = Settings(home: "KRIC", plan: plan, groundVisits: ["KFYJ": true], updatedAt: at(9))
         return b
     }
 
     @Test func encodedArchiveFollowsTheSchemaAndUsesEveryField() throws {
-        let data = try ArchiveCodec.encode(Archive(logbook: full(), exportedAt: at(100)))
+        let data = try ArchiveCodec.encode(Archive(logbook: full(), exportedAt: at(100), appVersion: "1.1.0"))
         var check = Checker(root: try schema())
         try check.validate(JSONSerialization.jsonObject(with: data), against: ["$ref": "#"], at: "$")
         #expect(check.errors == [])
@@ -53,9 +56,9 @@ struct SchemaTests {
         #expect(check.errors == [])
     }
 
-    /// A version 1 backup as the reference web tracker wrote it. The app still reads it.
-    @Test func versionOneServerBackupReadsInTheApp() throws {
-        let archive = try ArchiveCodec.decode(try fixtureData("server-backup"))
+    /// The app still reads version 1 backups.
+    @Test func versionOneBackupReadsInTheApp() throws {
+        let archive = try ArchiveCodec.decode(try fixtureData("backup-v1"))
         #expect(archive.logbook.pilots.map(\.name) == ["Riley", "Jordan"])
         #expect(archive.logbook.pilots[1].has(.museum, "udvar"))
     }

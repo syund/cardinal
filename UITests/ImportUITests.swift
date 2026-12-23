@@ -6,7 +6,7 @@
 
 import XCTest
 
-/// The import sheet passes the person's choices to the import, and Send backup opens the share
+/// The import sheet passes the person's choices to the import, and Send Backup opens the share
 /// sheet with the backup file. ImportPlanTests covers what each choice does; ExportImportTests
 /// covers damaged files and the backup's contents.
 @MainActor
@@ -23,8 +23,10 @@ final class ImportUITests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(atPath: path) }
         let app = XCUIApplication.cardinal(["-importFile", path])
 
+        // The button ends the sheet's list, which loads rows as they scroll into view: on the iPhone
+        // Duo's cover screen it starts out of sight.
         let confirm = app.buttons["import-confirm"]
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        app.scroll(to: confirm)
         XCTAssertFalse(confirm.isEnabled, "two pilots on a clean device: pick who is me first")
         app.buttons["import-me-\(Self.jordan)"].tap()
 
@@ -34,22 +36,24 @@ final class ImportUITests: XCTestCase {
         name.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
         let old = name.value as? String ?? ""
         name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count) + "Samantha\n")
+        app.scroll(to: confirm)
         XCTAssertTrue(confirm.isEnabled)
         confirm.tap()
 
-        XCTAssertTrue(confirm.waitForNonExistence(timeout: 5), "the import sheet closes")
-        let khef = app.buttons["airport-KHEF"]
+        XCTAssertTrue(confirm.disappears(within: 5), "the import sheet closes")
+        let khef = app.row("airport-KHEF")
         app.scroll(to: khef)
         XCTAssertEqual(khef.value as? String, "not stamped", "the app opens on Jordan, who has no KHEF stamp")
         app.openTab("Crew")
-        XCTAssertEqual(app.buttons["me-\(Self.jordan)"].label, "Jordan, you")
+        XCTAssertTrue(app.descendants(matching: .any)["me-badge-\(Self.jordan)"].exists, "Jordan is marked as me")
         XCTAssertEqual(app.textFields["name-\(Self.riley)"].value as? String, "Samantha", "the new name is kept")
 
-        // The share sheet runs outside the app and the test can't close it, so it goes last.
+        // The share sheet runs outside the app and the test can't close it, so it goes last. On a
+        // simulator that has just started, iOS can take over 10 seconds to fill it.
         app.openTab("Settings")
-        let send = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send backup'")).firstMatch
+        let send = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Send Backup'")).firstMatch
         app.scroll(to: send)
         send.tap()
-        XCTAssertTrue(app.showing(".cardinal").waitForExistence(timeout: 10), "the share sheet names the backup file")
+        XCTAssertTrue(app.showing(".cardinal").appears(within: 30), "the share sheet names the backup file")
     }
 }

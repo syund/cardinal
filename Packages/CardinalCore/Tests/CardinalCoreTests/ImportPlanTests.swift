@@ -244,4 +244,120 @@ struct ImportPlanTests {
         #expect(Set(synced.airports.filter { !$0.value.removed }.keys) == ["KHEF", "KRIC"])
         #expect(synced.seminar.value == 0)
     }
+
+    @Test func whatAnOverwriteTakesIsListed() {
+        let day = CalendarDay(rawValue: "2026-09-05")!
+        let other = CalendarDay(rawValue: "2026-10-12")!
+        var here = pilot("a1", "Riley", ["KHEF"], at: 10)
+        here.setStamp(.airport, "KROA", stamped: true, day: day, at: at(10))
+        here.setStamp(.airport, "KRIC", stamped: true, day: day, at: at(10))
+        here.setStamp(.museum, "m1", stamped: true, at: at(10))
+        here.setSeminar(3, at: at(10))
+        here.setFlyIn(1, at: at(10))
+        var old = pilot("a1", "Riley", ["KHEF", "KJYO"])
+        old.setStamp(.airport, "KROA", stamped: true, day: other, at: at(5))
+        old.setSeminar(1, at: at(5))
+        old.setFlyIn(2, at: at(5))
+        var plan = ImportPlan(current: Logbook(pilots: [here]), incoming: Logbook(pilots: [old]), me: "a1")
+        #expect(plan.roster[0].losses.isEmpty, "a merge takes nothing that is newer here")
+        plan.choices[0].destination = .overwrite("a1")
+        #expect(
+            plan.roster[0].losses == [
+                .stamp(.airport("KRIC"), day: day), .date(.airport("KROA"), from: day, to: other),
+                .stamp(.museum("m1"), day: nil), .count(.seminar, from: 3, to: 1),
+            ])
+    }
+
+    // MARK: iCloud delivers while the choices are on screen
+
+    @Test func aPilotWhoArrivesMeanwhileIsKept() {
+        let device = Logbook(pilots: [pilot("b1", "Pat", ["KROA"], at: 100)])
+        var plan = ImportPlan(current: device, incoming: backup(), me: "b1")
+        var now = device
+        now.pilots[0].setStamp(.airport, "KJYO", stamped: true, at: at(150))
+        now.pilots.append(pilot("c1", "Alex", ["KCHO"], at: 120))
+        plan.update(current: now)
+        let book = plan.apply(at: at(200)).logbook
+        #expect(book.pilots.map(\.name) == ["Pat", "Alex", "Riley", "Dana"])
+        #expect(book.pilots[0].has(.airport, "KJYO"))
+    }
+
+    @Test func aPilotOfTheBackupWhoArrivesMeanwhileIsNotAddedTwice() {
+        var plan = ImportPlan(current: freshDevice(), incoming: backup(), me: "b1")
+        plan.me = .backup("a1")
+        plan.update(current: Logbook(pilots: [pilot("a1", "Riley", ["KJYO"], at: 120)]))
+        let (book, me) = plan.apply(at: at(200))
+        #expect(book.pilots.map(\.id) == ["a1", "a2"])
+        #expect(Set(book.pilots[0].airports.keys) == ["KHEF", "KRIC", "KJYO"])
+        #expect(me == "a1")
+    }
+
+    /// Riley here is chosen for the backup's Riley when iCloud replaces them with that very pilot.
+    @Test(arguments: [ImportPlan.Destination.merge("b1"), .overwrite("b1")])
+    func aPilotOfTheBackupWhoReplacesTheChosenOneIsNotAddedTwice(_ chosen: ImportPlan.Destination) {
+        let device = Logbook(pilots: [pilot("b1", "Riley", ["KROA"], at: 100)])
+        var plan = ImportPlan(current: device, incoming: backup(), me: "b1")
+        plan.choices[0].destination = chosen
+        plan.update(current: Logbook(pilots: [pilot("a1", "Riley", ["KJYO"], at: 120)]))
+        #expect(plan.choices[0].destination == .merge("a1"))
+        let book = plan.apply(at: at(200)).logbook
+        #expect(book.pilots.map(\.id) == ["a1", "a2"])
+        #expect(Set(book.pilots[0].airports.keys) == ["KHEF", "KRIC", "KJYO"], "nothing that arrived is removed")
+    }
+
+    @Test func aBackupPilotWhoseChoiceIsGoneComesInAsNew() {
+        let device = Logbook(pilots: [pilot("b1", "Pat", at: 100), pilot("b2", "Riley", ["KROA"], at: 100)])
+        var plan = ImportPlan(current: device, incoming: backup(), me: "b1")
+        #expect(plan.choices[0].destination == .merge("b2"))
+        plan.update(current: Logbook(pilots: [device.pilots[0]]))
+        #expect(plan.choices[0].destination == .new)
+        #expect(plan.apply(at: at(200)).logbook.pilots.map(\.id) == ["b1", "a1", "a2"])
+    }
+
+    @Test func aNameAndSettingsThatArriveMeanwhileAreSuggestedInstead() {
+        let device = Logbook(pilots: [pilot("a1", "Riley", at: 1), pilot("a2", "Dana", at: 1)])
+        var plan = ImportPlan(current: device, incoming: backup(), me: "a1")
+        #expect(plan.useBackupSettings)
+        plan.choices[1].name = "Dana K"
+        var latest = device
+        latest.pilots[0].rename("Robert", at: at(100))
+        latest.pilots[1].rename("Daniela", at: at(100))
+        latest.settings = Settings(home: "KROA", updatedAt: at(100))
+        plan.update(current: latest)
+        #expect(plan.choices.map(\.name) == ["Robert", "Dana K"], "a name typed in the sheet stays")
+        let book = plan.apply(at: at(200)).logbook
+        #expect(book.pilots.map(\.name) == ["Robert", "Dana K"])
+        #expect(book.settings.home == "KROA")
+    }
+
+    @Test func settingsPickedInTheSheetStayPicked() {
+        let device = Logbook(pilots: [pilot("a1", "Riley", at: 1)])
+        var plan = ImportPlan(current: device, incoming: backup(), me: "a1")
+        plan.useBackupSettings = false
+        var latest = device
+        latest.pilots[0].rename("Robert", at: at(20))
+        plan.update(current: latest)
+        #expect(!plan.useBackupSettings)
+    }
+
+    /// Another device's clock may be ahead, so what it wrote can be dated after this import.
+    @Test func whatAnImportWritesBeatsWhatItReplaces() {
+        var here = pilot("a1", "Riley", ["KROA"], at: 300)
+        here.setSeminar(3, at: at(300))
+        let device = Logbook(pilots: [here], settings: Settings(home: "KROA", updatedAt: at(300)))
+        let incoming = Logbook(
+            pilots: [pilot("a1", "Riley", ["KHEF"])], settings: Settings(home: "KHEF", updatedAt: at(10)))
+        var plan = ImportPlan(current: device, incoming: incoming, me: "a1")
+        plan.choices[0].destination = .overwrite("a1")
+        plan.useBackupSettings = true
+        let book = plan.apply(at: at(200)).logbook
+        #expect(device.merged(with: book) == book)
+        #expect(book.settings.home == "KHEF")
+    }
+
+    @Test func aStartingPilotStampedMeanwhileIsKept() {
+        var plan = ImportPlan(current: freshDevice(), incoming: backup(), me: "b1")
+        plan.update(current: Logbook(pilots: [pilot("b1", "Me", ["KJYO"], at: 100)]))
+        #expect(plan.apply(at: at(200)).logbook.pilots.map(\.id) == ["b1", "a1", "a2"])
+    }
 }

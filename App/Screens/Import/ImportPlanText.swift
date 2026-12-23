@@ -10,11 +10,16 @@ import Foundation
 /// The import sheet's wording for the plan's choices, rows and problems.
 extension ImportPlan {
     func title(_ d: Destination) -> String {
+        Self.title(d) { devicePilot($0)?.name }
+    }
+
+    /// The same words wherever pilots come in, from a backup or a scan.
+    static func title(_ d: Destination, name: (String) -> String?) -> String {
         switch d {
-        case .skip: String(localized: "Don't import")
-        case .new: String(localized: "Add as new pilot")
-        case .merge(let x): String(localized: "Merge with \(devicePilot(x)?.name ?? String(localized: "pilot"))")
-        case .overwrite(let x): String(localized: "Overwrite \(devicePilot(x)?.name ?? String(localized: "pilot"))")
+        case .skip: String(localized: "Don't Import")
+        case .new: String(localized: "Add as New Pilot")
+        case .merge(let x): String(localized: "Merge into \(name(x) ?? String(localized: "pilot"))")
+        case .overwrite(let x): String(localized: "Overwrite \(name(x) ?? String(localized: "pilot"))")
         }
     }
 
@@ -39,14 +44,15 @@ extension ImportPlan {
         case .backup: return String(localized: "New · \(Self.stats(line.airports, line.museums))")
         case .merged where !line.changed:
             return String(localized: "Unchanged · \(Self.stats(line.airports, line.museums))")
-        case .merged:
+        case .merged, .overwritten:
             let airports = Self.withChange(
                 String(localized: "\(line.airports) airports"), added: line.airportsAdded, removed: line.airportsRemoved
             )
             let museums = Self.withChange(
                 String(localized: "\(line.museums) museums"), added: line.museumsAdded, removed: line.museumsRemoved)
-            return String(localized: "After merge · \(airports) · \(museums)")
-        case .overwritten: return String(localized: "After overwrite · \(Self.stats(line.airports, line.museums))")
+            return line.source == .merged
+                ? String(localized: "After merge · \(airports) · \(museums)")
+                : String(localized: "After overwrite · \(airports) · \(museums)")
         }
     }
 
@@ -54,7 +60,7 @@ extension ImportPlan {
         switch issue {
         case .noPilots: String(localized: "Choose at least one pilot to import.")
         case .blankName: String(localized: "Give every pilot a name.")
-        case .duplicateName(let n): String(localized: "Two pilots are named \(n). Rename one, or pick Merge with \(n).")
+        case .duplicateName(let n): String(localized: "Two pilots are named \(n). Rename one, or pick Merge into \(n).")
         case .noMe: String(localized: "Tap the circle by your name.")
         }
     }
@@ -73,7 +79,7 @@ extension ImportPlan {
     private func devicePilot(_ id: String) -> Pilot? { current.pilots.first { $0.id == id } }
 
     /// "34 airports (+30)": the total after a merge, and what changes.
-    private static func withChange(_ total: String, added: Int, removed: Int) -> String {
+    static func withChange(_ total: String, added: Int, removed: Int) -> String {
         let change = [added > 0 ? "+\(added)" : nil, removed > 0 ? "−\(removed)" : nil].compactMap { $0 }
         return change.isEmpty ? total : "\(total) (\(change.joined(separator: ", ")))"
     }

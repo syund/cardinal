@@ -11,24 +11,54 @@ import SwiftUI
 struct StampSheet<Place: StampPlace>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.palette) private var palette
     let place: Place
     @State private var date = Date.now
+    /// The sheet opens just tall enough for the calendar and the remove button; the grabber
+    /// still opens it to full height.
+    @State private var contentHeight: CGFloat = 540
+    @State private var chromeHeight: CGFloat = 100
+    @State private var detent = PresentationDetent.height(640)
+
+    private var fitHeight: CGFloat { contentHeight + chromeHeight }
+
+    private var calendar: some View {
+        DatePicker("Date stamped", selection: $date, in: ...Date.now, displayedComponents: .date)
+            .datePickerStyle(.graphical)
+    }
+
+    private var removeButton: some View {
+        Button(role: .destructive) {
+            model.removeStamp(Place.kind, place.id)
+            dismiss()
+        } label: {
+            Label("Remove Stamp", systemImage: "xmark.circle").frame(maxWidth: .infinity, minHeight: 34)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("remove-stamp")
+    }
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 16) {
-                DatePicker("Date stamped", selection: $date, in: ...Date.now, displayedComponents: .date)
-                    .datePickerStyle(.graphical)
-                Button(role: .destructive) {
-                    model.removeStamp(Place.kind, place.id)
-                    dismiss()
-                } label: {
-                    Label("Remove stamp", systemImage: "xmark.circle").frame(maxWidth: .infinity, minHeight: 34)
+            ScrollView {
+                VStack(spacing: 16) {
+                    calendar
+                    removeButton
                 }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("remove-stamp")
+                .padding([.horizontal, .bottom])
+                .onGeometryChange(for: CGFloat.self) {
+                    $0.size.height
+                } action: {
+                    contentHeight = $0
+                }
             }
-            .padding()
+            .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) {
+                $0.safeAreaInsets.top + $0.safeAreaInsets.bottom
+            } action: {
+                chromeHeight = $0
+            }
+            .themedBar()
             .navigationTitle(place.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -48,7 +78,13 @@ struct StampSheet<Place: StampPlace>: View {
                 }
             }
         }
-        .presentationDetents([.large])
+        .presentationDetents([.height(fitHeight), .large], selection: $detent)
+        .presentationDragIndicator(.visible)
+        // The theme's card color, so the sheet looks like part of the theme and not the system's gray.
+        .presentationBackground(palette.card)
+        .onChange(of: fitHeight) { old, new in
+            if detent == .height(old) { detent = .height(new) }
+        }
         .onAppear { if let d = model.selected.day(Place.kind, place.id)?.date() { date = d } }
     }
 }

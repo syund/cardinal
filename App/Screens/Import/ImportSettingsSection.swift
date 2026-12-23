@@ -17,8 +17,8 @@ struct ImportSettingsSection: View {
         let homes = here != there
         Section("Home field and trip settings") {
             Picker("Home field and trip settings", selection: $plan.useBackupSettings) {
-                Text(homes ? "Keep \(here)" : "Keep current").tag(false)
-                Text(homes ? "Use \(there)" : "Use backup's").tag(true)
+                Text(homes ? "Keep \(here)" : "Keep Current").tag(false)
+                Text(homes ? "Use \(there)" : "Use Backup's").tag(true)
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("import-settings")

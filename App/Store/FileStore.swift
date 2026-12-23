@@ -23,7 +23,7 @@ struct FileStore {
         /// The file is not a logbook. It was moved aside, not deleted.
         case damaged(movedTo: URL)
         /// The file is there but can't be read now, such as before the first unlock after a
-        /// restart. It is left alone.
+        /// restart, or is damaged and can't be moved aside. It is left alone.
         case unreadable
     }
 
@@ -37,14 +37,20 @@ struct FileStore {
         } catch {
             let aside = url.deletingLastPathComponent()
                 .appendingPathComponent("logbook-damaged-\(Int(Date().timeIntervalSince1970)).json")
-            try? FileManager.default.moveItem(at: url, to: aside)
+            do { try FileManager.default.moveItem(at: url, to: aside) } catch { return .unreadable }
             return .damaged(movedTo: aside)
         }
     }
 
     func save(_ book: Logbook, at now: Date) throws {
         try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-        let data = try ArchiveCodec.encode(Archive(logbook: book, exportedAt: now))
+        let data = try ArchiveCodec.encode(
+            Archive(logbook: book, exportedAt: now, appVersion: Bundle.main.shortVersion))
         try data.write(to: url, options: .atomic)
     }
+}
+
+extension Bundle {
+    /// The app's version, such as "1.1.0".
+    var shortVersion: String? { infoDictionary?["CFBundleShortVersionString"] as? String }
 }

@@ -54,7 +54,19 @@ public struct ImportPlan: Equatable, Sendable {
         /// Stamps gained and lost by the device pilot this line takes over.
         public var airportsAdded = 0, airportsRemoved = 0
         public var museumsAdded = 0, museumsRemoved = 0
+        /// What the import takes from that pilot, for the person to see before they agree to it.
+        public var losses: [Loss] = []
         public var id: Entry { entry }
+    }
+
+    /// Something the device pilot has now and won't have after the import.
+    public enum Loss: Hashable, Sendable {
+        /// A stamp, with the date it has.
+        case stamp(PassportPlace, day: CalendarDay?)
+        /// A stamp's date, replaced by the backup's, which may be none.
+        case date(PassportPlace, from: CalendarDay, to: CalendarDay?)
+        /// Some of the seminars or fly-ins counted.
+        case count(PassportPlace, from: Int, to: Int)
     }
 
     public enum Issue: Hashable, Sendable {
@@ -64,7 +76,7 @@ public struct ImportPlan: Equatable, Sendable {
         case noMe
     }
 
-    public let current: Logbook
+    public private(set) var current: Logbook
     public let incoming: Logbook
     public var choices: [Choice]
     public var useBackupSettings: Bool
@@ -72,7 +84,7 @@ public struct ImportPlan: Equatable, Sendable {
     public var me: Entry?
 
     /// A fresh install's lone pilot with nothing stamped. The backup's pilots take its place.
-    public let placeholder: String?
+    public private(set) var placeholder: String?
 
     public init(current: Logbook, incoming: Logbook, me currentMe: String) {
         self.current = current
@@ -100,8 +112,44 @@ public struct ImportPlan: Equatable, Sendable {
             }
             return Choice(pilot: p, destination: .new, name: p.name)
         }
-        useBackupSettings = incoming.settings.updatedAt > current.settings.updatedAt
+        useBackupSettings = Self.suggestsBackupSettings(incoming, over: current)
         me = empty ? nil : .device(currentMe)
+    }
+
+    /// Takes in what changed on this device since the plan was made: iCloud can deliver pilots and
+    /// stamps while the choices are on screen, and applying the plan must keep them. A pilot of the
+    /// backup who has arrived meanwhile gets the backup's stamps instead of being added twice, and
+    /// one whose choice was a pilot who has gone comes in as a new pilot. A name and settings the
+    /// person has left as suggested are suggested again from what is here now.
+    public mutating func update(current latest: Logbook) {
+        let old = current
+        let had = Set(old.pilots.map(\.id))
+        let namesLeft = choices.map { $0.name == suggestedName(for: $0, in: old) }
+        if useBackupSettings == Self.suggestsBackupSettings(incoming, over: old) {
+            useBackupSettings = Self.suggestsBackupSettings(incoming, over: latest)
+        }
+        current = latest
+        if let id = placeholder, latest.pilots.first(where: { $0.id == id })?.isEmpty != true { placeholder = nil }
+        let here = Set(latest.pilots.map(\.id))
+        for i in choices.indices where choices[i].included {
+            let id = choices[i].id
+            if here.contains(id) && !had.contains(id) {
+                choices[i].destination = .merge(id)
+            } else if let x = target(choices[i]), !here.contains(x) {
+                choices[i].destination = .new
+            }
+        }
+        for i in choices.indices where namesLeft[i] { choices[i].name = suggestedName(for: choices[i], in: latest) }
+    }
+
+    /// The newer name of the backup's pilot and the pilot here they match, or the backup's.
+    private func suggestedName(for c: Choice, in book: Logbook) -> String {
+        let match = book.pilots.first { $0.id == target(c) ?? c.id }
+        return match.map { $0.merged(with: c.pilot).name } ?? c.pilot.name
+    }
+
+    private static func suggestsBackupSettings(_ backup: Logbook, over here: Logbook) -> Bool {
+        backup.settings.updatedAt > here.settings.updatedAt
     }
 
     // MARK: Reading the plan
@@ -147,11 +195,26 @@ public struct ImportPlan: Equatable, Sendable {
                     changed: p.airports != local.airports || p.museums != local.museums
                         || p.seminar != local.seminar || p.flyIn != local.flyIn,
                     airportsAdded: a.added, airportsRemoved: a.removed,
-                    museumsAdded: m.added, museumsRemoved: m.removed)
+                    museumsAdded: m.added, museumsRemoved: m.removed, losses: losses(from: local, to: p))
             }
             out.append(line)
         }
         return out
+    }
+
+    private func losses(from old: Pilot, to new: Pilot) -> [Loss] {
+        let places = StampKind.allCases.flatMap { kind in old[keyPath: kind.stamps].keys.sorted().map(kind.place) }
+        let stamps = places.compactMap { place -> Loss? in
+            guard old.has(place) else { return nil }
+            guard new.has(place) else { return .stamp(place, day: old.day(place)) }
+            guard let day = old.day(place), new.day(place) != day else { return nil }
+            return .date(place, from: day, to: new.day(place))
+        }
+        let counts = [
+            (PassportPlace.seminar, old.seminar.value, new.seminar.value),
+            (.flyIn, old.flyIn.value, new.flyIn.value),
+        ].filter { $0.1 > $0.2 }.map { Loss.count($0.0, from: $0.1, to: $0.2) }
+        return stamps + counts
     }
 
     /// The pilot who will be "me". It follows a device pilot into the backup pilot combined with
@@ -206,24 +269,22 @@ public struct ImportPlan: Equatable, Sendable {
         for c in included {
             var p = c.pilot
             var slot = pilots.endIndex
-            if let x = target(c) {
-                if let i = pilots.firstIndex(where: { $0.id == x }) {
-                    if pilots.contains(where: { $0.id == p.id }) {
-                        // The same pilot: the one here takes the stamps.
-                        p = combine(pilots.remove(at: i), c, at: now)
-                    } else {
-                        // The device's pilot takes the backup's id, so later imports in either
-                        // direction line up, and the old id is gone.
-                        p = combine(pilots[i].copy(id: p.id, createdAt: p.createdAt), c, at: now)
-                        pilots.remove(at: i)
-                    }
-                    slot = i
+            if let x = target(c), let i = pilots.firstIndex(where: { $0.id == x }) {
+                if pilots.contains(where: { $0.id == p.id }) {
+                    // The same pilot: the one here takes the stamps.
+                    p = combine(pilots.remove(at: i), c, at: now)
+                } else {
+                    // The device's pilot takes the backup's id, so later imports in either
+                    // direction line up, and the old id is gone.
+                    p = combine(pilots[i].copy(id: p.id, createdAt: p.createdAt), c, at: now)
+                    pilots.remove(at: i)
                 }
+                slot = i
             } else if pilots.contains(where: { $0.id == p.id }) {
                 p = p.copy(id: Pilot.makeID())
             }
             let name = c.name.trimmed
-            if p.name != name { p.rename(name, at: now) }
+            if p.name != name { p.rename(name, at: Self.time(now, after: p.updatedAt)) }
             pilots.insert(p, at: slot)
             resultID[c.id] = p.id
         }
@@ -231,7 +292,9 @@ public struct ImportPlan: Equatable, Sendable {
         let chosen = useBackupSettings ? incoming.settings : current.settings
         let other = useBackupSettings ? current.settings : incoming.settings
         var settings = chosen
-        if other.updatedAt >= chosen.updatedAt && other != chosen { settings.updatedAt = now }
+        if other.updatedAt >= chosen.updatedAt && other != chosen {
+            settings.updatedAt = Self.time(now, after: other.updatedAt)
+        }
 
         let me: String
         switch resolvedMe {
@@ -244,8 +307,15 @@ public struct ImportPlan: Equatable, Sendable {
 
     /// The device pilot after the backup pilot in `c` goes into them.
     private func combine(_ local: Pilot, _ c: Choice, at now: Date) -> Pilot {
+        let now = Self.time(now, after: local.latestChange)
         if case .overwrite = c.destination { return local.overwritten(with: c.pilot, at: now) }
         return local.adding(c.pilot, at: now)
+    }
+
+    /// `now`, or a second after `last` when another device's clock was ahead of this one's, so what
+    /// the import writes beats what it replaces.
+    private static func time(_ now: Date, after last: Date) -> Date {
+        last < now ? now : last.addingTimeInterval(1)
     }
 }
 

@@ -19,7 +19,7 @@ struct PassportView: View {
 
     var body: some View {
         StampScreen(
-            title: "Passport", mapTitle: "Map", searchPrompt: "Airport or identifier",
+            title: "Passport", mapTitle: "Airports Map", searchPrompt: "Airport or identifier",
             search: $search, places: model.catalog.airports, order: order
         ) {
             rows
@@ -33,6 +33,17 @@ struct PassportView: View {
             Section {
                 PilotPicker()
                 LevelRail(status: model.status)
+                // Where a pilot starting out looks first. Ready, it is a tip that stays through the
+                // first stamps by hand until closed or used; otherwise a row saying why, while the
+                // pilot has no stamps.
+                if model.selected.isEmpty || PassportDateChecker.availability == .ready {
+                    ScanPassportRow(
+                        title: "Scan Your Paper Passport",
+                        detail: "Add the stamps you already have from photos of its pages.",
+                        identifier: "passport-scan",
+                        tip: ScanPassportTip()
+                    ) { .merge(model.selectedID) }
+                }
             }.themedRow()
             Section {
                 Picker("Sort", selection: $sort) {
@@ -83,6 +94,7 @@ struct PassportView: View {
 
 struct AirportRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(UnitSettings.self) private var units
     @Environment(\.palette) private var palette
     let airport: Airport
 
@@ -106,7 +118,7 @@ struct AirportRow: View {
                 if a.id == model.home.id {
                     IconText("Home", icon: "house.fill").font(.caption).foregroundStyle(palette.inkSecondary)
                 } else {
-                    Text("\(Int(Geo.nm(model.home, a).rounded())) nm").font(.caption).foregroundStyle(
+                    Text(units.distance(nm: Geo.nm(model.home, a))).font(.caption).foregroundStyle(
                         palette.inkSecondary)
                 }
             }

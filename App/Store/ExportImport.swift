@@ -64,10 +64,8 @@ enum ImportFailure: LocalizedError {
         switch self {
         case .unreadable: String(localized: "Couldn't read that file.")
         case .archive(.notAnArchive): String(localized: "That isn't a Cardinal backup.")
-        case .archive(.newerVersion(let v)):
-            String(
-                localized:
-                    "This backup came from a newer version of Cardinal (format \(v)). Update Cardinal to open it.")
+        case .archive(.newerVersion):
+            String(localized: "This backup came from a newer version of Cardinal. Update Cardinal to open it.")
         case .archive(.unsupportedVersion(let v)): String(localized: "Cardinal can't open backup format \(v).")
         case .archive(.invalid(let why)): String(localized: "The backup looks damaged (\(why)). Nothing was changed.")
         }
@@ -77,7 +75,9 @@ enum ImportFailure: LocalizedError {
 extension AppModel {
     /// The whole logbook, or just these pilots, as a backup.
     func backup(pilots ids: Set<String>? = nil) -> Archive {
-        Archive(logbook: ids.map { logbook.including(pilots: $0) } ?? logbook, exportedAt: now)
+        Archive(
+            logbook: ids.map { logbook.including(pilots: $0) } ?? logbook, exportedAt: now,
+            appVersion: Bundle.main.shortVersion)
     }
 
     func exportData() throws -> Data { try ArchiveCodec.encode(backup()) }
@@ -124,7 +124,7 @@ extension AppModel {
 
     func prepareImport(data: Data) throws -> PendingImport {
         do {
-            let archive = try ArchiveCodec.decode(data, catalog: catalog)
+            let archive = try ArchiveCodec.decode(data, catalog: catalog, appVersion: Bundle.main.shortVersion)
             return PendingImport(
                 exportedAt: archive.exportedAt,
                 plan: ImportPlan(current: logbook, incoming: archive.logbook, me: meID))

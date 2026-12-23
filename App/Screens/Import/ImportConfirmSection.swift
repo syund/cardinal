@@ -9,17 +9,16 @@ import SwiftUI
 
 /// The import button, and the first thing stopping it.
 struct ImportConfirmSection: View {
-    @Environment(AppModel.self) private var model
     @Environment(\.palette) private var palette
-    @Environment(\.dismiss) private var dismiss
     let plan: ImportPlan
+    let importPilots: () -> Void
 
     var body: some View {
         let issues = plan.issues
         let count = plan.choices.count(where: \.included)
         Section {
             Button(action: importPilots) {
-                Text("Import \(count) pilots")
+                Text("Import \(count) Pilots")
                     .font(.headline)
                     .foregroundStyle(palette.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 34)
@@ -32,14 +31,9 @@ struct ImportConfirmSection: View {
         } header: {
             // "Who is you" is already asked under the roster.
             if let first = issues.first(where: { $0 != .noMe }) {
-                Text(ImportPlan.message(first)).foregroundStyle(palette.accent).font(.subheadline.weight(.semibold))
+                Text(ImportPlan.message(first)).foregroundStyle(palette.error).font(.subheadline.weight(.semibold))
                     .textCase(nil)
             }
         }
-    }
-
-    private func importPilots() {
-        model.applyImport(plan)
-        dismiss()
     }
 }

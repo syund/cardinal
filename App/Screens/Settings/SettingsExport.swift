@@ -7,8 +7,7 @@
 import UniformTypeIdentifiers
 
 /// The file Settings is saving to Files.
-enum SettingsExport {
-    case backup, stamps
-
-    var contentType: UTType { self == .backup ? .cardinalBackup : .commaSeparatedText }
+struct SettingsExport {
+    let file: ExportFile
+    let contentType: UTType
 }

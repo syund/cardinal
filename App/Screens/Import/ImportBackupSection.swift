@@ -9,6 +9,7 @@ import SwiftUI
 
 /// The backup's pilots, each with where it goes.
 struct ImportBackupSection: View {
+    @Environment(\.palette) private var palette
     @Binding var plan: ImportPlan
     let exportedAt: Date
     /// Menus beside the names when the sheet is wide, under them otherwise.
@@ -25,9 +26,10 @@ struct ImportBackupSection: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(c.pilot.name).font(.headline)
                         Text(ImportPlan.stats(c.pilot.airportCount, c.pilot.museumCount))
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.caption).foregroundStyle(palette.inkSecondary)
                     }
-                    .fixedSize()
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
                     if wide { Spacer(minLength: 8) }
                     ImportDestinationMenu(choice: $c, plan: plan)
                 }

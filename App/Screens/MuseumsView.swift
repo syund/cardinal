@@ -9,12 +9,14 @@ import SwiftUI
 
 struct MuseumsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(UnitSettings.self) private var units
     @Environment(\.palette) private var palette
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var search = ""
 
     var body: some View {
         StampScreen(
-            title: "Museums", mapTitle: "Museums map", searchPrompt: "Museum, town, or field",
+            title: "Museums", mapTitle: "Museums Map", searchPrompt: "Museum, town, or field",
             search: $search, places: model.catalog.museums, order: matches.map(\.id)
         ) {
             if search.isEmpty { progress }
@@ -82,16 +84,24 @@ struct MuseumsView: View {
         _ title: LocalizedStringResource, id: String, value: Int, set: @escaping (Int) -> Void, done: Bool,
         note: LocalizedStringResource?
     ) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                .font(.title3).foregroundStyle(palette.accent)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                if let note { Text(note).font(.caption).foregroundStyle(palette.inkSecondary) }
+        // At accessibility text sizes the count and its buttons go under the title.
+        let large = typeSize.isAccessibilitySize
+        let layout =
+            large ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
+            HStack(spacing: 10) {
+                Image(systemName: done ? "checkmark.circle.fill" : "circle")
+                    .font(.title3).foregroundStyle(palette.accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                    if let note { Text(note).font(.caption).foregroundStyle(palette.inkSecondary) }
+                }
             }
-            Spacer()
-            if value > 0 { Text("\(value)×").foregroundStyle(palette.accent).bold() }
-            CountStepper(value: value, set: set)
+            if !large { Spacer() }
+            HStack(spacing: 10) {
+                if value > 0 { Text("\(value)×").foregroundStyle(palette.accent).bold() }
+                CountStepper(value: value, set: set)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityValue("\(value)")
@@ -134,6 +144,7 @@ private struct CountStepper: View {
 
 struct MuseumRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(UnitSettings.self) private var units
     @Environment(\.palette) private var palette
     let museum: Museum
 
@@ -146,8 +157,8 @@ struct MuseumRow: View {
                 if let a = model.anchors[m.id] {
                     IconText(
                         a.isDrive
-                            ? "Drive \(Int(a.distanceSM.rounded())) sm from \(a.field.id)"
-                            : "Fly to \(a.field.id) · \(a.hop)",
+                            ? "Drive \(units.distance(statuteMiles: a.distanceSM)) from \(a.field.id)"
+                            : "Fly to \(a.field.id) · \(a.hop(units))",
                         icon: a.isDrive ? "car.fill" : "airplane"
                     )
                     .font(.caption).foregroundStyle(a.isDrive ? palette.secondary : palette.inkSecondary)
@@ -164,7 +175,9 @@ struct MuseumRow: View {
 
 extension MuseumAnchor {
     /// "on the field", or the rounded ground distance.
-    var hop: String {
-        isOnField ? String(localized: "on the field") : String(localized: "\(Int(distanceSM.rounded())) sm by ground")
+    @MainActor func hop(_ units: UnitSettings) -> String {
+        isOnField
+            ? String(localized: "on the field")
+            : String(localized: "\(units.distance(statuteMiles: distanceSM)) by ground")
     }
 }

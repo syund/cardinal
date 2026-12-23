@@ -7,9 +7,11 @@
 import SwiftUI
 
 /// A number in the trip settings. The whole row takes a tap and opens the keyboard. The unit
-/// stays beside the value.
+/// stays beside the value. At accessibility text sizes the title sits above the value so neither
+/// is cut off.
 struct PlanNumberRow: View {
     @Environment(\.palette) private var palette
+    @Environment(\.dynamicTypeSize) private var typeSize
     let title: LocalizedStringKey
     let unit: LocalizedStringKey
     let id: String
@@ -28,14 +30,19 @@ struct PlanNumberRow: View {
     }
 
     var body: some View {
-        HStack {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout())
+        layout {
             Text(title)
-            Spacer()
-            TextField(title, value: $value, format: .number)
-                .keyboardType(.decimalPad).multilineTextAlignment(.trailing).frame(maxWidth: 70)
-                .focused(focused, equals: id)
-                .accessibilityIdentifier("plan-\(id)")
-            Text(unit).foregroundStyle(palette.inkSecondary).frame(minWidth: 34, alignment: .leading)
+            if !stacked { Spacer() }
+            HStack {
+                TextField(title, value: $value, format: .number.precision(.fractionLength(0...1)))
+                    .keyboardType(.decimalPad).multilineTextAlignment(stacked ? .leading : .trailing)
+                    .frame(maxWidth: stacked ? .infinity : 70)
+                    .focused(focused, equals: id)
+                    .accessibilityIdentifier("plan-\(id)")
+                Text(unit).foregroundStyle(palette.inkSecondary).frame(minWidth: 34, alignment: .leading)
+            }
         }
         .frame(minHeight: 44)
         .contentShape(.rect)

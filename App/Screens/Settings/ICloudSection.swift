@@ -33,10 +33,14 @@ struct ICloudSection: View {
     }
 
     private var detail: Text {
-        guard let sync = model.sync else { return Text("Share your pilots and stamps with your other devices.") }
+        guard let sync = model.sync else {
+            return Text("Keeps your pilots, stamps, and trip settings the same on all your devices.")
+        }
         switch sync.status {
         case .syncing: return Text("Syncing…")
-        case .synced(let date): return Text("Last synced \(date.formatted(date: .omitted, time: .shortened))")
+        case .synced(let date):
+            let isToday = Calendar.current.isDateInToday(date)
+            return Text("Last synced \(date.formatted(date: isToday ? .omitted : .abbreviated, time: .shortened))")
         case .failed(let message): return Text(verbatim: message)
         }
     }

@@ -15,14 +15,17 @@ struct RouteButtons: View {
     @State private var copied = false
 
     var body: some View {
-        if hasForeFlight, let url = ForeFlight.url(route: day.route) {
+        if hasForeFlight, let url = ForeFlight.url(route: day.flownRoute) {
             Link(destination: url) { RouteButtonLabel(title: "ForeFlight", icon: "arrow.up.forward.app") }
-                .buttonStyle(.bordered).accessibilityIdentifier("foreflight-\(day.number)")
+                .buttonStyle(.bordered).accessibilityLabel("Open day \(day.number)'s route in ForeFlight")
+                .accessibilityIdentifier("foreflight-\(day.number)")
         }
         Button(action: copy) {
             RouteButtonLabel(title: copied ? "Copied" : "Copy", icon: copied ? "checkmark" : "doc.on.doc")
         }
-        .buttonStyle(.bordered).accessibilityIdentifier("copy-\(day.number)")
+        .buttonStyle(.bordered)
+        .accessibilityLabel(copied ? "Copied" : "Copy day \(day.number)'s route")
+        .accessibilityIdentifier("copy-\(day.number)")
         .sensoryFeedback(.success, trigger: copied) { _, new in new }
         .task(id: copied) {
             guard copied else { return }
@@ -32,7 +35,7 @@ struct RouteButtons: View {
     }
 
     private func copy() {
-        UIPasteboard.general.string = ForeFlight.text(route: day.route)
+        UIPasteboard.general.string = ForeFlight.text(route: day.flownRoute)
         copied = true
     }
 }
@@ -47,5 +50,7 @@ private struct RouteButtonLabel: View {
             Image(systemName: icon).font(.subheadline.weight(.semibold)).frame(width: 18, height: 18)
             Text(title)
         }
+        // With the button's own edges around it, a full-size target.
+        .frame(minHeight: 30)
     }
 }

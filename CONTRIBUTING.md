@@ -41,11 +41,12 @@ failure names the input.
 
 The maintainer does not merge a change that breaks one of these.
 
-- **Nothing leaves the device unless the user sends it.** No server, no accounts, no
-  analytics, no network requests of our own. The only exception is iCloud sync, which is off
-  until the user turns it on and stays in that user's private iCloud database. Update
-  [PRIVACY.md](PRIVACY.md) and `App/PrivacyInfo.xcprivacy` with any change to what is stored or
-  where it goes.
+- **Nothing from the logbook leaves the device unless the user sends it.** No server, no
+  accounts, no analytics. Cardinal makes no network request except two: iCloud sync, which is
+  off until the user turns it on and stays in that user's private iCloud database, and the
+  forecast wind read, which the user starts by setting a departure and carries places, altitudes
+  and hours, nothing from the logbook. Update [PRIVACY.md](PRIVACY.md) and
+  `App/PrivacyInfo.xcprivacy` with any change to what is stored or where it goes.
 - **No third-party dependencies.**
 - **A stamp is never lost or brought back by a merge.** Every stamp keeps its own
   `updatedAt`, and a removal leaves a dated tombstone. `Logbook.merged(with:)` stays
@@ -56,10 +57,13 @@ The maintainer does not merge a change that breaks one of these.
   `Packages/CardinalCore/Schema/cardinal-backup.schema.json` change together;
   `SchemaTests` fails when they drift.
 - **Airport positions come from the FAA.** Run `Tools/check_catalog.py` instead of editing
-  positions by hand. Display-only nudges for the map go in `MapOffsets`.
-- **The planner matches the recorded plans** in `Fixtures/plans.json`. If a catalog change
-  makes the planner tests fail, say so in the pull request; the maintainer re-records the
-  plans.
+  positions by hand. Display-only nudges for the map go in `MapOffsets`. The same goes for the
+  home fields (`Tools/extract_homes.py`), the airspace (`Tools/extract_airspace.py`) and the
+  outline of Virginia (`Tools/extract_virginia.py`): run the script, read the diff, and do not
+  edit `homes.json`, `airspace.json`, `frz.json` or `virginia.json` by hand.
+- **The planner matches the recorded plans** in `Fixtures/plans.json` when it plans with no
+  airspace and no wind, which is how the tests run it. If a catalog change makes the planner
+  tests fail, say so in the pull request; the maintainer re-records the plans.
 
 ## Code style
 

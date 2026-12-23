@@ -17,7 +17,7 @@ struct ImportRosterSection: View {
         let needsMe = plan.issues.contains(.noMe)
         Section {
             ForEach(plan.roster) { ImportRosterRow(line: $0, plan: $plan, focusedName: focusedName) }
-            if plan.roster.isEmpty { Text("No pilots").foregroundStyle(.secondary) }
+            if plan.roster.isEmpty { Text("No pilots").foregroundStyle(palette.inkSecondary) }
         } header: {
             Text("On this device after import")
         } footer: {

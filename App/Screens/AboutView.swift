@@ -27,14 +27,21 @@ struct AboutView: View {
             }.themedRow()
             Section("Privacy") {
                 Text(
-                    "Your logbook lives on this device and in your own device backups. Cardinal has no server and no analytics. Nothing leaves the device unless you export a file or turn on iCloud sync, which keeps your data in your own iCloud account."
+                    "Your logbook lives on this device and in your own device backups. Cardinal has no server and no analytics. Nothing from it leaves the device unless you export a file or turn on iCloud sync, which keeps your data in your own iCloud account."
                 )
-                Link("Privacy policy", destination: Self.privacyPolicy)
+                Link("Privacy Policy", destination: Self.privacyPolicy)
+            }.themedRow()
+            Section("Winds") {
+                Text(
+                    "When you set a departure and an altitude, Cardinal asks Open-Meteo for the forecast wind from NOAA's GFS model. The request holds places, altitudes and hours.\n\nWeather data by Open-Meteo.com (CC BY 4.0). Airspace and airport data from the FAA."
+                )
+                Link("Open-Meteo.com", destination: URL(string: "https://open-meteo.com/")!)
             }.themedRow()
             Section {
                 LabeledContent("Version", value: Self.version)
-                Link("Help and feedback", destination: Self.support)
-                Link("Source code", destination: Self.source)
+                LabeledContent("FAA airspace data", value: AirspaceData.edited)
+                Link("Help and Feedback", destination: Self.support)
+                Link("Source Code", destination: Self.source)
             } footer: {
                 Text(
                     "Cardinal's source code is available under the Mozilla Public License 2.0 with the Commons Clause.")
@@ -53,9 +60,8 @@ struct AboutView: View {
 
     /// "1.0.0 (10)": the build tells two uploads of one version apart in a bug report.
     private static var version: String {
-        let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? ""
-        let build = info?["CFBundleVersion"] as? String ?? ""
+        let short = Bundle.main.shortVersion ?? ""
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
         return build.isEmpty ? short : "\(short) (\(build))"
     }
 }

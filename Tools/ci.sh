@@ -9,10 +9,11 @@
 #
 #   xcodegen   Install the pinned XcodeGen release into $RUNNER_TEMP, checked against its SHA-256,
 #              and add it to the job's PATH.
-#   simulator [IOS [KIND]]
-#              Print an xcodebuild destination for a simulator of KIND, iPhone (the default) or
-#              iPad: the newest iOS, or the newest runtime whose version starts with IOS, such as
-#              18.6. IOS may be empty: `simulator "" iPad`.
+#   simulator [IOS [NAME]]
+#              Print an xcodebuild destination for a simulator whose name starts with NAME
+#              ("iPhone" by default, never the iPhone Duo unless NAME names it): the newest iOS, or
+#              the newest runtime whose version starts with IOS, such as 18.6. IOS may be empty:
+#              `simulator "" iPad`.
 #   boot ID    Boot simulator ID with its first-boot background jobs disabled, and return.
 #   quiet ID   Wait for simulator ID to finish booting, then stop its first-boot background jobs.
 #   log ID SINCE FILE
@@ -31,7 +32,8 @@ die() { echo "error: $*" >&2; exit 1; }
 # and the build and the tests crawl beside them. Each iOS version runs its own mix, so the list
 # covers iOS 18, 26 and 27, and `quiet` removes the ones running on the version at hand. Cardinal
 # uses none of them. Never list a job the tests need: accessibility, testmanagerd, runningboardd,
-# SpringBoard, lsd, installd, nsurlsessiond, mobileassetd, maps (geod) or sharing.
+# SpringBoard, lsd, installd, nsurlsessiond, mobileassetd, maps (geod) or sharing. Nor gamed: with
+# it gone, XCTest waits 10 seconds for it each time a UI test launches the app.
 first_boot_jobs="
 com.apple.PosterBoard com.apple.chronod com.apple.knowledgeconstructiond com.apple.amsengagementd
 com.apple.mediaanalysisd com.apple.mediaanalysisd.service com.apple.photoanalysisd
@@ -43,7 +45,7 @@ com.apple.modelmanagerd com.apple.contacts.postersyncd com.apple.assetsd com.app
 com.apple.cloudphotod com.apple.managedassetsd com.apple.homed com.apple.weatherd com.apple.triald
 com.apple.icloudmailagent com.apple.email.maild com.apple.ScreenTimeAgent
 com.apple.ManagedSettingsAgent com.apple.healthd com.apple.healthappd com.apple.fitcore
-com.apple.fitnesscoachingd com.apple.gamed com.apple.newsd com.apple.familycircled
+com.apple.fitnesscoachingd com.apple.newsd com.apple.familycircled
 com.apple.findmy.findmylocated com.apple.remindd com.apple.passd com.apple.financed
 com.apple.SafariBookmarksSyncAgent com.apple.WebBookmarks.webbookmarksd com.apple.itunescloudd
 com.apple.AssetCacheLocatorService com.apple.businessservicesd com.apple.SetStoreUpdateService
@@ -74,7 +76,11 @@ standard = re.compile(r"\.iOS-(\d+(?:-\d+)*)$")
 version = lambda r: [int(n) for n in standard.search(r).group(1).split("-")]
 want = sys.argv[1].split(".") if sys.argv[1] else []
 ios = sorted((r for r in runtimes if standard.search(r) and [str(n) for n in version(r)][:len(want)] == want), key=version)
-devices = [d for r in reversed(ios) for d in runtimes[r] if d["name"].startswith(sys.argv[2])]
+# From iOS 27.3 the iPhone Duo is in the standard runtime too. Its cover screen has layouts of its
+# own, so a plain "iPhone" never picks it; ask for it by name.
+name = sys.argv[2]
+fits = lambda d: d["name"].startswith(name) and ("Duo" in name or "Duo" not in d["name"])
+devices = [d for r in reversed(ios) for d in runtimes[r] if fits(d)]
 print(devices[0]["udid"] if devices else "")' "${1:-}" "${2:-iPhone}")"
   [ -n "$id" ] || die "no ${2:-iPhone} simulator for iOS ${1:-(any)} is available"
   echo "platform=iOS Simulator,id=$id"
@@ -87,32 +93,30 @@ cmd_boot() {
 }
 
 # Disabling a job at boot doesn't stop all of them, so once the device has booted, each listed job
-# that is loaded on it is removed. Each call is bounded; a job that doesn't go is logged and left.
+# that is loaded on it is removed. One shell on the device removes them all: starting a command on
+# the device costs far more than the removal. It is the Mac's shell, which drops the DYLD_ROOT_PATH
+# that a simulator's programs need. iOS can start a removed job again.
 cmd_quiet() {
   start=$(date +%s)
   within 900 xcrun simctl bootstatus "$id" -b > /dev/null || echo "the simulator still isn't booted after 15 minutes"
   echo "booted after $(($(date +%s) - start)) s"
-  # Just after a first boot the device can be too busy to list its jobs in time, so it asks again.
-  loaded=""
+  # Just after a first boot the device can be too busy to answer in time, so it asks again.
+  removed=""
   for attempt in 1 2 3; do
-    loaded="$(within 60 xcrun simctl spawn "$id" launchctl list 2>/dev/null | awk 'NR > 1 { print $3 }' | tr '\n' ' ')"
-    [ -n "$loaded" ] && break
+    # shellcheck disable=SC2016,SC2086
+    removed="$(within 120 xcrun simctl spawn "$id" /bin/sh -c '
+      export DYLD_ROOT_PATH="$SIMULATOR_ROOT"
+      loaded=" $(launchctl list | while read -r _ _ label; do printf "%s " "$label"; done)"
+      for job in "$@"; do
+        case "$loaded" in *" $job "*) launchctl remove "$job" && printf "%s " "${job#com.apple.}" ;; esac
+      done' sh $first_boot_jobs 2>/dev/null)" || true
+    [ -n "$removed" ] && break
   done
-  if [ -z "$loaded" ]; then
-    echo "could not list the simulator's jobs in 3 tries after $(($(date +%s) - start)) s; removed none"
-    return
+  if [ -n "$removed" ]; then
+    echo "removed $removed after $(($(date +%s) - start)) s"
+  else
+    echo "removed no jobs in 3 tries after $(($(date +%s) - start)) s"
   fi
-  loaded=" $loaded "
-  removed="" left=""
-  for job in $first_boot_jobs; do
-    case "$loaded" in *" $job "*) ;; *) continue ;; esac
-    if within 20 xcrun simctl spawn "$id" launchctl remove "$job" 2>/dev/null; then
-      removed="$removed ${job#com.apple.}"
-    else
-      left="$left ${job#com.apple.}"
-    fi
-  done
-  echo "removed$removed after $(($(date +%s) - start)) s${left:+; could not remove$left}"
 }
 
 # Writes the simulated device's system log from $since to now to $out, compressed. A screen
@@ -124,7 +128,7 @@ cmd_log() {
   echo "wrote $out ($(du -h "$out" | cut -f1)), the simulator's log since $since"
 }
 
-[ $# -ge 1 ] && [ $# -le 4 ] || die "usage: Tools/ci.sh xcodegen | simulator [IOS [KIND]] | boot ID | quiet ID | log ID SINCE FILE"
+[ $# -ge 1 ] && [ $# -le 4 ] || die "usage: Tools/ci.sh xcodegen | simulator [IOS [NAME]] | boot ID | quiet ID | log ID SINCE FILE"
 case "$1" in
   xcodegen) cmd_xcodegen ;;
   simulator) cmd_simulator "${2:-}" "${3:-}" ;;

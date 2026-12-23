@@ -26,7 +26,7 @@ struct ArchiveTests {
     }
 
     @Test func roundTrip() throws {
-        let archive = Archive(logbook: sample(), exportedAt: at(100))
+        let archive = Archive(logbook: sample(), exportedAt: at(100), appVersion: "1.1.0")
         let data = try ArchiveCodec.encode(archive)
         #expect(try ArchiveCodec.decode(data) == archive)
     }
@@ -63,7 +63,7 @@ struct ArchiveTests {
     }
 
     @Test func rejectsNewerVersion() {
-        #expect(throws: ArchiveError.newerVersion(99)) {
+        #expect(throws: ArchiveError.newerVersion) {
             try ArchiveCodec.decode(Data(#"{"format":"cardinal-backup","version":99}"#.utf8))
         }
     }
@@ -72,6 +72,22 @@ struct ArchiveTests {
         let text = String(decoding: try fixtureData("archive-v1"), as: UTF8.self)
             .replacingOccurrences(of: "\"KHEF\": {", with: "\"KZZZ\": {")
         #expect(throws: ArchiveError.invalid("unknown airport KZZZ")) { try ArchiveCodec.decode(Data(text.utf8)) }
+    }
+
+    /// A backup that version 1.1.0 can't open, as another version wrote it.
+    @Test(arguments: [("1.2.0", true), ("1.10.0", true), ("1.1.0", false), ("1.0.1", false), (nil, false)])
+    func onlyABackupFromANewerVersionAsksForAnUpdate(writer: String?, asks: Bool) throws {
+        var book = sample()
+        book.settings.home = "KZZZ"
+        let data = try ArchiveCodec.encode(Archive(logbook: book, exportedAt: at(100), appVersion: writer))
+        #expect(throws: asks ? ArchiveError.newerVersion : .invalid("unknown home field")) {
+            try ArchiveCodec.decode(data, appVersion: "1.1.0")
+        }
+    }
+
+    @Test func aBackupFromANewerVersionOpensWhenItCan() throws {
+        let archive = Archive(logbook: sample(), exportedAt: at(100), appVersion: "9.0.0")
+        #expect(try ArchiveCodec.decode(ArchiveCodec.encode(archive), appVersion: "1.1.0") == archive)
     }
 
     @Test func rejectsATruncatedFile() throws {
@@ -97,5 +113,10 @@ struct ArchiveTests {
         #expect(csv.contains("KRIC") == false, "removed stamps are not exported")
         #expect(lines.contains { $0.hasPrefix("'=cmd,airport,KORF") }, "formula prefix is neutralised")
         #expect(lines.contains("\"Riley, \"\"Ace\"\"\",seminar,,Safety seminar,x2"))
+    }
+
+    @Test(arguments: [("Bob\r\n=1+1", "\"Bob\r\n=1+1\""), ("\t=1+1", "'\t=1+1"), ("\r\n=1", "\"'\r\n=1\"")])
+    func csvNeverStartsARowOrAFormulaFromAName(_ name: String, _ field: String) {
+        #expect(CSVExport.escape(name) == field)
     }
 }
