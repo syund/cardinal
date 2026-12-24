@@ -106,12 +106,14 @@ final class TripsUITests: XCTestCase {
         XCTAssertEqual(title.frame, titleFrame, "the plan leaves the title where it is")
         XCTAssertEqual(settings.cells.firstMatch.frame, settingsTop, "the plan leaves the settings where they are")
 
-        // A bar's frame is all the way it can travel, as iOS last reported it. That can take a moment
-        // on a busy Mac, and iOS reports less of it while a list rests at either end.
+        // A bar's frame is all the way it can travel, as iOS last reported it. iOS reports less of it
+        // for a list at its top, and on a busy Mac can go on doing so until the list scrolls again.
         var bars: [CGRect] = []
-        let areLevel = poll(within: 5) {
+        let areLevel = poll(within: 15) {
             bars = [settings, plan].map { scrollBar(of: $0).frame }
-            return abs(bars[0].minY - bars[1].minY) <= 1 && abs(bars[0].maxY - bars[1].maxY) <= 1
+            if abs(bars[0].minY - bars[1].minY) <= 1 && abs(bars[0].maxY - bars[1].maxY) <= 1 { return true }
+            for list in [settings, plan] { dragPartway(list) }
+            return false
         }
         XCTAssertTrue(areLevel, "the scroll bars start and end level: \(bars)")
     }

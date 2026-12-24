@@ -88,7 +88,7 @@
   is reached by scrolling to the end. Raise the version in `UseNotice.acknowledgedKey` when the notice says
   something new, so everyone sees it once more. Button, menu and alert titles that are short phrases use
   title case; messages and field labels use sentence case.
-- Undo: `RootView` hands the window's `UndoManager` to `AppModel.undoManager` (and holds an invisible first responder, `UndoResponder`, since UIKit offers Undo on a shake only to a window with one), so a shake, or the Undo button in a tab's toolbar (`UndoMenu`), undoes
+- Undo: `RootView` hands the window's `UndoManager` to `AppModel.undoManager` (and holds an invisible first responder, `UndoResponder`, since UIKit offers Undo on a shake only to a window with one; its blank `inputView` keeps iOS 26 from bringing the keyboard up over an open menu), so a shake, or the Undo button in a tab's toolbar (`UndoMenu`), undoes
   stamps, removals, date changes, seminar and fly-in counts, and adding, renaming, removing and
   starting over a pilot. Taking a change back is a new change dated after the one it undoes
   (`AppModel.time(after:)`; `Pilot.rewritten(at:)` for a pilot brought back), never an older record

@@ -17,6 +17,11 @@ struct UndoResponder: UIViewRepresentable {
     final class Responder: UIView {
         override var canBecomeFirstResponder: Bool { true }
 
+        /// Stands in for the keyboard, which iOS 26 brings up over an open menu for whatever view
+        /// is first responder, even one that takes no text.
+        private let noKeyboard = UIView()
+        override var inputView: UIView? { noKeyboard }
+
         override init(frame: CGRect) {
             super.init(frame: frame)
             isUserInteractionEnabled = false

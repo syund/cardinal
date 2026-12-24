@@ -114,6 +114,9 @@ final class AirspaceUITests: XCTestCase {
         XCTAssertFalse(app.buttons["unit-reset"].exists, "the FAA's units start selected")
         distance.tap()
         let kilometers = app.buttons["Kilometers (km)"]
+        XCTAssertTrue(kilometers.appears(within: 5), "the menu opens")
+        // The keyboard takes a moment to slide in, and a quick tap gets in before it.
+        XCTAssertFalse(poll(within: 2) { app.keyboards.count > 0 }, "no keyboard comes up over the menu")
         kilometers.tap()
         // The open menu is a list too, and the one a scroll would find.
         XCTAssertTrue(poll(within: 5) { distance.label.contains("km") || !kilometers.exists }, "the menu closes")
