@@ -8,37 +8,59 @@ import CardinalCore
 import MapKit
 
 /// Something on the passport a pilot stamps: an airport or a museum.
-protocol StampPlace: Identifiable, Hashable, SendableMetatype where ID == String {
-    static var kind: StampKind { get }
-    /// The symbol on its map pin. Nil draws a plain dot.
-    static var pinSymbol: String? { get }
-    /// The pin's label and the stamp sheet's title.
-    var title: String { get }
-    var subtitle: String { get }
-    var pinCoordinate: CLLocationCoordinate2D { get }
-    /// The field it is flown to, drawn on the map while it is picked.
-    func fieldLink(anchors: [String: MuseumAnchor]) -> StampLink?
-}
+enum StampPlace: Identifiable, Hashable {
+    case airport(Airport)
+    case museum(Museum)
 
-extension Airport: StampPlace {
-    static let kind = StampKind.airport
-    static let pinSymbol: String? = nil
-    var title: String { id }
-    var subtitle: String { name }
-    func fieldLink(anchors: [String: MuseumAnchor]) -> StampLink? { nil }
-}
-
-extension Museum: StampPlace {
-    static let kind = StampKind.museum
-    static let pinSymbol: String? = "building.columns.fill"
-    var title: String { name }
-    var subtitle: String { city }
-
-    /// None when the museum is a drive.
-    func fieldLink(anchors: [String: MuseumAnchor]) -> StampLink? {
-        guard let a = anchors[id], !a.isDrive else { return nil }
-        return StampLink(fieldID: a.field.id, field: a.field.pinCoordinate)
+    /// Unique across both kinds.
+    var id: String {
+        switch self {
+        case .airport(let airport): airport.id
+        case .museum(let museum): museum.id
+        }
     }
+    var kind: StampKind {
+        switch self {
+        case .airport: .airport
+        case .museum: .museum
+        }
+    }
+    /// The symbol on its map pin. Nil draws a plain dot.
+    var pinSymbol: String? {
+        switch self {
+        case .airport: nil
+        case .museum: Museum.pinSymbol
+        }
+    }
+    /// The pin's label and the stamp sheet's title.
+    var title: String {
+        switch self {
+        case .airport(let airport): airport.id
+        case .museum(let museum): museum.name
+        }
+    }
+    var subtitle: String {
+        switch self {
+        case .airport(let airport): airport.name
+        case .museum(let museum): museum.city
+        }
+    }
+    var pinCoordinate: CLLocationCoordinate2D {
+        switch self {
+        case .airport(let airport): airport.pinCoordinate
+        case .museum(let museum): museum.pinCoordinate
+        }
+    }
+
+    /// The field a museum is flown to, drawn on the map while it is picked. None when it is a drive.
+    func fieldLink(anchors: [String: MuseumAnchor]) -> StampLink? {
+        guard case .museum(let museum) = self, let anchor = anchors[museum.id], !anchor.isDrive else { return nil }
+        return StampLink(fieldID: anchor.field.id, field: anchor.field.pinCoordinate)
+    }
+}
+
+extension Museum {
+    static let pinSymbol = "building.columns.fill"
 }
 
 extension Catalog {

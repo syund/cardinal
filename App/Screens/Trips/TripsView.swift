@@ -53,6 +53,9 @@ struct TripsView: View {
                 // Side by side, the columns stop just below the title instead of passing under it.
                 .padding(.top, wide ? Metrics.columnTop : 0)
                 .contentMargins(.bottom, wide ? Metrics.barEnd : nil, for: .scrollIndicators)
+                // A list that fades at its top loses its bottom safe area once it scrolls, and its scroll
+                // bar would end lower than the other column's. Neither column has one to lose.
+                .ignoresSafeArea(.container, edges: wide ? .bottom : [])
                 .themedBackdrop()
                 // A title that followed one column would move that column's top and scroll bar and
                 // not the other's.

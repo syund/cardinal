@@ -313,19 +313,6 @@
         }
       }
     },
-    "%lld of %lld museums" : {
-
-    },
-    "%lld of %lld needed" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld of %2$lld needed"
-          }
-        }
-      }
-    },
     "%lld/%lld airports · %lld/%lld museums" : {
       "localizations" : {
         "en" : {
@@ -427,7 +414,7 @@
     "AirDrop, Messages, or Mail" : {
 
     },
-    "Airport or identifier" : {
+    "Airport, museum, or town" : {
 
     },
     "Airports" : {
@@ -452,9 +439,6 @@
 
     },
     "Already stamped · replaces %@" : {
-
-    },
-    "Also needed" : {
 
     },
     "Altitude" : {
@@ -506,7 +490,7 @@
     "By car: %@" : {
 
     },
-    "By region" : {
+    "By Region" : {
 
     },
     "Cancel" : {
@@ -805,9 +789,6 @@
     "Fly to %@ · %@" : {
 
     },
-    "Fly-in" : {
-
-    },
     "Fly-in or event" : {
 
     },
@@ -1047,9 +1028,6 @@
 
     },
     "Museum stops" : {
-
-    },
-    "Museum, town, or field" : {
 
     },
     "Museums" : {
@@ -1363,6 +1341,9 @@
 
     },
     "SFRA" : {
+
+    },
+    "Show" : {
 
     },
     "Show day %lld's legs" : {

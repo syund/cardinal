@@ -12,13 +12,13 @@ import SwiftUI
 /// map beside the list, and on a stamped place also opens the date. On a phone with no map, the
 /// rest of a row that isn't stamped does nothing. At accessibility text sizes the details drop
 /// below the title instead of crushing it.
-struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
+struct StampRow<Title: View, Detail: View>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.palette) private var palette
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Nil outside a stamp list.
-    @Environment(StampList<Place>.self) private var list: StampList<Place>?
-    let place: Place
+    @Environment(StampList.self) private var list: StampList?
+    let place: StampPlace
     @ViewBuilder var title: Title
     @ViewBuilder var detail: Detail
 
@@ -26,11 +26,11 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
     private static var circleTarget: CGFloat { 44 }
 
     var body: some View {
-        let stamped = model.selected.has(Place.kind, place.id)
+        let stamped = model.selected.has(place.kind, place.id)
         HStack(alignment: typeSize.isAccessibilitySize ? .firstTextBaseline : .center, spacing: 4) {
             Button {
                 list?.tapped(place, stamped: stamped)
-                if !stamped { model.toggleStamp(Place.kind, place.id) }
+                if !stamped { model.toggleStamp(place.kind, place.id) }
             } label: {
                 StampMark(stamped: stamped)
                     .frame(width: Self.circleTarget, height: Self.circleTarget)
@@ -41,7 +41,7 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
             .padding(.leading, -(Self.circleTarget - StampMark.diameter) / 2)
             .accessibilityLabel(stamped ? "Stamped \(place.title), change date" : "Stamp \(place.title)")
             .accessibilityHint(stamped ? "Opens the stamp to change or remove it" : "Stamps it today")
-            .accessibilityIdentifier("stamp-\(Place.kind.rawValue)-\(place.id)")
+            .accessibilityIdentifier("stamp-\(place.kind.rawValue)-\(place.id)")
 
             Button {
                 list?.tapped(place, stamped: stamped)
@@ -62,7 +62,7 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("\(Place.kind.rawValue)-\(place.id)")
+            .accessibilityIdentifier("\(place.kind.rawValue)-\(place.id)")
             .accessibilityValue(stamped ? "stamped" : "not stamped")
             .accessibilityHint(rowHint(stamped: stamped))
             // Where a tap does nothing, the row is not a button, and Switch Control and Full Keyboard
@@ -71,7 +71,7 @@ struct StampRow<Place: StampPlace, Title: View, Detail: View>: View {
             .accessibilityAddTraits(isPicked ? .isSelected : [])
             .accessibilityRespondsToUserInteraction(stamped || showsOnMap)
             .accessibilityActions {
-                if !stamped { Button("Stamp") { model.toggleStamp(Place.kind, place.id) } }
+                if !stamped { Button("Stamp") { model.toggleStamp(place.kind, place.id) } }
             }
         }
         .sensoryFeedback(.success, trigger: stamped) { old, new in !old && new }

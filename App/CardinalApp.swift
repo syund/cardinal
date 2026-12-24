@@ -141,9 +141,6 @@ struct ContentView: View {
                 Tab("Passport", systemImage: "book.closed", value: .passport) {
                     PassportView().reportsSpace(to: $tabSpace)
                 }
-                Tab("Museums", systemImage: "building.columns", value: .museums) {
-                    MuseumsView().reportsSpace(to: $tabSpace)
-                }
                 Tab("Trips", systemImage: "airplane", value: .trips) { TripsView().reportsSpace(to: $tabSpace) }
                 Tab("Crew", systemImage: "person.2", value: .crew) { CrewView().reportsSpace(to: $tabSpace) }
                 Tab("Settings", systemImage: "gearshape", value: .settings) {

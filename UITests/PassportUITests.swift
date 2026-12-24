@@ -67,4 +67,45 @@ final class PassportUITests: XCTestCase {
         let csv = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Export Stamps as CSV'")).firstMatch
         app.assertFilesPickerOpens(csv, for: "the CSV")
     }
+
+    /// The Passport tab holds everything a level takes: the seminar and the fly-in are counted on its
+    /// card, and its museums are a tap from its airports. A search looks through both, whichever is
+    /// shown, and a dot it faded brings back the list that has the place.
+    func testMuseumsCountsAndASearchOverBoth() {
+        let app = XCUIApplication.cardinal()
+        let seminar = app.row("seminar")
+        app.scroll(to: seminar)
+        XCTAssertEqual(seminar.value as? String, "0")
+        // The plus is at the row's trailing edge; accessibility shows the row as one element.
+        seminar.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5)).withOffset(CGVector(dx: -23, dy: 0)).tap()
+        XCTAssertEqual(seminar.value as? String, "1", "the seminar is counted")
+
+        let museums = app.buttons["Museums"].firstMatch
+        app.scroll(to: museums)
+        XCTAssertTrue(app.buttons["sort-menu"].exists, "the airports can be sorted")
+        museums.tap()
+        XCTAssertTrue(app.buttons["sort-menu"].disappears(within: 3), "the museums have one order")
+        let udvar = app.row("museum-udvar")
+        app.scroll(to: udvar)
+        app.buttons["stamp-museum-udvar"].tap()
+        XCTAssertEqual(udvar.value as? String, "stamped")
+
+        let needed = app.row("museums-needed")
+        app.scroll(to: needed, towardTop: true)
+        XCTAssertTrue(needed.label.contains("1 of 4"), "the stamp counts toward the level: \(needed.label)")
+
+        app.buttons["Airports"].firstMatch.tap()
+        let field = app.searchFields.firstMatch
+        field.tap()
+        field.typeText("Hampton")
+        XCTAssertTrue(app.row("airport-KPVG").appears(within: 5), "the search finds an airport")
+        XCTAssertTrue(app.row("museum-airpwr").exists, "and a museum, with the airports picked")
+
+        let pin = app.descendants(matching: .any)["pin-udvar"]
+        guard pin.exists else { return }  // The map is a tap away on a phone.
+        app.waitUntilStill(pin)
+        // Its label hangs below the pin, and the middle of the two is nearer to Manassas.
+        pin.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0)).withOffset(CGVector(dx: 0, dy: 14)).tap()
+        XCTAssertTrue(app.waitUntilOnScreen(udvar, timeout: 5), "a faded museum's dot finds its row")
+    }
 }

@@ -6,5 +6,5 @@
 
 /// The app's tabs. The raw value is what `-initialTab` takes.
 enum AppTab: String {
-    case passport, museums, trips, crew, settings
+    case passport, trips, crew, settings
 }

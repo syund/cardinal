@@ -7,7 +7,7 @@
 import XCTest
 
 /// Runs Xcode's accessibility audit (labels, hit areas, traits, clipped text) on every tab as it opens,
-/// on a trip day with its legs, and on the first-launch notice, at the default text size and at the
+/// on the passport's museums, on a trip day with its legs, and on the first-launch notice, at the default text size and at the
 /// largest. It runs on an iPhone, the narrowest screen.
 ///
 /// Some of its checks misjudge this app, so they are left out:
@@ -34,10 +34,15 @@ final class AccessibilityAuditTests: XCTestCase {
 
     private func auditTabs(_ arguments: [String]) throws {
         let app = XCUIApplication.cardinal(["-demoData", "YES", "-showLegs", "1"] + arguments)
-        for tab in ["Passport", "Museums", "Trips", "Crew", "Settings"] {
+        for tab in ["Passport", "Trips", "Crew", "Settings"] {
             app.openTab(tab)
             try audit(app, tab)
         }
+        app.openTab("Passport")
+        let museums = app.buttons["Museums"].firstMatch
+        app.scroll(to: museums)
+        museums.tap()
+        try audit(app, "the museums")
     }
 
     private func auditDay(_ arguments: [String]) throws {

@@ -26,6 +26,9 @@ xcodegen_sha256=620c9f0dc10849f94728ab5df52d225ebab8187439dd6fee1925e59e80dff892
 
 die() { echo "error: $*" >&2; exit 1; }
 
+# A warning, which GitHub also shows at the top of the run.
+warn() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::warning::$*"; else echo "warning: $*"; fi; }
+
 # The simulated iPhone's own background jobs that a first boot starts: lock-screen posters,
 # widgets, photo and media analysis, search, Siri, Health, Mail, Home, weather, Apple Intelligence
 # and the like. On a 3-core CI runner they hold the load in the hundreds for the rest of the job,
@@ -92,31 +95,31 @@ cmd_boot() {
   xcrun simctl boot "$id" "$@"
 }
 
+# The listed background jobs loaded on the simulator, one per line. Fails if it gives no answer.
+loaded_jobs() {
+  all="$(within 120 xcrun simctl spawn "$id" launchctl list | awk '{ print $3 }')"
+  [ -n "$all" ] || return 1
+  # shellcheck disable=SC2086
+  printf '%s\n' $first_boot_jobs | grep -Fx "$all" || true
+}
+
 # Disabling a job at boot doesn't stop all of them, so once the device has booted, each listed job
-# that is loaded on it is removed. One shell on the device removes them all: starting a command on
-# the device costs far more than the removal. It is the Mac's shell, which drops the DYLD_ROOT_PATH
-# that a simulator's programs need. iOS can start a removed job again.
+# that is loaded on it is removed, a few at a time. Each command is the device's own launchctl: a
+# simulator has no shell, and the Mac's can fail to start on one. iOS can start a removed job again.
 cmd_quiet() {
   start=$(date +%s)
   within 900 xcrun simctl bootstatus "$id" -b > /dev/null || echo "the simulator still isn't booted after 15 minutes"
   echo "booted after $(($(date +%s) - start)) s"
   # Just after a first boot the device can be too busy to answer in time, so it asks again.
-  removed=""
-  for attempt in 1 2 3; do
-    # shellcheck disable=SC2016,SC2086
-    removed="$(within 120 xcrun simctl spawn "$id" /bin/sh -c '
-      export DYLD_ROOT_PATH="$SIMULATOR_ROOT"
-      loaded=" $(launchctl list | while read -r _ _ label; do printf "%s " "$label"; done)"
-      for job in "$@"; do
-        case "$loaded" in *" $job "*) launchctl remove "$job" && printf "%s " "${job#com.apple.}" ;; esac
-      done' sh $first_boot_jobs 2>/dev/null)" || true
-    [ -n "$removed" ] && break
-  done
-  if [ -n "$removed" ]; then
-    echo "removed $removed after $(($(date +%s) - start)) s"
-  else
-    echo "removed no jobs in 3 tries after $(($(date +%s) - start)) s"
-  fi
+  jobs="$(loaded_jobs || loaded_jobs || loaded_jobs)" \
+    || { warn "the simulator's background jobs could not be listed, so none was removed"; return 0; }
+  [ -n "$jobs" ] || { echo "no background jobs to remove"; return 0; }
+  # A job that ends by itself first can't be removed; what counts is which are loaded afterwards.
+  echo "$jobs" | xargs -P 4 -I JOB perl -e 'alarm 60; exec @ARGV' \
+    xcrun simctl spawn "$id" launchctl remove JOB 2> /dev/null || true
+  left="$(loaded_jobs | tr '\n' ' ')"
+  echo "removed the background jobs ($(echo "$jobs" | wc -l | tr -d ' ')) after $(($(date +%s) - start)) s"
+  [ -z "$left" ] || warn "background jobs still on the simulator: $left"
 }
 
 # Writes the simulated device's system log from $since to now to $out, compressed. A screen

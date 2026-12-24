@@ -90,6 +90,17 @@ final class TripsUITests: XCTestCase {
         let title = app.navigationBars["Trips"].staticTexts["Trips"]
         let titleFrame = title.frame
 
+        // A bar's frame is all the way it can travel, as iOS last reported it.
+        func assertLevel(_ when: String) {
+            var bars: [CGRect] = []
+            let areLevel = poll(within: 5) {
+                bars = [settings, plan].map { scrollBar(of: $0).frame }
+                return abs(bars[0].minY - bars[1].minY) <= 1 && abs(bars[0].maxY - bars[1].maxY) <= 1
+            }
+            XCTAssertTrue(areLevel, "the scroll bars start and end level \(when): \(bars)")
+        }
+        assertLevel("before any scrolling")
+
         let planTop = plan.cells.firstMatch.frame
         // On a busy Mac the first drag after launch can get lost.
         let settingsScroll = poll(within: 10) {
@@ -99,23 +110,14 @@ final class TripsUITests: XCTestCase {
         XCTAssertTrue(settingsScroll, "the settings scroll")
         XCTAssertEqual(title.frame, titleFrame, "the settings leave the title where it is")
         XCTAssertEqual(plan.cells.firstMatch.frame, planTop, "the settings leave the plan where it is")
+        assertLevel("with only the settings scrolled")
 
         let settingsTop = settings.cells.firstMatch.frame
         dragPartway(plan)
         XCTAssertNotEqual(scrollBar(of: plan).value as? String, "0%", "the plan scrolls")
         XCTAssertEqual(title.frame, titleFrame, "the plan leaves the title where it is")
         XCTAssertEqual(settings.cells.firstMatch.frame, settingsTop, "the plan leaves the settings where they are")
-
-        // A bar's frame is all the way it can travel, as iOS last reported it. iOS reports less of it
-        // for a list at its top, and on a busy Mac can go on doing so until the list scrolls again.
-        var bars: [CGRect] = []
-        let areLevel = poll(within: 15) {
-            bars = [settings, plan].map { scrollBar(of: $0).frame }
-            if abs(bars[0].minY - bars[1].minY) <= 1 && abs(bars[0].maxY - bars[1].maxY) <= 1 { return true }
-            for list in [settings, plan] { dragPartway(list) }
-            return false
-        }
-        XCTAssertTrue(areLevel, "the scroll bars start and end level: \(bars)")
+        assertLevel("with both lists scrolled")
     }
 
     /// The title stays still over two columns and follows the list when there is one, also when an
@@ -141,7 +143,7 @@ final class TripsUITests: XCTestCase {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "the tabs are not beside the title")
         let app = XCUIApplication.cardinal(["-demoData", "YES"])
         var heights: [String: CGFloat] = [:]
-        for tab in ["Museums", "Trips", "Crew", "Settings", "Passport"] {
+        for tab in ["Trips", "Crew", "Settings", "Passport"] {
             app.openTab(tab)
             heights[tab] = app.navigationBars[tab].staticTexts[tab].firstMatch.frame.midY
         }

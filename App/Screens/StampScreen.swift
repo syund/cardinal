@@ -10,21 +10,23 @@ import SwiftUI
 
 /// A tab of stamps: the list, and the same places on a map beside it, above it, or a tap away.
 /// Searching narrows the list and fades the other pins.
-struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
+struct StampScreen<Rows: View, Callout: View>: View {
     @Environment(AppModel.self) private var model
     let title: LocalizedStringKey
     let mapTitle: LocalizedStringKey
     let searchPrompt: LocalizedStringKey
     @Binding var search: String
     /// Every place, for the map.
-    let places: [Place]
+    let places: [StampPlace]
     /// The IDs of the places the list shows, in order.
     let order: [String]
     @ViewBuilder let rows: Rows
     /// The picked place's row, shown under the map in the phone sheet.
-    @ViewBuilder let callout: (Place) -> Callout
+    @ViewBuilder let callout: (StampPlace) -> Callout
+    /// Called with a place picked on the map that the list is hiding: a search miss.
+    let reveal: (StampPlace) -> Void
 
-    @State private var list = StampList<Place>()
+    @State private var list = StampList()
     @State private var showMap = false
     @State private var region = StampMap.virginia
 
@@ -33,7 +35,7 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
         NavigationStack {
             MappedList(
                 arrangement: $list.arrangement, picked: $list.picked, showMap: $showMap, title: mapTitle,
-                order: order, onScreen: list.onScreen, reveal: clearSearch
+                order: order, onScreen: list.onScreen, reveal: revealPicked
             ) {
                 rows.environment(list)
             } map: {
@@ -53,6 +55,8 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
                 }
             }
             .sheet(item: $list.opened) { StampSheet(place: $0) }
+            // The map shows other places now, so nothing on it is picked.
+            .onChange(of: places) { if let id = list.picked, place(id) == nil { list.picked = nil } }
             // App Store screenshots open the map with `-showMap ID` (Debug), the place with that
             // ID picked, as a pilot would leave it.
             .task {
@@ -63,16 +67,16 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
         }
     }
 
-    private func clearSearch() { search = "" }
+    private func revealPicked() { if let p = list.picked.flatMap(place) { reveal(p) } }
     private func openMap() { showMap = true }
 
-    private func place(_ id: String) -> Place? { places.first { $0.id == id } }
+    private func place(_ id: String) -> StampPlace? { places.first { $0.id == id } }
 
     private var pins: [StampPin] {
         places.map {
             StampPin(
                 id: $0.id, label: $0.title, coordinate: $0.pinCoordinate,
-                stamped: model.selected.has(Place.kind, $0.id), symbol: Place.pinSymbol)
+                stamped: model.selected.has($0.kind, $0.id), symbol: $0.pinSymbol)
         }
     }
 
@@ -82,10 +86,10 @@ struct StampScreen<Place: StampPlace, Rows: View, Callout: View>: View {
 }
 
 /// The picked place under the phone map. It opens the date sheet itself, over the map.
-private struct StampCallout<Place: StampPlace, Row: View>: View {
-    let place: Place
-    let row: (Place) -> Row
-    @State private var list = StampList<Place>()
+private struct StampCallout<Row: View>: View {
+    let place: StampPlace
+    let row: (StampPlace) -> Row
+    @State private var list = StampList()
 
     var body: some View {
         @Bindable var list = list

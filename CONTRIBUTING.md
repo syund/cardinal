@@ -30,7 +30,8 @@ decisions that are not obvious from the code.
 
 The package holds the logic: catalog, logbook and merge, levels, planner, import plan and
 the backup format. Add or update a test there for any change to that logic. The app tests
-(`Tests/`, `UITests/`) run in the simulator; the command is in the [README](README.md).
+(`Tests/`, `UITests/`) run in the simulator; the command is in
+[.agents/workflows.md](.agents/workflows.md).
 Unit tests use Swift Testing; UI tests use XCTest. Give each test its own state: a fixed
 date (`t0` and `at(_:)` in the package), and in the app a `Scratch` for settings storage and
 folders, never `UserDefaults.standard`. Check a thrown error by its case, not just that

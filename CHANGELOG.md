@@ -33,14 +33,17 @@ for that version, so write it for the people who install the app.
   leg its headwind or tailwind and its time. The forecast reaches three days ahead; a day beyond it
   is planned with no wind and says so.
 - Undo a stamp, a removed stamp, a changed date, a new, renamed or removed pilot, a scanned
-  passport, or a seminar or fly-in count. Use the Undo button at the top of Passport, Museums and
-  Crew, or shake the device. Each names what it takes back, such as "Undo Stamp KJYO".
+  passport, or a seminar or fly-in count. Use the Undo button at the top of Passport and Crew,
+  or shake the device. Each names what it takes back, such as "Undo Stamp KJYO".
 - Units in Settings: nautical or statute miles or kilometers, knots, mph or km/h, US gallons or
   liters, and feet or meters. They start as the FAA's, are kept on each device, and are not in
   backups.
 
 ### Changed
 
+- Airports and museums share the Passport tab. Its card shows everything a level needs, with the
+  safety seminar and fly-in counted there. Switch between Airports and Museums below it. A search
+  finds both.
 - Each day in a Trips plan shows its airports and museums on a map, with its route, the Virginia
   airspace the plan avoids, the Washington SFRA, and the ForeFlight and Copy buttons. Tap the map to
   open it full screen. Its legs open with Show legs.
@@ -59,8 +62,8 @@ for that version, so write it for the people who install the app.
 - Warnings and errors have their own colors in every theme, with a stronger set for Increase
   Contrast.
 - Button, menu and alert titles use title case.
-- At the largest text sizes, the trip number fields, the tip buttons and the museum counters stack,
-  so values and prices are not cut off.
+- At the largest text sizes, the trip number fields, the tip buttons and the seminar and fly-in
+  counters stack, so values and prices are not cut off.
 - With VoiceOver, the level progress says which levels and requirements are done, and each row in
   the passport has a Stamp action.
 

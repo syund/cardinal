@@ -8,11 +8,11 @@ import CardinalCore
 import SwiftUI
 
 /// A stamp you already have: change its date, or take it off.
-struct StampSheet<Place: StampPlace>: View {
+struct StampSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.palette) private var palette
-    let place: Place
+    let place: StampPlace
     @State private var date = Date.now
     /// The sheet opens just tall enough for the calendar and the remove button; the grabber
     /// still opens it to full height.
@@ -29,7 +29,7 @@ struct StampSheet<Place: StampPlace>: View {
 
     private var removeButton: some View {
         Button(role: .destructive) {
-            model.removeStamp(Place.kind, place.id)
+            model.removeStamp(place.kind, place.id)
             dismiss()
         } label: {
             Label("Remove Stamp", systemImage: "xmark.circle").frame(maxWidth: .infinity, minHeight: 34)
@@ -71,7 +71,7 @@ struct StampSheet<Place: StampPlace>: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") {
-                        model.setStampDay(Place.kind, place.id, CalendarDay(date))
+                        model.setStampDay(place.kind, place.id, CalendarDay(date))
                         dismiss()
                     }
                     .accessibilityIdentifier("save-stamp")
@@ -85,7 +85,7 @@ struct StampSheet<Place: StampPlace>: View {
         .onChange(of: fitHeight) { old, new in
             if detent == .height(old) { detent = .height(new) }
         }
-        .onAppear { if let d = model.selected.day(Place.kind, place.id)?.date() { date = d } }
+        .onAppear { if let d = model.selected.day(place.kind, place.id)?.date() { date = d } }
     }
 }
 

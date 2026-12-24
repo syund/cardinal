@@ -93,8 +93,16 @@ struct MappedList<Rows: View, MapView: View, Callout: View>: View {
             }
             .onChange(of: picked) { _, id in
                 guard arrangement != .single, let id else { return }
-                if !order.contains(id) { reveal() }
-                withAnimation { proxy.scrollTo(id) }
+                if order.contains(id) {
+                    withAnimation { proxy.scrollTo(id) }
+                } else {
+                    reveal()
+                    // The list has the row only once it has taken in the change.
+                    Task {
+                        await Task.yield()
+                        withAnimation { proxy.scrollTo(id) }
+                    }
+                }
             }
             .sheet(
                 isPresented: $showMap,

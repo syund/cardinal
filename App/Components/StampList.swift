@@ -10,18 +10,18 @@ import Observation
 /// when something they show changes.
 @Observable
 @MainActor
-final class StampList<Place: StampPlace> {
+final class StampList {
     /// The place last tapped on the map, or in the list beside it. Its row is marked and its pin
     /// ringed, and it's where the list lands after the map closes or the Duo folds.
     var picked: String?
     /// The stamped place whose date is open.
-    var opened: Place?
+    var opened: StampPlace?
     var arrangement = MapArrangement.single
     /// The rows on screen, so the same row can lead after the layout changes.
     @ObservationIgnored let onScreen = OnScreenRows<String>()
 
     /// A row was tapped. Beside a map it picks the place; a stamped place opens its date.
-    func tapped(_ place: Place, stamped: Bool) {
+    func tapped(_ place: StampPlace, stamped: Bool) {
         picked = arrangement == .single ? nil : place.id
         if stamped { opened = place }
     }

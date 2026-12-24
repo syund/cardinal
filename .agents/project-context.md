@@ -74,6 +74,11 @@
   makes two kinds of network request: iCloud sync and the forecast wind read above.
 - Swift 6 language mode everywhere. CardinalCore's public value types are `Sendable`; app code that
   touches UIKit, CloudKit or XCUIApplication is `@MainActor`.
+- The Passport tab holds everything a level takes. `LevelCard` shows the airports and museums and
+  counts the seminar and the fly-in; `PassportView` lists the airports or the museums below it, on
+  one `StampScreen`. `StampPlace` is either kind, since a search goes through both. The map shows the
+  kind picked, or both during a search, and picking a dot the search faded ends the search and
+  switches to the list that has the place.
 - Stamping: only the circle in a `StampRow` (a 44 pt target, identifier `stamp-<kind>-<id>`)
   stamps; on a stamped place it opens the date. The rest of the row (identifier `<kind>-<id>`)
   calls `StampList.tapped`: it picks the place beside a map, and opens the date of a stamped one.
